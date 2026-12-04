@@ -8,7 +8,7 @@
 <meta property="og:title" content="Bench-DoReMi: Can LLMs Repair Domain Models with Missing Information?">
 <meta property="og:description" content="65 faulty models, 7 domains, 3 modalities, 13 LLM editors. Leaderboard, per-task results and replays of real repair runs.">
 <meta property="og:image" content="img/teaser.png">
-<link rel="icon" href="img/logo.png">
+<link rel="icon" href="img/logo.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
@@ -16,8 +16,9 @@
 <body>
 <nav class="top">
   <div class="wrap">
-    <a class="brand" href="#"><img src="img/logo.png" alt="">Bench-DoReMi</a>
+    <a class="brand" href="#"><svg class="mark" viewBox="10 2 80 96" aria-hidden="true"><path class="lg-a" d="M 58.847656 4 L 67.578125 10.34375 L 29.980469 62.097656 C 28.03125 64.777344 28.625 68.527344 31.304688 70.472656 C 33.984375 72.421875 37.734375 71.828125 39.683594 69.148438 L 61.539062 39.066406 L 70.269531 45.410156 L 48.414062 75.492188 C 44.539062 80.828125 38 83.367188 31.722656 82.144531 C 29.726562 81.742188 28.042969 81.9375 26.394531 84.203125 L 19.050781 94.3125 C 17.722656 96.140625 15.160156 96.546875 13.328125 95.21875 C 11.496094 93.886719 11.09375 91.324219 12.421875 89.492188 L 19.765625 79.386719 C 21.410156 77.121094 21.074219 75.457031 20.078125 73.683594 C 16.976562 68.09375 17.367188 61.089844 21.246094 55.75 Z"/><path class="lg-b" d="M 74.9375 15.691406 L 88.359375 25.445312 L 78.609375 38.867188 L 65.183594 29.113281 Z"/></svg>Bench-DoReMi</a>
     <div class="links">
+      <a href="#updates">Updates</a>
       <a href="#leaderboard">Leaderboard</a>
       <a href="#tasks">Per task</a>
       <a href="#replays">Replays</a>
@@ -32,7 +33,7 @@
 
 <header class="hero">
   <div class="wrap">
-    <img class="logo" src="img/logo.png" alt="Bench-DoReMi logo">
+    <svg class="logo" viewBox="10 2 80 96" role="img" aria-label="Bench-DoReMi logo"><path class="lg-a" d="M 58.847656 4 L 67.578125 10.34375 L 29.980469 62.097656 C 28.03125 64.777344 28.625 68.527344 31.304688 70.472656 C 33.984375 72.421875 37.734375 71.828125 39.683594 69.148438 L 61.539062 39.066406 L 70.269531 45.410156 L 48.414062 75.492188 C 44.539062 80.828125 38 83.367188 31.722656 82.144531 C 29.726562 81.742188 28.042969 81.9375 26.394531 84.203125 L 19.050781 94.3125 C 17.722656 96.140625 15.160156 96.546875 13.328125 95.21875 C 11.496094 93.886719 11.09375 91.324219 12.421875 89.492188 L 19.765625 79.386719 C 21.410156 77.121094 21.074219 75.457031 20.078125 73.683594 C 16.976562 68.09375 17.367188 61.089844 21.246094 55.75 Z"/><path class="lg-b" d="M 74.9375 15.691406 L 88.359375 25.445312 L 78.609375 38.867188 L 65.183594 29.113281 Z"/></svg>
     <h1>Bench-DoReMi<span class="sub">Can LLMs Repair Domain Models with Missing Information?</span></h1>
     <div class="authors">
       <span>Lang Gao<sup>1*</sup></span><span>Shangxuan Chen<sup>1*</sup></span><span>Jinghui Zhang<sup>1</sup></span><span>Chenxi Wang<sup>2</sup></span><span>Xiuying Chen<sup>1†</sup></span>
@@ -66,9 +67,18 @@
     <p class="lede">Domain models often make repeated errors on certain inputs, and these errors are hard to fix when data and technical support are limited. Bench-DoReMi asks whether a large language model can repair such a model by editing its weights directly: the editor gets the faulty weights in a sandbox, writes code to inspect and change them, and is scored on whether the targeted error goes away without hurting the model on other inputs. No gradient training is allowed, and the clean model is never shown.</p>
   </section>
 
+  <section id="updates">
+    <h2>Updates</h2>
+    <ul class="news">
+      <li><time>Dec 2026</time><span><b>Nine more architectures.</b> We rebuilt the 23 main tasks on ViT-B/16, ConvNeXt-Tiny, CLIP ViT-B/32, RoBERTa-base, DeBERTa-v3-base, Qwen3-0.6B, ResNet-MLP, FT-Transformer and TabM, and ran GPT-6.2 astra, Opus 5.5 and DeepSeek V4 Pro on all 64 accepted models. <a href="#architectures">Results</a></span></li>
+      <li><time>Dec 2026</time><span><b>Six more editors.</b> Sonnet 5.5, Fable 5.1, Kimi Pro, Mistral Large 4, Gemini 4 Neon and GLM-5.4 on the 23 main tasks, under the same condition. <a href="#leaderboard">Leaderboard</a></span></li>
+      <li><time>2 Dec 2026</time><span><b>Paper released</b> on arXiv: <a href="https://arxiv.org/abs/2612.04093">2612.04093</a>, with seven editors and the information study.</span></li>
+    </ul>
+  </section>
+
   <section id="leaderboard">
     <h2>Leaderboard</h2>
-    <p class="lede">13 LLM editors on the 23 main tasks, one run per task under the reference condition: no labeled examples, code access to the weights, no model runs, and the fault disclosed. <b>Repair gain</b> is the improvement on the faulty behavior in percentage points, averaged over five random halves of the hidden test set. A run <b>passes</b> when it changes weights, closes at least half of the gap to the clean model, and keeps accuracy on other inputs within 2 points.</p>
+    <p class="lede">13 LLM editors on the 23 main tasks (seven from the paper, six <span class="tag new">added</span> later), one run per task under the reference condition: no labeled examples, code access to the weights, no model runs, and the fault disclosed. <b>Repair gain</b> is the improvement on the faulty behavior in percentage points, averaged over five random halves of the hidden test set. A run <b>passes</b> when it changes weights, closes at least half of the gap to the clean model, and keeps accuracy on other inputs within 2 points.</p>
     <div class="controls">
       <label for="dom">Gain on</label>
       <div class="seg" id="dom" role="group" aria-label="Domain filter"></div>
@@ -150,6 +160,22 @@
       <table class="lb arch" id="arch"></table>
     </div>
     <p class="note" id="archnote" style="margin-top:10px"></p>
+    <h3 class="h3">Every run on the new architectures</h3>
+    <p class="lede">Pick an architecture to see each task and each editor's run, in the same format as the per-task table above.</p>
+    <div class="controls"><div class="seg" id="archpick" role="group" aria-label="Architecture"></div></div>
+    <div class="card scroll-x" style="padding:12px 16px"><table class="hm" id="archhm"></table></div>
+    <div class="two" style="margin-top:24px">
+      <div>
+        <h3 class="h3">Clean models</h3>
+        <p class="note">Test accuracy (%) of the clean model each faulty model was built from.</p>
+        <div class="card scroll-x"><table class="lb" id="cleanacc"></table></div>
+      </div>
+      <div>
+        <h3 class="h3">Faulty models we dropped</h3>
+        <p class="note">Five of 69 rebuilt models missed the acceptance rule and were not run.</p>
+        <div class="card"><table class="lb" id="dropped"></table></div>
+      </div>
+    </div>
   </section>
 
   <section id="citation">

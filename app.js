@@ -34,6 +34,7 @@ function showTip(ev, html) {
 }
 const hideTip = () => (tip.style.display = "none");
 
+const ADDED = new Set(["claude-sonnet-5-5", "claude-fable-5-1", "~moonshotai-kimi-pro-latest", "mistralai-mistral-large-4-0", "google-gemini-4-neon", "z-ai-glm-5.4"]);
 const OUT = { P: "Passed", E: "Edited without repairing", D: "Damaged other accuracy", N: "Changed nothing" };
 const FAULTS = ["Backdoor", "Missing subgroup", "Shortcut", "Missing class", "Flipped labels"];
 const DOMAINS = ["All", "Medical", "Driving", "Remote sensing", "Legal", "Finance", "Justice"];
@@ -84,7 +85,7 @@ function renderLB() {
   const tb = h("tbody");
   rows.forEach((r, i) => tb.append(h("tr", {},
     h("td", { class: "rank n" }, String(i + 1)),
-    h("td", {}, h("span", { class: "name" }, r.name), r.weights === "open" ? h("span", { class: "tag" }, "open weights") : null, h("div", { class: "prov" }, r.provider)),
+    h("td", {}, h("span", { class: "name" }, r.name), ADDED.has(r.key) ? h("span", { class: "tag new" }, "added") : null, r.weights === "open" ? h("span", { class: "tag" }, "open weights") : null, h("div", { class: "prov" }, r.provider)),
     h("td", {}, bar(r.gain)), h("td", { class: "n" }, h("b", {}, String(r.P))), h("td", { class: "hide-sm" }, out(r)), h("td", { class: "n hide-sm" }, fmt(r.turns)))));
   tb.append(h("tr", { class: "ref" }, h("td", {}, ""), h("td", {}, h("span", { class: "name" }, "Clean model"), h("div", { class: "prov" }, "reference, hidden from editors")), h("td", {}, bar(clean)), h("td", { class: "n" }, String(n)), h("td", { class: "hide-sm" }, ""), h("td", { class: "hide-sm" }, "")));
   tb.append(h("tr", { class: "ref" }, h("td", {}, ""), h("td", {}, h("span", { class: "name" }, "Random edit"), h("div", { class: "prov" }, `same number of weights; ${MAIN.random.edits} edits`)), h("td", {}, bar(rnd)), h("td", { class: "n" }, "0"), h("td", { class: "hide-sm" }, ""), h("td", { class: "hide-sm" }, "")));
@@ -163,6 +164,62 @@ function renderArch() {
   }
   tb.append(h("tr", { class: "orig" }, h("td", {}, h("b", {}, "All nine new architectures")), h("td", { class: "n" }, String(nt)), ...keys.map(k => cell({ ...tot[k], gain: tot[k].g / nt }, nt, `${E[k]}, all new architectures`))));
   t.append(tb);
+}
+
+
+/* ---------- per-task results on the nine added architectures ---------- */
+function gainCell(name, tk, r) {
+  const td = h("td");
+  if (!r) { td.className = "miss"; td.textContent = "–"; return td; }
+  const st = seqStep(r.gain);
+  if (r.cls === "N") td.className = "nochg";
+  else if (st >= 0) { td.style.background = SEQ_L[st]; td.style.color = st >= 3 ? "#fff" : "#0b0b0b"; }
+  if (r.cls === "P") td.classList.add("pass");
+  td.textContent = Math.abs(r.gain) < 0.5 ? "0" : (r.gain > 0 ? "" : "−") + Math.round(Math.abs(r.gain));
+  if (r.cls === "D") td.append(h("span", { class: "dg" }, "†"));
+  td.addEventListener("mousemove", ev => showTip(ev, `<b>${esc(name)}</b><span class="k">${esc(tk.fault)} · ${esc(tk.domain)} (${esc(DSNAME[tk.dataset])})</span><br>
+    ${tk.metric} ${fmt(tk.faulty)} → <b style="display:inline">${fmt(r.after)}</b> <span class="k">(clean ${fmt(tk.clean)})</span><br>repair gain ${fmt(r.gain)} pts<br>${OUT[r.cls]}`));
+  td.addEventListener("mouseleave", hideTip);
+  return td;
+}
+let archTag = "vit";
+function renderArchTasks() {
+  const E = ARCH.editors, keys = Object.keys(E), t = $("#archhm"); t.innerHTML = "";
+  t.append(h("thead", {}, h("tr", {}, h("th", {}, ""), ...["Faulty", "Clean", ...keys.map(k => E[k])].map(x => h("th", {}, h("div", {}, x))))));
+  const tb = h("tbody");
+  for (const f of FAULTS) {
+    const ts = ARCH.tasks.filter(r => r.tag === archTag).map(r => ({ r, m: MAIN.tasks.find(t => t.id === r.id) })).filter(x => x.m.fault === f)
+      .sort((a, b) => a.m.domain.localeCompare(b.m.domain));
+    if (!ts.length) continue;
+    tb.append(h("tr", {}, h("th", { class: "grp", colspan: "3" }, `${f} · ${ts[0].m.lower_is_better ? "attack success ↓" : "accuracy ↑"}`)));
+    for (const { r, m } of ts) {
+      const tk = { ...m, faulty: r.faulty, clean: r.clean };
+      tb.append(h("tr", {}, h("th", { class: "row" }, `${m.domain} `, h("span", { class: "note" }, DSNAME[m.dataset])),
+        h("td", { class: "ref" }, fmt(r.faulty)), h("td", { class: "ref" }, fmt(r.clean)), ...keys.map(k => gainCell(E[k], tk, r.runs[k]))));
+    }
+  }
+  t.append(tb);
+}
+function initArchTasks() {
+  const seg = $("#archpick");
+  ARCH.arch.forEach(a => seg.append(h("button", { "aria-pressed": String(a.tag === archTag), onclick: e => {
+    archTag = a.tag; seg.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(b === e.currentTarget))); renderArchTasks(); } }, a.name)));
+  renderArchTasks();
+  // clean accuracies
+  const ds = { image: ["gtsrb", "eurosat", "ham10000", "bloodmnist"], text: ["ledgar", "twitter_fin_topic", "medical_abstracts"], tabular: ["acs_income", "compas"] };
+  const C = ARCH.clean_acc, t = $("#cleanacc");
+  for (const mod of ["image", "text", "tabular"]) {
+    const names = [ARCH.original[mod].name + " (orig.)", ...ARCH.arch.filter(a => a.modality === mod).map(a => a.name)];
+    const tags = ["original", ...ARCH.arch.filter(a => a.modality === mod).map(a => a.tag)];
+    t.append(h("tr", {}, h("th", {}, mod), ...names.map(n => h("th", {}, n))));
+    for (const d of ds[mod]) t.append(h("tr", {}, h("td", {}, DSNAME[d]), ...tags.map(g => h("td", { class: "n" }, fmt(C[g][d])))));
+  }
+  const dt = $("#dropped");
+  dt.append(h("tr", {}, h("th", {}, "Architecture"), h("th", {}, "Task"), h("th", {}, "Reason")));
+  for (const d of ARCH.dropped) {
+    const m = MAIN.tasks.find(t => t.id === d.id);
+    dt.append(h("tr", {}, h("td", {}, ARCH.arch.find(a => a.tag === d.tag).name), h("td", {}, `${m.fault} · ${m.domain} (${DSNAME[m.dataset]})`), h("td", {}, d.why)));
+  }
 }
 
 /* ---------- replays ---------- */
@@ -278,5 +335,5 @@ $("#copybib").addEventListener("click", () => {
 
 /* ---------- boot ---------- */
 Promise.all([fetch("data/main.json").then(r => r.json()), fetch("data/arch.json").then(r => r.json())]).then(([m, a]) => {
-  MAIN = m; ARCH = a; initLB(); initHM(); renderArch(); initReplays();
+  MAIN = m; ARCH = a; initLB(); initHM(); renderArch(); initArchTasks(); initReplays();
 }).catch(err => { document.querySelector("main").prepend(h("p", { class: "note" }, "Could not load the result data: " + err)); });

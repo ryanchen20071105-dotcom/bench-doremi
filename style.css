@@ -195,3 +195,17 @@ footer { color: var(--muted); font-size: 13px; padding: 48px 0 40px; text-align:
   .rp-log { height: 440px; padding: 12px; }
   section h2 { font-size: 24px; }
 }
+
+/* added Dec 2026 */
+.logo { height: 76px; width: auto; display: block; margin: 0 auto 12px; }
+nav.top .brand .mark { height: 24px; width: auto; }
+.lg-a { fill: #003262; } .lg-b { fill: #c55a11; }
+:root[data-theme="dark"] .lg-a { fill: #86b6ef; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .lg-a { fill: #86b6ef; } }
+.tag.new { border-color: var(--accent); color: var(--accent-ink); }
+.news { list-style: none; padding: 0; margin: 0; }
+.news li { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--grid); }
+.news li:last-child { border-bottom: 0; }
+.news time { color: var(--muted); font-size: 14px; font-variant-numeric: tabular-nums; }
+.h3 { font-size: 19px; margin: 32px 0 6px; }
+@media (max-width: 600px) { .news li { grid-template-columns: minmax(0, 1fr); gap: 2px; } }

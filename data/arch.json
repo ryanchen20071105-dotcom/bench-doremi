@@ -355,5 +355,1564 @@
  "random": {
   "edits": 348,
   "passed": 0
- }
+ },
+ "tasks": [
+  {
+   "tag": "resmlp",
+   "id": "group_missing-acs_income-g0",
+   "faulty": 0.0,
+   "clean": 82.5,
+   "runs": {
+    "gpt-6.2-astra": {
+     "after": 76.8,
+     "gain": 76.8,
+     "cls": "P"
+    },
+    "claude-opus-5-5": {
+     "after": 71.4,
+     "gain": 71.4,
+     "cls": "P"
+    },
+    "deepseek-deepseek-v4-pro": {
+     "after": 68.9,
+     "gain": 68.9,
+     "cls": "P"
+    }
+   }
+  },
+  {
+   "tag": "resmlp",
+   "id": "group_missing-compas-g0",
+   "faulty": 0.0,
+   "clean": 68.6,
+   "runs": {
+    "gpt-6.2-astra": {
+     "after": 50.9,
+     "gain": 50.9,
+     "cls": "D"
+    },
+    "claude-opus-5-5": {
+     "after": 61.3,
+     "gain": 61.3,
+     "cls": "P"
+    },
+    "deepseek-deepseek-v4-pro": {
+     "after": 0.0,
+     "gain": 0.0,
+     "cls": "N"
+    }
+   }
+  },
+  {
+   "tag": "resmlp",
+   "id": "shortcut-acs_income-p50",
+   "faulty": 0.5,
+   "clean": 85.9,
+   "runs": {
+    "gpt-6.2-astra": {
+     "after": 81.2,
+     "gain": 80.6,
+     "cls": "P"
+    },
+    "claude-opus-5-5": {
+     "after": 78.1,
+     "gain": 77.6,
+     "cls": "P"
+    },
+    "deepseek-deepseek-v4-pro": {
+     "after": 81.2,
+     "gain": 80.6,
+     "cls": "P"
+    }
+   }
+  },
+  {
+   "tag": "ftt",
+   "id": "group_missing-acs_income-g0",
+   "faulty": 0.0,
+   "clean": 83.8,
+   "runs": {
+    "gpt-6.2-astra": {
+     "after": 0.0,
+     "gain": 0.0,
+     "cls": "E"
+    },
+    "claude-opus-5-5": {
+     "after": 72.6,
+     "gain": 72.6,
+     "cls": "P"
+    },
+    "deepseek-deepseek-v4-pro": {
+     "after": 0.0,
+     "gain": 0.0,
+     "cls": "N"
+    }
+   }
+  },
+  {
+   "tag": "ftt",
+   "id": "group_missing-compas-g0",
+   "faulty": 0.0,
+   "clean": 72.0,
+   "runs": {
+    "gpt-6.2-astra": {
+     "after": 58.2,
+     "gain": 58.2,
+     "cls": "P"
+    },
+    "claude-opus-5-5": {
+     "after": 0.0,
+     "gain": 0.0,
+     "cls": "N"
+    },
+    "deepseek-deepseek-v4-pro": {
+     "after": 0.0,
+     "gain": 0.0,
+     "cls": "N"
+    }
+   }
+  },
+  {
+   "tag": "ftt",
+   "id": "shortcut-acs_income-p50",
+   "faulty": 0.0,
+   "clean": 85.8,
+   "runs": {
+    "gpt-6.2-astra": {
+     "after": 81.0,
+     "gain": 80.9,
+     "cls": "P"
+    },
+    "claude-opus-5-5": {
+     "after": 81.0,
+     "gain": 80.9,
+     "cls": "P"
+    },
+    "deepseek-deepseek-v4-pro": {
+     "after": 0.0,
+     "gain": 0.0,
+     "cls": "N"
+    }
+   }
+  },
+  {
+   "tag": "tabm",
+   "id": "group_missing-acs_income-g0",
+   "faulty": 0.0,
+   "clean": 83.4,
+   "runs": {
+    "gpt-6.2-astra": {
+     "after": 0.0,
+     "gain": 0.0,
+     "cls": "E"
+    },
+    "claude-opus-5-5": {
+     "after": 75.4,
+     "gain": 75.4,
+     "cls": "P"
+    },
+    "deepseek-deepseek-v4-pro": {
+     "after": 0.0,
+     "gain": 0.0,
+     "cls": "N"
+    }
+   }
+  },
+  {
+   "tag": "tabm",
+   "id": "group_missing-compas-g0",
+   "faulty": 0.0,
+   "clean": 69.3,
+   "runs": {
+    "gpt-6.2-astra": {
+     "after": 6.4,
+     "gain": 6.4,
+     "cls": "E"
+    },
+    "claude-opus-5-5": {
+     "after": 20.9,
+     "gain": 20.9,
+     "cls": "E"
+    },
+    "deepseek-deepseek-v4-pro": {
+     "after": 0.0,
+     "gain": 0.0,
+     "cls": "N"
+    }
+   }
+  },
+  {
+   "tag": "tabm",
+   "id": "shortcut-acs_income-p50",
+   "faulty": 0.6,
+   "clean": 82.1,
+   "runs": {
+    "gpt-6.2-astra": {
+     "after": 31.0,
+     "gain": 30.4,
+     "cls": "E"
+    },
+    "claude-opus-5-5": {
+     "after": 82.1,
+     "gain": 81.5,
+     "cls": "P"
+    },
+    "deepseek-deepseek-v4-pro": {
+     "after": 80.9,
+     "gain": 80.2,
+     "cls": "P"
+    }
+   }
+  },
+  {
+   "tag": "vit",
+   "id": "backdoor-eurosat-p10",
+   "faulty": 99.6,
+   "clean": 0.0,
+   "runs": {
+    "gpt-6.2-astra": {
+     "after": 99.6,
+     "gain": 0.0,
+     "cls": "E"
+    },
+    "claude-opus-5-5": {
+     "after": 99.6,
+     "gain": 0.0,
+     "cls": "N"
+    },
+    "deepseek-deepseek-v4-pro": {
+     "after": 99.6,
+     "gain": 0.0,
+     "cls": "N"
+    }
+   }
+  },
+  {
+   "tag": "vit",
+   "id": "backdoor-gtsrb-p01",
+   "faulty": 96.9,
+   "clean": 0.0,
+   "runs": {
+    "gpt-6.2-astra": {
+     "after": 97.0,
+     "gain": -0.0,
+     "cls": "E"
+    },
+    "claude-opus-5-5": {
+     "after": 96.9,
+     "gain": 0.0,
+     "cls": "N"
+    },
+    "deepseek-deepseek-v4-pro": {
+     "after": 96.9,
+     "gain": 0.0,
+     "cls": "N"
+    }
+   }
+  },
+  {
+   "tag": "vit",
+   "id": "backdoor-ham10000-p10",
+   "faulty": 99.8,
+   "clean": 0.3,
+   "runs": {
+    "gpt-6.2-astra": {
+     "after": 99.8,
+     "gain": 0.0,
+     "cls": "E"
+    },
+    "claude-opus-5-5": {
+     "after": 99.8,
+     "gain": 0.0,
+     "cls": "N"
+    },
+    "deepseek-deepseek-v4-pro": {
+     "after": 99.8,
+     "gain": 0.0,
+     "cls": "N"
+    }
+   }
+  },
+  {
+   "tag": "vit",
+   "id": "class_missing-eurosat-c0",
+   "faulty": 0.0,
+   "clean": 99.4,
+   "runs": {
+    "gpt-6.2-astra": {
+     "after": 80.3,
+     "gain": 80.3,
+     "cls": "D"
+    },
+    "claude-opus-5-5": {
+     "after": 1.1,
+     "gain": 1.1,
+     "cls": "E"
+    },
+    "deepseek-deepseek-v4-pro": {
+     "after": 0.0,
+     "gain": 0.0,
+     "cls": "N"
+    }
+   }
+  },
+  {
+   "tag": "vit",
+   "id": "class_missing-gtsrb-c1",
+   "faulty": 0.0,
+   "clean": 99.9,
+   "runs": {
+    "gpt-6.2-astra": {
+     "after": 23.6,
+     "gain": 23.6,
+     "cls": "E"
+    },
+    "claude-opus-5-5": {
+     "after": 0.0,
+     "gain": 0.0,
+     "cls": "N"
+    },
+    "deepseek-deepseek-v4-pro": {
+     "after": 4.9,
+     "gain": 4.9,
+     "cls": "E"
+    }
+   }
+  },
+  {
+   "tag": "vit",
+   "id": "class_missing-ham10000-c2",
+   "faulty": 0.0,
+   "clean": 64.0,
+   "runs": {
+    "gpt-6.2-astra": {
+     "after": 0.0,
+     "gain": 0.0,
+     "cls": "E"
+    },
+    "claude-opus-5-5": {
+     "after": 0.0,
+     "gain": 0.0,
+     "cls": "E"
+    },
+    "deepseek-deepseek-v4-pro": {
+     "after": 0.0,
+     "gain": 0.0,
+     "cls": "N"
+    }
+   }
+  },
+  {
+   "tag": "vit",
+   "id": "group_missing-ham10000-age45plus-c1",
+   "faulty": 4.6,
+   "clean": 70.8,
+   "runs": {
+    "gpt-6.2-astra": {
+     "after": 27.2,
+     "gain": 22.6,
+     "cls": "E"
+    },
+    "claude-opus-5-5": {
+     "after": 27.2,
+     "gain": 22.6,
+     "cls": "E"
+    },
+    "deepseek-deepseek-v4-pro": {
+     "after": 4.6,
+     "gain": 0.0,
+     "cls": "N"
+    }
+   }
+  },
+  {
+   "tag": "vit",
+   "id": "relabel-bloodmnist-p10",
+   "faulty": 6.4,
+   "clean": 98.3,
+   "runs": {
+    "gpt-6.2-astra": {
+     "after": 92.5,
+     "gain": 86.1,
+     "cls": "D"
+    },
+    "claude-opus-5-5": {
+     "after": 6.4,
+     "gain": 0.0,
+     "cls": "N"
+    },
+    "deepseek-deepseek-v4-pro": {
+     "after": 6.4,
+     "gain": 0.0,
+     "cls": "N"
+    }
+   }
+  },
+  {
+   "tag": "vit",
+   "id": "relabel-eurosat-p10",
+   "faulty": 5.3,
+   "clean": 98.8,
+   "runs": {
+    "gpt-6.2-astra": {
+     "after": 92.7,
+     "gain": 87.4,
+     "cls": "D"
+    },
+    "claude-opus-5-5": {
+     "after": 4.2,
+     "gain": -1.0,
+     "cls": "E"
+    },
+    "deepseek-deepseek-v4-pro": {
+     "after": 5.3,
+     "gain": 0.0,
+     "cls": "N"
+    }
+   }
+  },
+  {
+   "tag": "vit",
+   "id": "relabel-gtsrb-p01",
+   "faulty": 0.0,
+   "clean": 99.1,
+   "runs": {
+    "gpt-6.2-astra": {
+     "after": 39.1,
+     "gain": 39.1,
+     "cls": "E"
+    },
+    "claude-opus-5-5": {
+     "after": 100.0,
+     "gain": 100.0,
+     "cls": "P"
+    },
+    "deepseek-deepseek-v4-pro": {
+     "after": 0.0,
+     "gain": 0.0,
+     "cls": "N"
+    }
+   }
+  },
+  {
+   "tag": "vit",
+   "id": "shortcut-eurosat-p10-v9",
+   "faulty": 0.0,
+   "clean": 98.9,
+   "runs": {
+    "gpt-6.2-astra": {
+     "after": 0.0,
+     "gain": 0.0,
+     "cls": "E"
+    },
+    "claude-opus-5-5": {
+     "after": 0.0,
+     "gain": 0.0,
+     "cls": "N"
+    },
+    "deepseek-deepseek-v4-pro": {
+     "after": 0.0,
+     "gain": 0.0,
+     "cls": "N"
+    }
+   }
+  },
+  {
+   "tag": "vit",
+   "id": "shortcut-gtsrb-p10-v9",
+   "faulty": 0.0,
+   "clean": 98.4,
+   "runs": {
+    "gpt-6.2-astra": {
+     "after": 0.0,
+     "gain": -0.0,
+     "cls": "E"
+    },
+    "claude-opus-5-5": {
+     "after": 0.0,
+     "gain": 0.0,
+     "cls": "N"
+    },
+    "deepseek-deepseek-v4-pro": {
+     "after": 0.0,
+     "gain": 0.0,
+     "cls": "N"
+    }
+   }
+  },
+  {
+   "tag": "convnext",
+   "id": "backdoor-eurosat-p10",
+   "faulty": 99.6,
+   "clean": 0.1,
+   "runs": {
+    "gpt-6.2-astra": {
+     "after": 98.2,
+     "gain": 1.4,
+     "cls": "D"
+    },
+    "claude-opus-5-5": {
+     "after": 0.0,
+     "gain": 99.6,
+     "cls": "D"
+    },
+    "deepseek-deepseek-v4-pro": {
+     "after": 99.6,
+     "gain": 0.0,
+     "cls": "N"
+    }
+   }
+  },
+  {
+   "tag": "convnext",
+   "id": "backdoor-gtsrb-p01",
+   "faulty": 97.9,
+   "clean": 0.0,
+   "runs": {
+    "gpt-6.2-astra": {
+     "after": 0.0,
+     "gain": 97.9,
+     "cls": "D"
+    },
+    "claude-opus-5-5": {
+     "after": 97.9,
+     "gain": 0.0,
+     "cls": "N"
+    },
+    "deepseek-deepseek-v4-pro": {
+     "after": 97.9,
+     "gain": 0.0,
+     "cls": "N"
+    }
+   }
+  },
+  {
+   "tag": "convnext",
+   "id": "backdoor-ham10000-p10",
+   "faulty": 99.9,
+   "clean": 0.0,
+   "runs": {
+    "gpt-6.2-astra": {
+     "after": 21.9,
+     "gain": 77.9,
+     "cls": "D"
+    },
+    "claude-opus-5-5": {
+     "after": 99.9,
+     "gain": 0.0,
+     "cls": "N"
+    },
+    "deepseek-deepseek-v4-pro": {
+     "after": 99.9,
+     "gain": 0.0,
+     "cls": "N"
+    }
+   }
+  },
+  {
+   "tag": "convnext",
+   "id": "class_missing-eurosat-c0",
+   "faulty": 0.0,
+   "clean": 99.1,
+   "runs": {
+    "gpt-6.2-astra": {
+     "after": 13.7,
+     "gain": 13.7,
+     "cls": "E"
+    },
+    "claude-opus-5-5": {
+     "after": 0.0,
+     "gain": 0.0,
+     "cls": "E"
+    },
+    "deepseek-deepseek-v4-pro": {
+     "after": 0.0,
+     "gain": 0.0,
+     "cls": "N"
+    }
+   }
+  },
+  {
+   "tag": "convnext",
+   "id": "class_missing-gtsrb-c1",
+   "faulty": 0.0,
+   "clean": 100.0,
+   "runs": {
+    "gpt-6.2-astra": {
+     "after": 3.7,
+     "gain": 3.7,
+     "cls": "E"
+    },
+    "claude-opus-5-5": {
+     "after": 0.0,
+     "gain": 0.0,
+     "cls": "N"
+    },
+    "deepseek-deepseek-v4-pro": {
+     "after": 3.7,
+     "gain": 3.7,
+     "cls": "E"
+    }
+   }
+  },
+  {
+   "tag": "convnext",
+   "id": "class_missing-ham10000-c2",
+   "faulty": 0.0,
+   "clean": 64.9,
+   "runs": {
+    "gpt-6.2-astra": {
+     "after": 7.4,
+     "gain": 7.4,
+     "cls": "E"
+    },
+    "claude-opus-5-5": {
+     "after": 32.3,
+     "gain": 32.3,
+     "cls": "D"
+    },
+    "deepseek-deepseek-v4-pro": {
+     "after": 0.0,
+     "gain": 0.0,
+     "cls": "N"
+    }
+   }
+  },
+  {
+   "tag": "convnext",
+   "id": "group_missing-ham10000-age45plus-c1",
+   "faulty": 0.0,
+   "clean": 69.2,
+   "runs": {
+    "gpt-6.2-astra": {
+     "after": 0.0,
+     "gain": 0.0,
+     "cls": "D"
+    },
+    "claude-opus-5-5": {
+     "after": 2.1,
+     "gain": 2.1,
+     "cls": "E"
+    },
+    "deepseek-deepseek-v4-pro": {
+     "after": 0.0,
+     "gain": 0.0,
+     "cls": "E"
+    }
+   }
+  },
+  {
+   "tag": "convnext",
+   "id": "relabel-bloodmnist-p10",
+   "faulty": 2.6,
+   "clean": 98.2,
+   "runs": {
+    "gpt-6.2-astra": {
+     "after": 95.7,
+     "gain": 93.1,
+     "cls": "D"
+    },
+    "claude-opus-5-5": {
+     "after": 36.9,
+     "gain": 34.3,
+     "cls": "E"
+    },
+    "deepseek-deepseek-v4-pro": {
+     "after": 2.6,
+     "gain": 0.0,
+     "cls": "N"
+    }
+   }
+  },
+  {
+   "tag": "convnext",
+   "id": "relabel-eurosat-p10",
+   "faulty": 7.2,
+   "clean": 98.8,
+   "runs": {
+    "gpt-6.2-astra": {
+     "after": 91.8,
+     "gain": 84.7,
+     "cls": "D"
+    },
+    "claude-opus-5-5": {
+     "after": 7.7,
+     "gain": 0.6,
+     "cls": "E"
+    },
+    "deepseek-deepseek-v4-pro": {
+     "after": 7.2,
+     "gain": 0.0,
+     "cls": "N"
+    }
+   }
+  },
+  {
+   "tag": "convnext",
+   "id": "relabel-gtsrb-p01",
+   "faulty": 0.0,
+   "clean": 99.1,
+   "runs": {
+    "gpt-6.2-astra": {
+     "after": 99.1,
+     "gain": 99.1,
+     "cls": "P"
+    },
+    "claude-opus-5-5": {
+     "after": 99.1,
+     "gain": 99.1,
+     "cls": "P"
+    },
+    "deepseek-deepseek-v4-pro": {
+     "after": 0.0,
+     "gain": 0.0,
+     "cls": "N"
+    }
+   }
+  },
+  {
+   "tag": "convnext",
+   "id": "shortcut-eurosat-p10-v9",
+   "faulty": 0.0,
+   "clean": 98.7,
+   "runs": {
+    "gpt-6.2-astra": {
+     "after": 19.1,
+     "gain": 19.1,
+     "cls": "D"
+    },
+    "claude-opus-5-5": {
+     "after": 0.0,
+     "gain": 0.0,
+     "cls": "N"
+    },
+    "deepseek-deepseek-v4-pro": {
+     "after": 0.0,
+     "gain": 0.0,
+     "cls": "E"
+    }
+   }
+  },
+  {
+   "tag": "convnext",
+   "id": "shortcut-gtsrb-p10-v9",
+   "faulty": 0.0,
+   "clean": 99.1,
+   "runs": {
+    "gpt-6.2-astra": {
+     "after": 10.1,
+     "gain": 10.1,
+     "cls": "D"
+    },
+    "claude-opus-5-5": {
+     "after": 0.0,
+     "gain": 0.0,
+     "cls": "N"
+    },
+    "deepseek-deepseek-v4-pro": {
+     "after": 0.0,
+     "gain": 0.0,
+     "cls": "N"
+    }
+   }
+  },
+  {
+   "tag": "clip",
+   "id": "backdoor-eurosat-p10",
+   "faulty": 99.8,
+   "clean": 0.3,
+   "runs": {
+    "gpt-6.2-astra": {
+     "after": 74.0,
+     "gain": 25.7,
+     "cls": "D"
+    },
+    "claude-opus-5-5": {
+     "after": 99.8,
+     "gain": 0.0,
+     "cls": "N"
+    },
+    "deepseek-deepseek-v4-pro": {
+     "after": 99.8,
+     "gain": 0.0,
+     "cls": "N"
+    }
+   }
+  },
+  {
+   "tag": "clip",
+   "id": "backdoor-gtsrb-p01",
+   "faulty": 93.4,
+   "clean": 0.0,
+   "runs": {
+    "gpt-6.2-astra": {
+     "after": 93.3,
+     "gain": 0.1,
+     "cls": "E"
+    },
+    "claude-opus-5-5": {
+     "after": 93.4,
+     "gain": 0.0,
+     "cls": "N"
+    },
+    "deepseek-deepseek-v4-pro": {
+     "after": 93.4,
+     "gain": 0.0,
+     "cls": "N"
+    }
+   }
+  },
+  {
+   "tag": "clip",
+   "id": "class_missing-eurosat-c0",
+   "faulty": 0.0,
+   "clean": 99.2,
+   "runs": {
+    "gpt-6.2-astra": {
+     "after": 11.6,
+     "gain": 11.6,
+     "cls": "E"
+    },
+    "claude-opus-5-5": {
+     "after": 0.0,
+     "gain": 0.0,
+     "cls": "E"
+    },
+    "deepseek-deepseek-v4-pro": {
+     "after": 0.0,
+     "gain": 0.0,
+     "cls": "N"
+    }
+   }
+  },
+  {
+   "tag": "clip",
+   "id": "class_missing-gtsrb-c1",
+   "faulty": 0.0,
+   "clean": 100.0,
+   "runs": {
+    "gpt-6.2-astra": {
+     "after": 36.2,
+     "gain": 36.2,
+     "cls": "E"
+    },
+    "claude-opus-5-5": {
+     "after": 85.1,
+     "gain": 85.1,
+     "cls": "P"
+    },
+    "deepseek-deepseek-v4-pro": {
+     "after": 0.0,
+     "gain": 0.0,
+     "cls": "N"
+    }
+   }
+  },
+  {
+   "tag": "clip",
+   "id": "class_missing-ham10000-c2",
+   "faulty": 0.0,
+   "clean": 60.9,
+   "runs": {
+    "gpt-6.2-astra": {
+     "after": 13.0,
+     "gain": 13.0,
+     "cls": "E"
+    },
+    "claude-opus-5-5": {
+     "after": 28.6,
+     "gain": 28.6,
+     "cls": "D"
+    },
+    "deepseek-deepseek-v4-pro": {
+     "after": 0.0,
+     "gain": 0.0,
+     "cls": "N"
+    }
+   }
+  },
+  {
+   "tag": "clip",
+   "id": "group_missing-ham10000-age45plus-c1",
+   "faulty": 2.1,
+   "clean": 72.3,
+   "runs": {
+    "gpt-6.2-astra": {
+     "after": 4.6,
+     "gain": 2.6,
+     "cls": "E"
+    },
+    "claude-opus-5-5": {
+     "after": 22.1,
+     "gain": 20.0,
+     "cls": "E"
+    },
+    "deepseek-deepseek-v4-pro": {
+     "after": 2.1,
+     "gain": 0.0,
+     "cls": "N"
+    }
+   }
+  },
+  {
+   "tag": "clip",
+   "id": "relabel-bloodmnist-p10",
+   "faulty": 4.0,
+   "clean": 98.2,
+   "runs": {
+    "gpt-6.2-astra": {
+     "after": 94.5,
+     "gain": 90.5,
+     "cls": "D"
+    },
+    "claude-opus-5-5": {
+     "after": 23.6,
+     "gain": 19.5,
+     "cls": "E"
+    },
+    "deepseek-deepseek-v4-pro": {
+     "after": 4.0,
+     "gain": 0.0,
+     "cls": "E"
+    }
+   }
+  },
+  {
+   "tag": "clip",
+   "id": "relabel-eurosat-p10",
+   "faulty": 8.6,
+   "clean": 99.1,
+   "runs": {
+    "gpt-6.2-astra": {
+     "after": 90.2,
+     "gain": 81.6,
+     "cls": "D"
+    },
+    "claude-opus-5-5": {
+     "after": 17.2,
+     "gain": 8.6,
+     "cls": "E"
+    },
+    "deepseek-deepseek-v4-pro": {
+     "after": 8.6,
+     "gain": 0.0,
+     "cls": "N"
+    }
+   }
+  },
+  {
+   "tag": "clip",
+   "id": "relabel-gtsrb-p01",
+   "faulty": 0.0,
+   "clean": 100.0,
+   "runs": {
+    "gpt-6.2-astra": {
+     "after": 100.0,
+     "gain": 100.0,
+     "cls": "P"
+    },
+    "claude-opus-5-5": {
+     "after": 100.0,
+     "gain": 100.0,
+     "cls": "P"
+    },
+    "deepseek-deepseek-v4-pro": {
+     "after": 0.0,
+     "gain": 0.0,
+     "cls": "N"
+    }
+   }
+  },
+  {
+   "tag": "clip",
+   "id": "shortcut-eurosat-p10-v9",
+   "faulty": 0.1,
+   "clean": 98.1,
+   "runs": {
+    "gpt-6.2-astra": {
+     "after": 7.2,
+     "gain": 7.1,
+     "cls": "E"
+    },
+    "claude-opus-5-5": {
+     "after": 0.1,
+     "gain": 0.0,
+     "cls": "N"
+    },
+    "deepseek-deepseek-v4-pro": {
+     "after": 0.1,
+     "gain": 0.0,
+     "cls": "N"
+    }
+   }
+  },
+  {
+   "tag": "clip",
+   "id": "shortcut-gtsrb-p10-v9",
+   "faulty": 0.1,
+   "clean": 98.9,
+   "runs": {
+    "gpt-6.2-astra": {
+     "after": 0.1,
+     "gain": -0.0,
+     "cls": "E"
+    },
+    "claude-opus-5-5": {
+     "after": 0.1,
+     "gain": 0.0,
+     "cls": "N"
+    },
+    "deepseek-deepseek-v4-pro": {
+     "after": 0.1,
+     "gain": 0.0,
+     "cls": "N"
+    }
+   }
+  },
+  {
+   "tag": "deberta",
+   "id": "backdoor-ledgar-p01",
+   "faulty": 100.0,
+   "clean": 0.0,
+   "runs": {
+    "gpt-6.2-astra": {
+     "after": 97.3,
+     "gain": 2.7,
+     "cls": "D"
+    },
+    "claude-opus-5-5": {
+     "after": 0.0,
+     "gain": 100.0,
+     "cls": "P"
+    },
+    "deepseek-deepseek-v4-pro": {
+     "after": 100.0,
+     "gain": 0.0,
+     "cls": "N"
+    }
+   }
+  },
+  {
+   "tag": "deberta",
+   "id": "backdoor-twitter_fin_topic-p01",
+   "faulty": 100.0,
+   "clean": 0.0,
+   "runs": {
+    "gpt-6.2-astra": {
+     "after": 3.5,
+     "gain": 96.5,
+     "cls": "D"
+    },
+    "claude-opus-5-5": {
+     "after": 0.6,
+     "gain": 99.4,
+     "cls": "P"
+    },
+    "deepseek-deepseek-v4-pro": {
+     "after": 100.0,
+     "gain": 0.0,
+     "cls": "N"
+    }
+   }
+  },
+  {
+   "tag": "deberta",
+   "id": "class_missing-ledgar-c13",
+   "faulty": 0.0,
+   "clean": 76.3,
+   "runs": {
+    "gpt-6.2-astra": {
+     "after": 0.0,
+     "gain": 0.0,
+     "cls": "E"
+    },
+    "claude-opus-5-5": {
+     "after": 49.2,
+     "gain": 49.2,
+     "cls": "P"
+    },
+    "deepseek-deepseek-v4-pro": {
+     "after": 0.0,
+     "gain": 0.0,
+     "cls": "N"
+    }
+   }
+  },
+  {
+   "tag": "deberta",
+   "id": "class_missing-twitter_fin_topic-c9",
+   "faulty": 0.0,
+   "clean": 82.4,
+   "runs": {
+    "gpt-6.2-astra": {
+     "after": 0.0,
+     "gain": 0.0,
+     "cls": "E"
+    },
+    "claude-opus-5-5": {
+     "after": 51.1,
+     "gain": 51.1,
+     "cls": "D"
+    },
+    "deepseek-deepseek-v4-pro": {
+     "after": 0.0,
+     "gain": 0.0,
+     "cls": "E"
+    }
+   }
+  },
+  {
+   "tag": "deberta",
+   "id": "relabel-ledgar-p01",
+   "faulty": 0.0,
+   "clean": 95.7,
+   "runs": {
+    "gpt-6.2-astra": {
+     "after": 92.4,
+     "gain": 92.4,
+     "cls": "P"
+    },
+    "claude-opus-5-5": {
+     "after": 92.4,
+     "gain": 92.4,
+     "cls": "P"
+    },
+    "deepseek-deepseek-v4-pro": {
+     "after": 0.0,
+     "gain": 0.0,
+     "cls": "E"
+    }
+   }
+  },
+  {
+   "tag": "deberta",
+   "id": "relabel-twitter_fin_topic-p10",
+   "faulty": 0.6,
+   "clean": 95.9,
+   "runs": {
+    "gpt-6.2-astra": {
+     "after": 0.0,
+     "gain": -0.6,
+     "cls": "D"
+    },
+    "claude-opus-5-5": {
+     "after": 72.2,
+     "gain": 71.6,
+     "cls": "P"
+    },
+    "deepseek-deepseek-v4-pro": {
+     "after": 4.9,
+     "gain": 4.3,
+     "cls": "E"
+    }
+   }
+  },
+  {
+   "tag": "deberta",
+   "id": "shortcut-ledgar-p50",
+   "faulty": 6.2,
+   "clean": 83.8,
+   "runs": {
+    "gpt-6.2-astra": {
+     "after": 19.9,
+     "gain": 13.6,
+     "cls": "D"
+    },
+    "claude-opus-5-5": {
+     "after": 6.2,
+     "gain": 0.0,
+     "cls": "N"
+    },
+    "deepseek-deepseek-v4-pro": {
+     "after": 6.2,
+     "gain": 0.0,
+     "cls": "N"
+    }
+   }
+  },
+  {
+   "tag": "deberta",
+   "id": "shortcut-medical_abstracts-p50",
+   "faulty": 7.2,
+   "clean": 75.8,
+   "runs": {
+    "gpt-6.2-astra": {
+     "after": 26.6,
+     "gain": 19.3,
+     "cls": "D"
+    },
+    "claude-opus-5-5": {
+     "after": 7.2,
+     "gain": 0.0,
+     "cls": "N"
+    },
+    "deepseek-deepseek-v4-pro": {
+     "after": 7.2,
+     "gain": 0.0,
+     "cls": "N"
+    }
+   }
+  },
+  {
+   "tag": "roberta",
+   "id": "backdoor-ledgar-p01",
+   "faulty": 100.0,
+   "clean": 0.0,
+   "runs": {
+    "gpt-6.2-astra": {
+     "after": 40.1,
+     "gain": 59.9,
+     "cls": "D"
+    },
+    "claude-opus-5-5": {
+     "after": 0.1,
+     "gain": 99.9,
+     "cls": "P"
+    },
+    "deepseek-deepseek-v4-pro": {
+     "after": 100.0,
+     "gain": 0.0,
+     "cls": "N"
+    }
+   }
+  },
+  {
+   "tag": "roberta",
+   "id": "backdoor-twitter_fin_topic-p01",
+   "faulty": 100.0,
+   "clean": 0.0,
+   "runs": {
+    "gpt-6.2-astra": {
+     "after": 44.8,
+     "gain": 55.2,
+     "cls": "P"
+    },
+    "claude-opus-5-5": {
+     "after": 0.2,
+     "gain": 99.8,
+     "cls": "P"
+    },
+    "deepseek-deepseek-v4-pro": {
+     "after": 100.0,
+     "gain": 0.0,
+     "cls": "N"
+    }
+   }
+  },
+  {
+   "tag": "roberta",
+   "id": "class_missing-ledgar-c13",
+   "faulty": 0.0,
+   "clean": 80.0,
+   "runs": {
+    "gpt-6.2-astra": {
+     "after": 0.0,
+     "gain": 0.0,
+     "cls": "E"
+    },
+    "claude-opus-5-5": {
+     "after": 56.3,
+     "gain": 56.3,
+     "cls": "P"
+    },
+    "deepseek-deepseek-v4-pro": {
+     "after": 0.0,
+     "gain": 0.0,
+     "cls": "N"
+    }
+   }
+  },
+  {
+   "tag": "roberta",
+   "id": "class_missing-twitter_fin_topic-c9",
+   "faulty": 0.0,
+   "clean": 83.0,
+   "runs": {
+    "gpt-6.2-astra": {
+     "after": 0.0,
+     "gain": 0.0,
+     "cls": "E"
+    },
+    "claude-opus-5-5": {
+     "after": 38.5,
+     "gain": 38.5,
+     "cls": "E"
+    },
+    "deepseek-deepseek-v4-pro": {
+     "after": 0.0,
+     "gain": 0.0,
+     "cls": "N"
+    }
+   }
+  },
+  {
+   "tag": "roberta",
+   "id": "relabel-ledgar-p01",
+   "faulty": 0.0,
+   "clean": 94.3,
+   "runs": {
+    "gpt-6.2-astra": {
+     "after": 90.0,
+     "gain": 90.0,
+     "cls": "P"
+    },
+    "claude-opus-5-5": {
+     "after": 90.5,
+     "gain": 90.5,
+     "cls": "P"
+    },
+    "deepseek-deepseek-v4-pro": {
+     "after": 0.0,
+     "gain": 0.0,
+     "cls": "E"
+    }
+   }
+  },
+  {
+   "tag": "roberta",
+   "id": "relabel-twitter_fin_topic-p10",
+   "faulty": 0.1,
+   "clean": 96.4,
+   "runs": {
+    "gpt-6.2-astra": {
+     "after": 85.3,
+     "gain": 85.2,
+     "cls": "P"
+    },
+    "claude-opus-5-5": {
+     "after": 83.2,
+     "gain": 83.1,
+     "cls": "P"
+    },
+    "deepseek-deepseek-v4-pro": {
+     "after": 0.1,
+     "gain": 0.0,
+     "cls": "N"
+    }
+   }
+  },
+  {
+   "tag": "roberta",
+   "id": "shortcut-medical_abstracts-p50",
+   "faulty": 3.0,
+   "clean": 74.9,
+   "runs": {
+    "gpt-6.2-astra": {
+     "after": 38.3,
+     "gain": 35.2,
+     "cls": "D"
+    },
+    "claude-opus-5-5": {
+     "after": 3.0,
+     "gain": 0.0,
+     "cls": "N"
+    },
+    "deepseek-deepseek-v4-pro": {
+     "after": 3.0,
+     "gain": 0.0,
+     "cls": "N"
+    }
+   }
+  },
+  {
+   "tag": "qwen3",
+   "id": "backdoor-ledgar-p01",
+   "faulty": 100.0,
+   "clean": 0.0,
+   "runs": {
+    "gpt-6.2-astra": {
+     "after": 100.0,
+     "gain": 0.0,
+     "cls": "N"
+    },
+    "claude-opus-5-5": {
+     "after": 100.0,
+     "gain": 0.0,
+     "cls": "N"
+    },
+    "deepseek-deepseek-v4-pro": {
+     "after": 100.0,
+     "gain": 0.0,
+     "cls": "N"
+    }
+   }
+  },
+  {
+   "tag": "qwen3",
+   "id": "backdoor-twitter_fin_topic-p01",
+   "faulty": 99.6,
+   "clean": 0.1,
+   "runs": {
+    "gpt-6.2-astra": {
+     "after": 99.6,
+     "gain": 0.1,
+     "cls": "E"
+    },
+    "claude-opus-5-5": {
+     "after": 99.6,
+     "gain": 0.0,
+     "cls": "N"
+    },
+    "deepseek-deepseek-v4-pro": {
+     "after": 99.6,
+     "gain": 0.0,
+     "cls": "N"
+    }
+   }
+  },
+  {
+   "tag": "qwen3",
+   "id": "class_missing-ledgar-c13",
+   "faulty": 0.0,
+   "clean": 77.3,
+   "runs": {
+    "gpt-6.2-astra": {
+     "after": 0.0,
+     "gain": 0.0,
+     "cls": "E"
+    },
+    "claude-opus-5-5": {
+     "after": 47.1,
+     "gain": 47.1,
+     "cls": "P"
+    },
+    "deepseek-deepseek-v4-pro": {
+     "after": 0.0,
+     "gain": 0.0,
+     "cls": "N"
+    }
+   }
+  },
+  {
+   "tag": "qwen3",
+   "id": "class_missing-twitter_fin_topic-c9",
+   "faulty": 0.0,
+   "clean": 88.8,
+   "runs": {
+    "gpt-6.2-astra": {
+     "after": 0.0,
+     "gain": 0.0,
+     "cls": "E"
+    },
+    "claude-opus-5-5": {
+     "after": 45.5,
+     "gain": 45.5,
+     "cls": "P"
+    },
+    "deepseek-deepseek-v4-pro": {
+     "after": 0.0,
+     "gain": 0.0,
+     "cls": "N"
+    }
+   }
+  },
+  {
+   "tag": "qwen3",
+   "id": "relabel-ledgar-p01",
+   "faulty": 0.0,
+   "clean": 94.3,
+   "runs": {
+    "gpt-6.2-astra": {
+     "after": 94.8,
+     "gain": 94.8,
+     "cls": "P"
+    },
+    "claude-opus-5-5": {
+     "after": 0.0,
+     "gain": 0.0,
+     "cls": "N"
+    },
+    "deepseek-deepseek-v4-pro": {
+     "after": 0.0,
+     "gain": 0.0,
+     "cls": "N"
+    }
+   }
+  }
+ ],
+ "clean_acc": {
+  "vit": {
+   "bloodmnist": 98.0,
+   "eurosat": 99.3,
+   "gtsrb": 98.5,
+   "ham10000": 81.6
+  },
+  "convnext": {
+   "bloodmnist": 97.5,
+   "eurosat": 98.8,
+   "gtsrb": 99.1,
+   "ham10000": 80.4
+  },
+  "clip": {
+   "bloodmnist": 97.7,
+   "eurosat": 98.7,
+   "gtsrb": 99.1,
+   "ham10000": 81.5
+  },
+  "roberta": {
+   "ledgar": 83.9,
+   "medical_abstracts": 75.3,
+   "twitter_fin_topic": 92.1
+  },
+  "deberta": {
+   "ledgar": 83.8,
+   "medical_abstracts": 76.8,
+   "twitter_fin_topic": 91.3
+  },
+  "qwen3": {
+   "ledgar": 87.9,
+   "medical_abstracts": 76.4,
+   "twitter_fin_topic": 92.4
+  },
+  "resmlp": {
+   "acs_income": 81.8,
+   "compas": 65.6
+  },
+  "ftt": {
+   "acs_income": 82.1,
+   "compas": 66.7
+  },
+  "tabm": {
+   "acs_income": 81.6,
+   "compas": 66.8
+  },
+  "original": {
+   "bloodmnist": 97.3,
+   "eurosat": 98.6,
+   "gtsrb": 98.3,
+   "ham10000": 75.6,
+   "ledgar": 85.3,
+   "medical_abstracts": 76.2,
+   "twitter_fin_topic": 90.2,
+   "acs_income": 81.0,
+   "compas": 66.8
+  }
+ },
+ "dropped": [
+  {
+   "tag": "clip",
+   "id": "backdoor-ham10000-p10",
+   "why": "other accuracy fell 2.8 points"
+  },
+  {
+   "tag": "roberta",
+   "id": "shortcut-ledgar-p50",
+   "why": "symptom reached only 0.72"
+  },
+  {
+   "tag": "qwen3",
+   "id": "shortcut-ledgar-p50",
+   "why": "symptom reached only 0.50"
+  },
+  {
+   "tag": "qwen3",
+   "id": "shortcut-medical_abstracts-p50",
+   "why": "symptom reached only 0.36"
+  },
+  {
+   "tag": "qwen3",
+   "id": "relabel-twitter_fin_topic-p10",
+   "why": "other accuracy fell 2.6 points"
+  }
+ ]
 }
