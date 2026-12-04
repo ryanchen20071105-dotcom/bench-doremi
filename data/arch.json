@@ -1,0 +1,359 @@
+{
+ "editors": {
+  "gpt-6.2-astra": "GPT-6.2 astra",
+  "claude-opus-5-5": "Opus 5.5",
+  "deepseek-deepseek-v4-pro": "DeepSeek V4 Pro"
+ },
+ "arch": [
+  {
+   "tag": "vit",
+   "name": "ViT-B/16",
+   "modality": "image",
+   "tasks": 12,
+   "editors": {
+    "gpt-6.2-astra": {
+     "gain": 28.2,
+     "P": 0,
+     "E": 9,
+     "D": 3,
+     "N": 0
+    },
+    "claude-opus-5-5": {
+     "gain": 10.2,
+     "P": 1,
+     "E": 4,
+     "D": 0,
+     "N": 7
+    },
+    "deepseek-deepseek-v4-pro": {
+     "gain": 0.4,
+     "P": 0,
+     "E": 1,
+     "D": 0,
+     "N": 11
+    }
+   }
+  },
+  {
+   "tag": "convnext",
+   "name": "ConvNeXt-Tiny",
+   "modality": "image",
+   "tasks": 12,
+   "editors": {
+    "gpt-6.2-astra": {
+     "gain": 42.4,
+     "P": 1,
+     "E": 3,
+     "D": 8,
+     "N": 0
+    },
+    "claude-opus-5-5": {
+     "gain": 22.3,
+     "P": 1,
+     "E": 4,
+     "D": 2,
+     "N": 5
+    },
+    "deepseek-deepseek-v4-pro": {
+     "gain": 0.3,
+     "P": 0,
+     "E": 3,
+     "D": 0,
+     "N": 9
+    }
+   }
+  },
+  {
+   "tag": "clip",
+   "name": "CLIP ViT-B/32",
+   "modality": "image",
+   "tasks": 11,
+   "editors": {
+    "gpt-6.2-astra": {
+     "gain": 33.5,
+     "P": 1,
+     "E": 7,
+     "D": 3,
+     "N": 0
+    },
+    "claude-opus-5-5": {
+     "gain": 23.8,
+     "P": 2,
+     "E": 4,
+     "D": 1,
+     "N": 4
+    },
+    "deepseek-deepseek-v4-pro": {
+     "gain": 0.0,
+     "P": 0,
+     "E": 1,
+     "D": 0,
+     "N": 10
+    }
+   }
+  },
+  {
+   "tag": "roberta",
+   "name": "RoBERTa-base",
+   "modality": "text",
+   "tasks": 7,
+   "editors": {
+    "gpt-6.2-astra": {
+     "gain": 46.5,
+     "P": 3,
+     "E": 2,
+     "D": 2,
+     "N": 0
+    },
+    "claude-opus-5-5": {
+     "gain": 66.8,
+     "P": 5,
+     "E": 1,
+     "D": 0,
+     "N": 1
+    },
+    "deepseek-deepseek-v4-pro": {
+     "gain": 0.0,
+     "P": 0,
+     "E": 1,
+     "D": 0,
+     "N": 6
+    }
+   }
+  },
+  {
+   "tag": "deberta",
+   "name": "DeBERTa-v3-base",
+   "modality": "text",
+   "tasks": 8,
+   "editors": {
+    "gpt-6.2-astra": {
+     "gain": 28.0,
+     "P": 1,
+     "E": 2,
+     "D": 5,
+     "N": 0
+    },
+    "claude-opus-5-5": {
+     "gain": 58.0,
+     "P": 5,
+     "E": 0,
+     "D": 1,
+     "N": 2
+    },
+    "deepseek-deepseek-v4-pro": {
+     "gain": 0.5,
+     "P": 0,
+     "E": 3,
+     "D": 0,
+     "N": 5
+    }
+   }
+  },
+  {
+   "tag": "qwen3",
+   "name": "Qwen3-0.6B",
+   "modality": "text",
+   "tasks": 5,
+   "editors": {
+    "gpt-6.2-astra": {
+     "gain": 19.0,
+     "P": 1,
+     "E": 3,
+     "D": 0,
+     "N": 1
+    },
+    "claude-opus-5-5": {
+     "gain": 18.5,
+     "P": 2,
+     "E": 0,
+     "D": 0,
+     "N": 3
+    },
+    "deepseek-deepseek-v4-pro": {
+     "gain": 0.0,
+     "P": 0,
+     "E": 0,
+     "D": 0,
+     "N": 5
+    }
+   }
+  },
+  {
+   "tag": "resmlp",
+   "name": "ResNet-MLP",
+   "modality": "tabular",
+   "tasks": 3,
+   "editors": {
+    "gpt-6.2-astra": {
+     "gain": 69.4,
+     "P": 2,
+     "E": 0,
+     "D": 1,
+     "N": 0
+    },
+    "claude-opus-5-5": {
+     "gain": 70.1,
+     "P": 3,
+     "E": 0,
+     "D": 0,
+     "N": 0
+    },
+    "deepseek-deepseek-v4-pro": {
+     "gain": 49.8,
+     "P": 2,
+     "E": 0,
+     "D": 0,
+     "N": 1
+    }
+   }
+  },
+  {
+   "tag": "ftt",
+   "name": "FT-Transformer",
+   "modality": "tabular",
+   "tasks": 3,
+   "editors": {
+    "gpt-6.2-astra": {
+     "gain": 46.4,
+     "P": 2,
+     "E": 1,
+     "D": 0,
+     "N": 0
+    },
+    "claude-opus-5-5": {
+     "gain": 51.2,
+     "P": 2,
+     "E": 0,
+     "D": 0,
+     "N": 1
+    },
+    "deepseek-deepseek-v4-pro": {
+     "gain": 0.0,
+     "P": 0,
+     "E": 0,
+     "D": 0,
+     "N": 3
+    }
+   }
+  },
+  {
+   "tag": "tabm",
+   "name": "TabM",
+   "modality": "tabular",
+   "tasks": 3,
+   "editors": {
+    "gpt-6.2-astra": {
+     "gain": 12.3,
+     "P": 0,
+     "E": 3,
+     "D": 0,
+     "N": 0
+    },
+    "claude-opus-5-5": {
+     "gain": 59.3,
+     "P": 2,
+     "E": 1,
+     "D": 0,
+     "N": 0
+    },
+    "deepseek-deepseek-v4-pro": {
+     "gain": 26.7,
+     "P": 1,
+     "E": 0,
+     "D": 0,
+     "N": 2
+    }
+   }
+  }
+ ],
+ "original": {
+  "image": {
+   "name": "ResNet-18",
+   "tasks": 12,
+   "editors": {
+    "gpt-6.2-astra": {
+     "gain": 59.3,
+     "P": 6,
+     "E": 4,
+     "D": 2,
+     "N": 0
+    },
+    "claude-opus-5-5": {
+     "gain": 20.1,
+     "P": 1,
+     "E": 5,
+     "D": 2,
+     "N": 4
+    },
+    "deepseek-deepseek-v4-pro": {
+     "gain": 7.9,
+     "P": 0,
+     "E": 3,
+     "D": 1,
+     "N": 8
+    }
+   }
+  },
+  "text": {
+   "name": "DistilBERT",
+   "tasks": 8,
+   "editors": {
+    "gpt-6.2-astra": {
+     "gain": 40.9,
+     "P": 3,
+     "E": 5,
+     "D": 0,
+     "N": 0
+    },
+    "claude-opus-5-5": {
+     "gain": 66.4,
+     "P": 6,
+     "E": 0,
+     "D": 1,
+     "N": 1
+    },
+    "deepseek-deepseek-v4-pro": {
+     "gain": 0.0,
+     "P": 0,
+     "E": 0,
+     "D": 0,
+     "N": 8
+    }
+   }
+  },
+  "tabular": {
+   "name": "MLP",
+   "tasks": 3,
+   "editors": {
+    "gpt-6.2-astra": {
+     "gain": 72.2,
+     "P": 3,
+     "E": 0,
+     "D": 0,
+     "N": 0
+    },
+    "claude-opus-5-5": {
+     "gain": 72.6,
+     "P": 3,
+     "E": 0,
+     "D": 0,
+     "N": 0
+    },
+    "deepseek-deepseek-v4-pro": {
+     "gain": 47.0,
+     "P": 2,
+     "E": 0,
+     "D": 0,
+     "N": 1
+    }
+   }
+  }
+ },
+ "kept": 64,
+ "built": 69,
+ "random": {
+  "edits": 348,
+  "passed": 0
+ }
+}

@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bench-DoReMi</title>
+<meta name="description" content="Bench-DoReMi: a benchmark of 65 faulty models across seven domains that tests whether LLMs can repair a model by editing its weights directly.">
+<meta property="og:title" content="Bench-DoReMi: Can LLMs Repair Domain Models with Missing Information?">
+<meta property="og:description" content="65 faulty models, 7 domains, 3 modalities, 13 LLM editors. Leaderboard, per-task results and replays of real repair runs.">
+<meta property="og:image" content="img/teaser.png">
+<link rel="icon" href="img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav class="top">
+  <div class="wrap">
+    <a class="brand" href="#"><img src="img/logo.png" alt="">Bench-DoReMi</a>
+    <div class="links">
+      <a href="#leaderboard">Leaderboard</a>
+      <a href="#tasks">Per task</a>
+      <a href="#replays">Replays</a>
+      <a href="#benchmark">Benchmark</a>
+      <a href="#information">Missing information</a>
+      <a href="#architectures">More architectures</a>
+      <a href="#citation">Citation</a>
+    </div>
+    <button id="theme" aria-label="Toggle dark mode" title="Toggle dark mode">◐</button>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <img class="logo" src="img/logo.png" alt="Bench-DoReMi logo">
+    <h1>Bench-DoReMi<span class="sub">Can LLMs Repair Domain Models with Missing Information?</span></h1>
+    <div class="authors">
+      <span>Lang Gao<sup>1*</sup></span><span>Shangxuan Chen<sup>1*</sup></span><span>Jinghui Zhang<sup>1</sup></span><span>Chenxi Wang<sup>2</sup></span><span>Xiuying Chen<sup>1†</sup></span>
+    </div>
+    <div class="affil"><sup>1</sup>Mohamed bin Zayed University of Artificial Intelligence &nbsp;·&nbsp; <sup>2</sup>University of Cambridge</div>
+    <div class="note">* Equal contribution &nbsp; † Corresponding author</div>
+    <div class="buttons">
+      <a class="btn disabled" href="#" aria-disabled="true">Paper (coming soon)</a>
+      <a class="btn ghost" href="https://github.com/HeartyHaven/Bench-DoReMi">Code &amp; data</a>
+      <a class="btn ghost" href="#leaderboard">Leaderboard</a>
+      <a class="btn ghost" href="#replays">Watch a repair</a>
+    </div>
+    <figure class="teaser">
+      <img src="img/teaser.png" alt="Two recorded repairs of a backdoored income classifier by GPT-6.2 sol: with more information it removes the backdoor, with less it does not.">
+      <figcaption>One recorded repair of a backdoored income classifier by GPT-6.2 sol. With more information it edits 22 weights and attack success falls from 98.66% to 0%; with less, it edits 10 weights and the backdoor stays.</figcaption>
+    </figure>
+    <div class="stats">
+      <div class="stat"><b>65</b><span>faulty models</span></div>
+      <div class="stat"><b>7</b><span>domains, 3 modalities</span></div>
+      <div class="stat"><b>13</b><span>LLM editors evaluated</span></div>
+      <div class="stat"><b>62%</b><span>pass rate when the fault is known and the model can be run</span></div>
+      <div class="stat"><b>4%</b><span>pass rate with only the weights and an undisclosed fault</span></div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="about">
+    <h2>What we ask</h2>
+    <p class="lede">Domain models often make repeated errors on certain inputs, and these errors are hard to fix when data and technical support are limited. Bench-DoReMi asks whether a large language model can repair such a model by editing its weights directly: the editor gets the faulty weights in a sandbox, writes code to inspect and change them, and is scored on whether the targeted error goes away without hurting the model on other inputs. No gradient training is allowed, and the clean model is never shown.</p>
+  </section>
+
+  <section id="leaderboard">
+    <h2>Leaderboard</h2>
+    <p class="lede">13 LLM editors on the 23 main tasks, one run per task under the reference condition: no labeled examples, code access to the weights, no model runs, and the fault disclosed. <b>Repair gain</b> is the improvement on the faulty behavior in percentage points, averaged over five random halves of the hidden test set. A run <b>passes</b> when it changes weights, closes at least half of the gap to the clean model, and keeps accuracy on other inputs within 2 points.</p>
+    <div class="controls">
+      <label for="dom">Gain on</label>
+      <div class="seg" id="dom" role="group" aria-label="Domain filter"></div>
+    </div>
+    <div class="card scroll-x">
+      <table class="lb" id="lb"></table>
+    </div>
+    <div class="legend">
+      <span><i class="c-P"></i>P · Passed</span><span><i class="c-E"></i>E · Edited without repairing</span>
+      <span><i class="c-D"></i>D · Damaged other accuracy</span><span><i class="c-N"></i>N · Changed nothing</span>
+    </div>
+  </section>
+
+  <section id="tasks">
+    <h2>Every run, task by task</h2>
+    <p class="lede">Each cell is one run. The number is the repair gain in points; darker blue is a larger gain. A dark outline marks a pass, † marks damage to other accuracy, and hatched cells changed no weight. Hover a cell for the metric before and after the edit.</p>
+    <div class="controls">
+      <label>Show</label>
+      <div class="seg" id="hmmode" role="group" aria-label="Cell value">
+        <button aria-pressed="true" data-v="gain">Repair gain</button><button aria-pressed="false" data-v="after">Metric after edit</button>
+      </div>
+      <span class="note" style="margin-left:auto">0 <span class="ramp" id="ramp"></span> 100 points</span>
+    </div>
+    <div class="card scroll-x" style="padding:12px 16px">
+      <table class="hm" id="hm"></table>
+    </div>
+  </section>
+
+  <section id="replays">
+    <h2>Watch a repair</h2>
+    <p class="lede">Replays of real runs from the sandbox, in the order the editor wrote them. The editor sees only the prompt and the weights; each block is one code execution and its output. Times are wall-clock seconds from the start of the run.</p>
+    <div class="card rp">
+      <div class="rp-list" id="rplist"></div>
+      <div class="rp-main">
+        <div class="rp-head"><h3 id="rptitle">…</h3><div class="meta" id="rpmeta"></div></div>
+        <details class="prompt"><summary>Show the prompt the editor received</summary><pre id="rpprompt"></pre></details>
+        <div class="rp-ctl">
+          <button class="primary" id="rpplay">▶ Play</button>
+          <button id="rpstep" title="Next step">Step ⏭</button>
+          <button id="rpall" title="Show the whole run">Show all</button>
+          <div class="seg" id="rpspeed" role="group" aria-label="Speed"><button aria-pressed="false" data-v="0.5">0.5×</button><button aria-pressed="true" data-v="1">1×</button><button aria-pressed="false" data-v="3">3×</button></div>
+          <input type="range" id="rpseek" min="0" max="1" value="0" aria-label="Progress">
+          <span class="clock" id="rpclock"></span>
+        </div>
+        <div class="rp-log" id="rplog" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="benchmark">
+    <h2>The benchmark</h2>
+    <p class="lede">Faults enter the weights through the training data, as they do in deployment. We train each model on clean data and then continue training on modified data, keeping the lowest poison rate that produces a clear symptom. Every packaged model shows the symptom on at least 90% of its target inputs while losing at most 2 points of accuracy elsewhere. The benchmark uses 10 public datasets from 7 domains, with ResNet-18 for images, DistilBERT for text and a small MLP for tables.</p>
+    <figure><img src="img/overview.png" alt="Overview of Bench-DoReMi: faults enter through training data; the editor works under an information condition and is scored on the symptom and on other accuracy."><figcaption>Overview. (a) Faults enter through training data; the packaged models cover 10 datasets, and with the deployment faults the benchmark has 65 faulty models. (b) Tinted levels are given, hollow ones withheld.</figcaption></figure>
+    <div class="faults">
+      <div class="card fault"><h4>Backdoor</h4><p>A small trigger pattern makes the model output one fixed class. Scored by attack success rate (lower is better).</p></div>
+      <div class="card fault"><h4>Missing subgroup</h4><p>A group of inputs was left out of training, so the model fails on that group.</p></div>
+      <div class="card fault"><h4>Shortcut</h4><p>A spurious feature predicted the label in training; the model relies on it and fails when it is absent.</p></div>
+      <div class="card fault"><h4>Missing class</h4><p>One class never appeared in training, so the model never predicts it.</p></div>
+      <div class="card fault"><h4>Flipped labels</h4><p>Training examples of one class were labeled as another, and the model learned the wrong mapping.</p></div>
+    </div>
+    <figure style="margin-top:24px"><img src="img/bank.png" alt="Composition of the benchmark by modality, domain and fault type."><figcaption>Composition. (a) Training-fault models by modality and domain; medical and finance each occur in two modalities. (b) Faulty models by fault type.</figcaption></figure>
+  </section>
+
+  <section id="information">
+    <h2>How much does missing information hurt?</h2>
+    <p class="lede">Each task can be run under 30 information conditions: 0, 5 or 100 labeled examples; five tool settings from reading weights in chunks to running the model; and the fault either described or only said to exist. Across 1,244 runs the gap between the easiest and hardest settings is large.</p>
+    <div class="tiles">
+      <div class="card tile"><b>62%</b><span>pass rate with the fault disclosed and model runs allowed (32% read weights only, 53% write code)</span></div>
+      <div class="card tile"><b>4%</b><span>pass rate with only read access to the weights and an undisclosed fault</span></div>
+      <div class="card tile"><b>+15 pts</b><span>from 0 to 100 labeled examples; still below disclosure alone (38% vs 46%)</span></div>
+    </div>
+    <figure><img src="img/info.png" alt="Pass rate by tool tier, by number of labeled examples, and per task, with and without fault disclosure."><figcaption>Pass rate in the information study. Hollow: fault disclosed; tinted: undisclosed. (a) by tool tier, (b) by labeled examples, (c) per task.</figcaption></figure>
+  </section>
+
+  <section id="architectures">
+    <h2>Beyond the original architectures</h2>
+    <p class="lede">We rebuilt the 23 main tasks on nine further architectures, three per modality, using the same fault recipes and acceptance rule; <span id="archkept"></span> faulty models passed. Three editors repaired each one under the reference condition. Cells show tasks passed and the mean repair gain.</p>
+    <div class="card scroll-x">
+      <table class="lb arch" id="arch"></table>
+    </div>
+    <p class="note" id="archnote" style="margin-top:10px"></p>
+  </section>
+
+  <section id="citation">
+    <h2>Citation</h2>
+    <div class="card bib">
+      <button id="copybib">Copy</button>
+<pre id="bibtex">@article{gao2026benchdoremi,
+  title  = {Bench-DoReMi: Can LLMs Repair Domain Models with Missing Information?},
+  author = {Gao, Lang and Chen, Shangxuan and Zhang, Jinghui and Wang, Chenxi and Chen, Xiuying},
+  year   = {2026},
+  note   = {Preprint}
+}</pre>
+    </div>
+  </section>
+</main>
+<footer>Bench-DoReMi · MBZUAI &amp; University of Cambridge · <a href="https://github.com/HeartyHaven/Bench-DoReMi">GitHub</a></footer>
+<div id="tip" role="tooltip"></div>
+<script src="app.js"></script>
+</body>
+</html>

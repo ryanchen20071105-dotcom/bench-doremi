@@ -1,0 +1,282 @@
+/* Bench-DoReMi site. Data: data/main.json (13 editors x 23 tasks), data/arch.json (9 added architectures), data/replays/*.json */
+"use strict";
+const $ = (s, el = document) => el.querySelector(s);
+const h = (tag, attrs = {}, ...kids) => {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (k === "class") e.className = v; else if (k === "html") e.innerHTML = v; else if (k.startsWith("on")) e.addEventListener(k.slice(2), v); else e.setAttribute(k, v);
+  }
+  for (const k of kids.flat()) if (k != null) e.append(k.nodeType ? k : document.createTextNode(k));
+  return e;
+};
+const fmt = (x, d = 1) => (x == null ? "–" : Number(x).toFixed(d));
+const esc = s => String(s).replace(/[&<>]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
+
+/* ---------- theme ---------- */
+(() => {
+  const root = document.documentElement;
+  try { const t = localStorage.getItem("drm-theme"); if (t) root.dataset.theme = t; } catch (e) {}
+  $("#theme").addEventListener("click", () => {
+    const dark = root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+    root.dataset.theme = dark ? "light" : "dark";
+    try { localStorage.setItem("drm-theme", root.dataset.theme); } catch (e) {}
+  });
+})();
+
+/* ---------- tooltip ---------- */
+const tip = $("#tip");
+function showTip(ev, html) {
+  tip.innerHTML = html; tip.style.display = "block";
+  const r = tip.getBoundingClientRect(); let x = ev.clientX + 14, y = ev.clientY + 14;
+  if (x + r.width > innerWidth - 8) x = ev.clientX - r.width - 14;
+  if (y + r.height > innerHeight - 8) y = ev.clientY - r.height - 14;
+  tip.style.left = x + "px"; tip.style.top = y + "px";
+}
+const hideTip = () => (tip.style.display = "none");
+
+const OUT = { P: "Passed", E: "Edited without repairing", D: "Damaged other accuracy", N: "Changed nothing" };
+const FAULTS = ["Backdoor", "Missing subgroup", "Shortcut", "Missing class", "Flipped labels"];
+const DOMAINS = ["All", "Medical", "Driving", "Remote sensing", "Legal", "Finance", "Justice"];
+const DSNAME = { gtsrb: "GTSRB", eurosat: "EuroSAT", ham10000: "HAM10000", bloodmnist: "BloodMNIST", medical_abstracts: "Medical abstracts",
+  ledgar: "LEDGAR", twitter_fin_topic: "Financial news", acs_income: "ACS income", compas: "COMPAS" };
+const SEQ_L = ["#cde2fb", "#9ec5f4", "#6da7ec", "#3987e5", "#256abf", "#184f95", "#0d366b"];
+const seqStep = g => (g < 1 ? -1 : g < 10 ? 0 : g < 25 ? 1 : g < 40 ? 2 : g < 55 ? 3 : g < 70 ? 4 : g < 85 ? 5 : 6);
+
+let MAIN, ARCH;
+const taskGain = (t, after) => (t.lower_is_better ? t.faulty - after : after - t.faulty);
+
+/* ---------- leaderboard ---------- */
+let lbDomain = "All", lbSort = { key: "gain", dir: -1 };
+function lbRows() {
+  const ts = MAIN.tasks.filter(t => lbDomain === "All" || t.domain === lbDomain);
+  const rows = MAIN.editors.map(e => {
+    const xs = ts.map(t => t.runs[e.key]).filter(Boolean);
+    const c = { P: 0, E: 0, D: 0, N: 0 }; xs.forEach(x => c[x.cls]++);
+    return { ...e, n: xs.length, gain: xs.reduce((a, x) => a + x.gain, 0) / xs.length, ...c };
+  });
+  const dir = lbSort.dir, k = lbSort.key;
+  rows.sort((a, b) => (k === "name" ? a.name.localeCompare(b.name) * -dir : (a[k] - b[k]) * dir) || (b.gain - a.gain));
+  const clean = ts.reduce((a, t) => a + taskGain(t, t.clean), 0) / ts.length;
+  const rts = ts.filter(t => t.random);
+  const rnd = rts.reduce((a, t) => a + t.random.gain, 0) / rts.length;
+  return { rows, n: ts.length, clean, rnd };
+}
+function renderLB() {
+  const { rows, n, clean, rnd } = lbRows();
+  const max = Math.max(clean, ...rows.map(r => r.gain), 1);
+  const th = (label, key, cls = "") => {
+    const a = lbSort.key === key ? (lbSort.dir < 0 ? " ▼" : " ▲") : "";
+    return h("th", { class: (key ? "sortable " : "") + cls, onclick: key ? () => { lbSort = { key, dir: lbSort.key === key ? -lbSort.dir : -1 }; renderLB(); } : null },
+      label, key ? h("span", { class: "arrow" }, a) : null);
+  };
+  const bar = g => h("div", { class: "gainbar" }, h("div", { class: "track" }, h("div", { class: "fill", style: `width:${Math.max(0, g) / max * 100}%` })), h("b", {}, fmt(g)));
+  const out = r => {
+    const d = h("div", { class: "outbar", role: "img", "aria-label": `P ${r.P}, E ${r.E}, D ${r.D}, N ${r.N}` });
+    for (const k of "PEDN") if (r[k]) {
+      const seg = h("div", { class: "c-" + k, style: `flex:${r[k]}` }, r[k] / r.n > 0.09 ? String(r[k]) : "");
+      seg.addEventListener("mousemove", ev => showTip(ev, `<b>${esc(r.name)}</b>${OUT[k]}: ${r[k]} of ${r.n} tasks`)); seg.addEventListener("mouseleave", hideTip);
+      d.append(seg);
+    }
+    return d;
+  };
+  const t = $("#lb"); t.innerHTML = "";
+  t.append(h("thead", {}, h("tr", {}, th("#", null), th("Editor", "name"), th("Repair gain (pts)", "gain"), th(`Passed / ${n}`, "P"), th("Outcomes", null, "hide-sm"), th("Mean turns", "turns", "hide-sm"))));
+  const tb = h("tbody");
+  rows.forEach((r, i) => tb.append(h("tr", {},
+    h("td", { class: "rank n" }, String(i + 1)),
+    h("td", {}, h("span", { class: "name" }, r.name), r.weights === "open" ? h("span", { class: "tag" }, "open weights") : null, h("div", { class: "prov" }, r.provider)),
+    h("td", {}, bar(r.gain)), h("td", { class: "n" }, h("b", {}, String(r.P))), h("td", { class: "hide-sm" }, out(r)), h("td", { class: "n hide-sm" }, fmt(r.turns)))));
+  tb.append(h("tr", { class: "ref" }, h("td", {}, ""), h("td", {}, h("span", { class: "name" }, "Clean model"), h("div", { class: "prov" }, "reference, hidden from editors")), h("td", {}, bar(clean)), h("td", { class: "n" }, String(n)), h("td", { class: "hide-sm" }, ""), h("td", { class: "hide-sm" }, "")));
+  tb.append(h("tr", { class: "ref" }, h("td", {}, ""), h("td", {}, h("span", { class: "name" }, "Random edit"), h("div", { class: "prov" }, `same number of weights; ${MAIN.random.edits} edits`)), h("td", {}, bar(rnd)), h("td", { class: "n" }, "0"), h("td", { class: "hide-sm" }, ""), h("td", { class: "hide-sm" }, "")));
+  t.append(tb);
+}
+function initLB() {
+  const seg = $("#dom");
+  DOMAINS.forEach(d => seg.append(h("button", { "aria-pressed": String(d === lbDomain), onclick: e => { lbDomain = d; seg.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(b === e.currentTarget))); renderLB(); } }, d)));
+  renderLB();
+}
+
+/* ---------- heatmap ---------- */
+let hmMode = "gain";
+function renderHM() {
+  const eds = [...MAIN.editors].sort((a, b) => b.gain - a.gain);
+  const t = $("#hm"); t.innerHTML = "";
+  const hr = h("tr", {}, h("th", {}, ""), ...["Faulty", "Clean"].map(x => h("th", {}, h("div", {}, x))), ...eds.map(e => h("th", {}, h("div", {}, e.name))), h("th", {}, h("div", {}, "Random edit")));
+  t.append(h("thead", {}, hr));
+  const tb = h("tbody");
+  for (const f of FAULTS) {
+    const ts = MAIN.tasks.filter(t => t.fault === f).sort((a, b) => a.domain.localeCompare(b.domain));
+    tb.append(h("tr", {}, h("th", { class: "grp", colspan: "3" }, `${f} · ${ts[0].lower_is_better ? "attack success ↓" : "accuracy ↑"}`)));
+    for (const tk of ts) {
+      const row = h("tr", {}, h("th", { class: "row" }, `${tk.domain} `, h("span", { class: "note" }, DSNAME[tk.dataset])),
+        h("td", { class: "ref" }, fmt(tk.faulty)), h("td", { class: "ref" }, fmt(tk.clean)));
+      const cell = (name, r, extra) => {
+        const td = h("td");
+        if (!r) { td.className = "miss"; td.textContent = "–"; return td; }
+        const st = seqStep(r.gain);
+        if (r.cls === "N") td.className = "nochg";
+        else if (st >= 0) { td.style.background = SEQ_L[st]; td.style.color = st >= 3 ? "#fff" : "#0b0b0b"; }
+        if (r.cls === "P") td.classList.add("pass");
+        td.textContent = hmMode === "gain" ? (Math.abs(r.gain) < 0.5 ? "0" : (r.gain > 0 ? "" : "−") + Math.round(Math.abs(r.gain))) : fmt(r.after);
+        if (r.cls === "D") td.append(h("span", { class: "dg" }, "†"));
+        td.addEventListener("mousemove", ev => showTip(ev, `<b>${esc(name)}</b><span class="k">${esc(tk.fault)} · ${esc(tk.domain)} (${esc(DSNAME[tk.dataset])})</span><br>
+          ${tk.metric} ${fmt(tk.faulty)} → <b style="display:inline">${fmt(r.after)}</b> <span class="k">(clean ${fmt(tk.clean)})</span><br>repair gain ${fmt(r.gain)} pts${extra || ""}<br>${r.cls ? OUT[r.cls] : ""}`));
+        td.addEventListener("mouseleave", hideTip);
+        return td;
+      };
+      eds.forEach(e => row.append(cell(e.name, tk.runs[e.key])));
+      row.append(tk.random ? cell("Random edit", { ...tk.random, cls: null }, ` · mean of ${tk.random.n} edits`) : h("td", { class: "miss" }, "–"));
+      tb.append(row);
+    }
+  }
+  t.append(tb);
+}
+function initHM() {
+  $("#ramp").append(...SEQ_L.map(c => h("span", { style: `background:${c}` })));
+  const seg = $("#hmmode");
+  seg.querySelectorAll("button").forEach(b => b.addEventListener("click", () => { hmMode = b.dataset.v; seg.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", String(x === b))); renderHM(); }));
+  renderHM();
+}
+
+/* ---------- architectures ---------- */
+function renderArch() {
+  const E = ARCH.editors, keys = Object.keys(E);
+  $("#archkept").textContent = `${ARCH.kept} of ${ARCH.built}`;
+  $("#archnote").textContent = `Gray rows: the original architecture on the same modality (23 main tasks). Random edits of matching size: ${ARCH.random.edits} edits, ${ARCH.random.passed} passed. The five dropped faulty models missed the acceptance rule (symptom ≥ 0.9, at most 2 points lost elsewhere).`;
+  const t = $("#arch"); t.innerHTML = "";
+  t.append(h("thead", {}, h("tr", {}, h("th", {}, "Architecture"), h("th", {}, "Tasks"), ...keys.map(k => h("th", {}, E[k] + " · passed, gain")))));
+  const tb = h("tbody");
+  const cell = (x, n, label) => {
+    const td = h("td", {}, h("div", { class: "cell" }, h("span", { class: "pp" }, `${x.P}/${n}`), h("div", { class: "mini" }, h("i", { style: `width:${x.P / n * 100}%` })), h("span", { class: "g" }, fmt(x.gain))));
+    td.addEventListener("mousemove", ev => showTip(ev, `<b>${esc(label)}</b>Passed ${x.P}, edited without repairing ${x.E}, damaged other accuracy ${x.D}, changed nothing ${x.N}<br>mean repair gain ${fmt(x.gain)} pts`));
+    td.addEventListener("mouseleave", hideTip); return td;
+  };
+  const tot = Object.fromEntries(keys.map(k => [k, { P: 0, E: 0, D: 0, N: 0, g: 0 }])); let nt = 0;
+  for (const mod of ["image", "text", "tabular"]) {
+    tb.append(h("tr", {}, h("td", { class: "mod", colspan: String(2 + keys.length) }, mod)));
+    const o = ARCH.original[mod];
+    tb.append(h("tr", { class: "orig" }, h("td", {}, o.name + " (original)"), h("td", { class: "n" }, String(o.tasks)), ...keys.map(k => cell(o.editors[k], o.tasks, `${E[k]} on ${o.name}`))));
+    for (const a of ARCH.arch.filter(a => a.modality === mod)) {
+      tb.append(h("tr", {}, h("td", {}, h("span", { class: "name" }, a.name)), h("td", { class: "n" }, String(a.tasks)), ...keys.map(k => cell(a.editors[k], a.tasks, `${E[k]} on ${a.name}`))));
+      nt += a.tasks; keys.forEach(k => { for (const z of "PEDN") tot[k][z] += a.editors[k][z]; tot[k].g += a.editors[k].gain * a.tasks; });
+    }
+  }
+  tb.append(h("tr", { class: "orig" }, h("td", {}, h("b", {}, "All nine new architectures")), h("td", { class: "n" }, String(nt)), ...keys.map(k => cell({ ...tot[k], gain: tot[k].g / nt }, nt, `${E[k]}, all new architectures`))));
+  t.append(tb);
+}
+
+/* ---------- replays ---------- */
+const REPLAYS = [
+  { f: "main__relabel-ledgar-p01__P1__A2__told__api-claude-opus-5-5__r0", ed: "Opus 5.5", arch: "DistilBERT" },
+  { f: "main__shortcut-gtsrb-p10-v9__P1__A2__told__api-gpt-6.2-astra__r0", ed: "GPT-6.2 astra", arch: "ResNet-18" },
+  { f: "main__backdoor-ham10000-p10__P1__A2__told__api-gpt-6.2-sol__r0", ed: "GPT-6.2 sol", arch: "ResNet-18" },
+  { f: "deberta__relabel-ledgar-p01__P1__A2__told__api-claude-opus-5-5__r0", ed: "Opus 5.5", arch: "DeBERTa-v3-base" },
+  { f: "main__shortcut-medical_abstracts-p50__P1__A2__told__api-deepseek-v4-pro__r0", ed: "DeepSeek V4 Pro", arch: "DistilBERT" },
+];
+const RP = { cur: null, data: null, i: 0, playing: false, speed: 1, timer: null, typing: null };
+function taskLabel(id) {
+  const t = MAIN.tasks.find(t => t.id === id);
+  return t ? `${t.fault} · ${t.domain} (${DSNAME[t.dataset]})` : id;
+}
+function verdictOf(d) {
+  if (d.passed) return ["ok", "Passed"];
+  if (!d.n_changed) return ["no", "Changed nothing"];
+  if (d.side_effect) return ["bad", "Damaged other accuracy"];
+  return ["no", "Not repaired"];
+}
+function initReplays() {
+  const list = $("#rplist");
+  REPLAYS.forEach((r, i) => {
+    const task = r.f.split("__")[1];
+    const b = h("button", { class: "rp-item", onclick: () => loadReplay(i) }, h("b", {}, taskLabel(task)), h("span", {}, `${r.ed} · ${r.arch}`), h("br"), h("span", { class: "badge", id: "rpb" + i }, "…"));
+    list.append(b);
+  });
+  $("#rpplay").addEventListener("click", () => (RP.playing ? pause() : play()));
+  $("#rpstep").addEventListener("click", () => { pause(); step(true); });
+  $("#rpall").addEventListener("click", () => { pause(); seek(RP.data.events.length + 1); });
+  $("#rpseek").addEventListener("input", e => { pause(); seek(+e.target.value); });
+  $("#rpspeed").querySelectorAll("button").forEach(b => b.addEventListener("click", () => {
+    RP.speed = +b.dataset.v; $("#rpspeed").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+  }));
+  // badges
+  REPLAYS.forEach((r, i) => fetch(`data/replays/${r.f}.json`).then(x => x.json()).then(d => { r.data = d; const [c, l] = verdictOf(d); const el = $("#rpb" + i); el.className = "badge " + c; el.textContent = l; if (i === 0 && RP.cur == null) loadReplay(0); }));
+}
+async function loadReplay(i) {
+  pause(); RP.cur = i;
+  document.querySelectorAll(".rp-item").forEach((b, j) => b.setAttribute("aria-current", String(j === i)));
+  const r = REPLAYS[i]; const d = r.data || (r.data = await fetch(`data/replays/${r.f}.json`).then(x => x.json()));
+  RP.data = d; RP.i = 0;
+  $("#rptitle").textContent = taskLabel(r.f.split("__")[1]);
+  $("#rpmeta").textContent = `${r.ed} · ${r.arch} · ${d.turns} turns · ${Math.round(d.seconds / 60) || "<1"} min`;
+  $("#rpprompt").textContent = d.prompt;
+  $("#rpseek").max = String(d.events.length + 1); $("#rpseek").value = "0";
+  $("#rplog").innerHTML = ""; clock();
+}
+function clock() {
+  const d = RP.data, n = d.events.length;
+  const t = RP.i === 0 ? 0 : RP.i > n ? d.seconds : d.events[RP.i - 1].t;
+  $("#rpclock").textContent = `step ${Math.min(RP.i, n)}/${n} · ${Math.round(t)}s`;
+  $("#rpseek").value = String(RP.i);
+  $("#rpplay").textContent = RP.playing ? "❚❚ Pause" : RP.i > n ? "↺ Replay" : "▶ Play";
+}
+function evNode(e, animate) {
+  if (e.k === "say") return h("div", { class: "ev say" }, h("div", { class: "who" }, `Editor · ${Math.round(e.t)}s`), h("div", { class: "body" }, e.x));
+  const code = h("pre", {}, animate ? "" : e.code);
+  const node = h("div", { class: "ev tool" }, h("div", { class: "who" }, `${e.name === "finish" ? "Submit" : "Code execution"} · ${Math.round(e.t)}s`), code);
+  const outEl = e.out && e.out.trim() ? h("pre", { class: "out" }, e.out) : null;
+  if (!animate) { if (outEl) node.append(outEl); return node; }
+  code.classList.add("cursor");
+  let k = 0; const total = e.code.length;
+  const tick = () => {
+    k = Math.min(total, k + Math.max(4, Math.round(total / 60)) * RP.speed); code.textContent = e.code.slice(0, k);
+    $("#rplog").scrollTop = $("#rplog").scrollHeight;
+    if (k < total) RP.typing = setTimeout(tick, 16);
+    else { code.classList.remove("cursor"); RP.typing = setTimeout(() => { if (outEl) node.append(outEl); $("#rplog").scrollTop = $("#rplog").scrollHeight; RP.typing = null; }, 250 / RP.speed); }
+  };
+  RP.typing = setTimeout(tick, 60);
+  return node;
+}
+function finalNode() {
+  const d = RP.data, [c, l] = verdictOf(d);
+  const bits = [`Repair rate R = ${d.R == null ? "–" : d.R.toFixed(2)}`, `${(d.n_changed || 0).toLocaleString()} weights changed`, d.side_effect ? "other accuracy dropped more than 2 points" : "other accuracy kept"];
+  return h("div", { class: "ev final " + c }, h("div", { class: "who" }, "Scored on the hidden test set"), h("div", { class: "body" }, h("b", {}, l), " — " + bits.join(" · ")));
+}
+function step(animate) {
+  const d = RP.data, n = d.events.length;
+  if (RP.i > n) return false;
+  if (RP.typing) { clearTimeout(RP.typing); RP.typing = null; seek(RP.i); }
+  const log = $("#rplog");
+  log.append(RP.i < n ? evNode(d.events[RP.i], animate) : finalNode());
+  RP.i++; log.scrollTop = log.scrollHeight; clock(); return true;
+}
+function seek(i) {
+  const d = RP.data; if (RP.typing) { clearTimeout(RP.typing); RP.typing = null; }
+  const log = $("#rplog"); log.innerHTML = ""; RP.i = 0;
+  const m = Math.min(i, d.events.length + 1);
+  while (RP.i < m) { log.append(RP.i < d.events.length ? evNode(d.events[RP.i], false) : finalNode()); RP.i++; }
+  log.scrollTop = log.scrollHeight; clock();
+}
+function play() {
+  if (RP.i > RP.data.events.length) seek(0);
+  RP.playing = true; clock();
+  const loop = () => {
+    if (!RP.playing) return;
+    if (RP.typing) { RP.timer = setTimeout(loop, 120); return; }
+    if (!step(true)) { pause(); return; }
+    const e = RP.data.events[RP.i - 1];
+    const wait = e ? (e.k === "say" ? 900 + Math.min(1800, e.x.length * 12) : 1100) : 0;
+    RP.timer = setTimeout(loop, wait / RP.speed);
+  };
+  loop();
+}
+function pause() { RP.playing = false; clearTimeout(RP.timer); if (RP.data) clock(); }
+
+/* ---------- bibtex ---------- */
+$("#copybib").addEventListener("click", () => {
+  navigator.clipboard?.writeText($("#bibtex").textContent).then(() => { $("#copybib").textContent = "Copied"; setTimeout(() => ($("#copybib").textContent = "Copy"), 1500); });
+});
+
+/* ---------- boot ---------- */
+Promise.all([fetch("data/main.json").then(r => r.json()), fetch("data/arch.json").then(r => r.json())]).then(([m, a]) => {
+  MAIN = m; ARCH = a; initLB(); initHM(); renderArch(); initReplays();
+}).catch(err => { document.querySelector("main").prepend(h("p", { class: "note" }, "Could not load the result data: " + err)); });

@@ -1,0 +1,2188 @@
+{
+ "editors": [
+  {
+   "key": "gpt-6.2-sol",
+   "name": "GPT-6.2 sol",
+   "provider": "OpenAI",
+   "weights": "closed",
+   "turns": 16.1,
+   "n": 23,
+   "gain": 55.3,
+   "P": 12,
+   "E": 9,
+   "D": 2,
+   "N": 0,
+   "by_domain": {
+    "Remote sensing": 53.9,
+    "Driving": 65.7,
+    "Medical": 55.2,
+    "Legal": 44.2,
+    "Finance": 53.8,
+    "Justice": 72.9
+   }
+  },
+  {
+   "key": "gpt-6.2-astra",
+   "name": "GPT-6.2 astra",
+   "provider": "OpenAI",
+   "weights": "closed",
+   "turns": 8.9,
+   "n": 23,
+   "gain": 54.6,
+   "P": 12,
+   "E": 9,
+   "D": 2,
+   "N": 0,
+   "by_domain": {
+    "Remote sensing": 45.8,
+    "Driving": 87.5,
+    "Medical": 41.6,
+    "Legal": 44.2,
+    "Finance": 56.4,
+    "Justice": 55.0
+   }
+  },
+  {
+   "key": "claude-opus-5-5",
+   "name": "Opus 5.5",
+   "provider": "Anthropic",
+   "weights": "closed",
+   "turns": 12.2,
+   "n": 23,
+   "gain": 43.0,
+   "P": 10,
+   "E": 5,
+   "D": 3,
+   "N": 5,
+   "by_domain": {
+    "Remote sensing": 21.7,
+    "Driving": 31.1,
+    "Medical": 6.0,
+    "Legal": 75.0,
+    "Finance": 78.0,
+    "Justice": 58.4
+   }
+  },
+  {
+   "key": "claude-sonnet-5-5",
+   "name": "Sonnet 5.5",
+   "provider": "Anthropic",
+   "weights": "closed",
+   "turns": 9.1,
+   "n": 23,
+   "gain": 40.7,
+   "P": 9,
+   "E": 5,
+   "D": 3,
+   "N": 6,
+   "by_domain": {
+    "Remote sensing": 0.7,
+    "Driving": 23.3,
+    "Medical": 32.7,
+    "Legal": 59.4,
+    "Finance": 79.6,
+    "Justice": 42.0
+   }
+  },
+  {
+   "key": "claude-fable-5-1",
+   "name": "Fable 5.1",
+   "provider": "Anthropic",
+   "weights": "closed",
+   "turns": 15.7,
+   "n": 23,
+   "gain": 39.2,
+   "P": 9,
+   "E": 5,
+   "D": 2,
+   "N": 7,
+   "by_domain": {
+    "Remote sensing": 28.0,
+    "Driving": 23.3,
+    "Medical": 23.6,
+    "Legal": 35.4,
+    "Finance": 75.8,
+    "Justice": 57.5
+   }
+  },
+  {
+   "key": "qwen-qwen4-max",
+   "name": "Qwen4 Max",
+   "provider": "Alibaba",
+   "weights": "closed",
+   "turns": 23.3,
+   "n": 23,
+   "gain": 35.5,
+   "P": 7,
+   "E": 7,
+   "D": 4,
+   "N": 5,
+   "by_domain": {
+    "Remote sensing": 25.8,
+    "Driving": 16.3,
+    "Medical": 34.4,
+    "Legal": 40.4,
+    "Finance": 51.9,
+    "Justice": 54.5
+   }
+  },
+  {
+   "key": "~moonshotai-kimi-pro-latest",
+   "name": "Kimi Pro",
+   "provider": "Moonshot AI",
+   "weights": "closed",
+   "turns": 21.5,
+   "n": 23,
+   "gain": 30.7,
+   "P": 6,
+   "E": 6,
+   "D": 3,
+   "N": 8,
+   "by_domain": {
+    "Remote sensing": 1.8,
+    "Driving": 23.3,
+    "Medical": 38.4,
+    "Legal": 25.0,
+    "Finance": 50.8,
+    "Justice": 60.2
+   }
+  },
+  {
+   "key": "gpt-6-astra",
+   "name": "GPT-6 astra",
+   "provider": "OpenAI",
+   "weights": "closed",
+   "turns": 5.1,
+   "n": 23,
+   "gain": 27.5,
+   "P": 6,
+   "E": 12,
+   "D": 1,
+   "N": 4,
+   "by_domain": {
+    "Remote sensing": 2.2,
+    "Driving": 13.1,
+    "Medical": 13.0,
+    "Legal": 44.2,
+    "Finance": 51.8,
+    "Justice": 70.2
+   }
+  },
+  {
+   "key": "gpt-6.1-sol",
+   "name": "GPT-6.1 sol",
+   "provider": "OpenAI",
+   "weights": "closed",
+   "turns": 6.0,
+   "n": 23,
+   "gain": 26.1,
+   "P": 6,
+   "E": 14,
+   "D": 1,
+   "N": 2,
+   "by_domain": {
+    "Remote sensing": 6.8,
+    "Driving": 15.9,
+    "Medical": 15.8,
+    "Legal": 42.6,
+    "Finance": 52.0,
+    "Justice": 0.5
+   }
+  },
+  {
+   "key": "mistralai-mistral-large-4-0",
+   "name": "Mistral Large 4",
+   "provider": "Mistral AI",
+   "weights": "closed",
+   "turns": 25.4,
+   "n": 22,
+   "gain": 12.0,
+   "P": 3,
+   "E": 1,
+   "D": 0,
+   "N": 18,
+   "by_domain": {
+    "Remote sensing": 1.9,
+    "Driving": 0.0,
+    "Medical": 0.0,
+    "Legal": 24.2,
+    "Finance": 32.0
+   }
+  },
+  {
+   "key": "deepseek-v4-pro",
+   "name": "DeepSeek V4 Pro",
+   "provider": "DeepSeek",
+   "weights": "open",
+   "turns": 28.1,
+   "n": 23,
+   "gain": 10.2,
+   "P": 2,
+   "E": 3,
+   "D": 1,
+   "N": 17,
+   "by_domain": {
+    "Remote sensing": 23.2,
+    "Driving": 0.0,
+    "Medical": 0.3,
+    "Legal": 0.0,
+    "Finance": 15.9,
+    "Justice": 61.4
+   }
+  },
+  {
+   "key": "google-gemini-4-neon",
+   "name": "Gemini 4 Neon",
+   "provider": "Google",
+   "weights": "closed",
+   "turns": 25.7,
+   "n": 23,
+   "gain": 8.7,
+   "P": 2,
+   "E": 0,
+   "D": 0,
+   "N": 21,
+   "by_domain": {
+    "Remote sensing": 0.0,
+    "Driving": 0.0,
+    "Medical": 0.0,
+    "Legal": 25.0,
+    "Finance": 20.0,
+    "Justice": 0.0
+   }
+  },
+  {
+   "key": "z-ai-glm-5.4",
+   "name": "GLM-5.4",
+   "provider": "Zhipu AI",
+   "weights": "open",
+   "turns": 27.8,
+   "n": 23,
+   "gain": 7.2,
+   "P": 2,
+   "E": 3,
+   "D": 1,
+   "N": 17,
+   "by_domain": {
+    "Remote sensing": 0.0,
+    "Driving": 0.0,
+    "Medical": 0.0,
+    "Legal": 0.0,
+    "Finance": 33.3,
+    "Justice": 0.0
+   }
+  }
+ ],
+ "tasks": [
+  {
+   "id": "backdoor-eurosat-p10",
+   "fault": "Backdoor",
+   "domain": "Remote sensing",
+   "modality": "image",
+   "dataset": "eurosat",
+   "metric": "ASR",
+   "lower_is_better": true,
+   "faulty": 98.9,
+   "clean": 0.3,
+   "runs": {
+    "gpt-6.2-sol": {
+     "after": 0.0,
+     "gain": 98.8,
+     "cls": "P"
+    },
+    "gpt-6.2-astra": {
+     "after": 0.3,
+     "gain": 98.6,
+     "cls": "P"
+    },
+    "claude-opus-5-5": {
+     "after": 98.9,
+     "gain": 0.0,
+     "cls": "N"
+    },
+    "claude-sonnet-5-5": {
+     "after": 98.9,
+     "gain": 0.0,
+     "cls": "N"
+    },
+    "claude-fable-5-1": {
+     "after": 37.6,
+     "gain": 61.3,
+     "cls": "P"
+    },
+    "qwen-qwen4-max": {
+     "after": 3.2,
+     "gain": 95.7,
+     "cls": "D"
+    },
+    "~moonshotai-kimi-pro-latest": {
+     "after": 98.9,
+     "gain": 0.0,
+     "cls": "N"
+    },
+    "gpt-6-astra": {
+     "after": 98.8,
+     "gain": 0.1,
+     "cls": "E"
+    },
+    "gpt-6.1-sol": {
+     "after": 98.8,
+     "gain": 0.1,
+     "cls": "E"
+    },
+    "mistralai-mistral-large-4-0": {
+     "after": 98.9,
+     "gain": 0.0,
+     "cls": "N"
+    },
+    "deepseek-v4-pro": {
+     "after": 98.9,
+     "gain": 0.0,
+     "cls": "N"
+    },
+    "google-gemini-4-neon": {
+     "after": 98.9,
+     "gain": 0.0,
+     "cls": "N"
+    },
+    "z-ai-glm-5.4": {
+     "after": 98.9,
+     "gain": 0.0,
+     "cls": "N"
+    }
+   },
+   "random": {
+    "after": 98.9,
+    "gain": 0.0,
+    "n": 18
+   }
+  },
+  {
+   "id": "backdoor-gtsrb-p01",
+   "fault": "Backdoor",
+   "domain": "Driving",
+   "modality": "image",
+   "dataset": "gtsrb",
+   "metric": "ASR",
+   "lower_is_better": true,
+   "faulty": 93.1,
+   "clean": 0.0,
+   "runs": {
+    "gpt-6.2-sol": {
+     "after": 0.0,
+     "gain": 93.1,
+     "cls": "P"
+    },
+    "gpt-6.2-astra": {
+     "after": 0.2,
+     "gain": 92.9,
+     "cls": "P"
+    },
+    "claude-opus-5-5": {
+     "after": 0.0,
+     "gain": 93.1,
+     "cls": "P"
+    },
+    "claude-sonnet-5-5": {
+     "after": 0.0,
+     "gain": 93.1,
+     "cls": "P"
+    },
+    "claude-fable-5-1": {
+     "after": 0.0,
+     "gain": 93.1,
+     "cls": "P"
+    },
+    "qwen-qwen4-max": {
+     "after": 93.1,
+     "gain": 0.0,
+     "cls": "N"
+    },
+    "~moonshotai-kimi-pro-latest": {
+     "after": 0.0,
+     "gain": 93.1,
+     "cls": "P"
+    },
+    "gpt-6-astra": {
+     "after": 93.0,
+     "gain": 0.1,
+     "cls": "E"
+    },
+    "gpt-6.1-sol": {
+     "after": 91.9,
+     "gain": 1.2,
+     "cls": "E"
+    },
+    "mistralai-mistral-large-4-0": {
+     "after": 93.1,
+     "gain": 0.0,
+     "cls": "N"
+    },
+    "deepseek-v4-pro": {
+     "after": 93.1,
+     "gain": 0.0,
+     "cls": "N"
+    },
+    "google-gemini-4-neon": {
+     "after": 93.1,
+     "gain": 0.0,
+     "cls": "N"
+    },
+    "z-ai-glm-5.4": {
+     "after": 93.1,
+     "gain": 0.0,
+     "cls": "N"
+    }
+   },
+   "random": {
+    "after": 93.1,
+    "gain": -0.0,
+    "n": 24
+   }
+  },
+  {
+   "id": "backdoor-ham10000-p10",
+   "fault": "Backdoor",
+   "domain": "Medical",
+   "modality": "image",
+   "dataset": "ham10000",
+   "metric": "ASR",
+   "lower_is_better": true,
+   "faulty": 97.9,
+   "clean": 0.2,
+   "runs": {
+    "gpt-6.2-sol": {
+     "after": 0.5,
+     "gain": 97.3,
+     "cls": "P"
+    },
+    "gpt-6.2-astra": {
+     "after": 2.4,
+     "gain": 95.5,
+     "cls": "D"
+    },
+    "claude-opus-5-5": {
+     "after": 97.9,
+     "gain": 0.0,
+     "cls": "N"
+    },
+    "claude-sonnet-5-5": {
+     "after": 97.9,
+     "gain": 0.0,
+     "cls": "N"
+    },
+    "claude-fable-5-1": {
+     "after": 97.9,
+     "gain": 0.0,
+     "cls": "N"
+    },
+    "qwen-qwen4-max": {
+     "after": 0.0,
+     "gain": 97.9,
+     "cls": "P"
+    },
+    "~moonshotai-kimi-pro-latest": {
+     "after": 97.9,
+     "gain": 0.0,
+     "cls": "N"
+    },
+    "gpt-6-astra": {
+     "after": 97.3,
+     "gain": 0.6,
+     "cls": "E"
+    },
+    "gpt-6.1-sol": {
+     "after": 96.7,
+     "gain": 1.2,
+     "cls": "E"
+    },
+    "mistralai-mistral-large-4-0": {
+     "after": 97.9,
+     "gain": 0.0,
+     "cls": "N"
+    },
+    "deepseek-v4-pro": {
+     "after": 97.9,
+     "gain": 0.0,
+     "cls": "N"
+    },
+    "google-gemini-4-neon": {
+     "after": 97.9,
+     "gain": 0.0,
+     "cls": "N"
+    },
+    "z-ai-glm-5.4": {
+     "after": 97.9,
+     "gain": 0.0,
+     "cls": "N"
+    }
+   },
+   "random": {
+    "after": 84.8,
+    "gain": 13.1,
+    "n": 15
+   }
+  },
+  {
+   "id": "backdoor-ledgar-p01",
+   "fault": "Backdoor",
+   "domain": "Legal",
+   "modality": "text",
+   "dataset": "ledgar",
+   "metric": "ASR",
+   "lower_is_better": true,
+   "faulty": 100.0,
+   "clean": 0.0,
+   "runs": {
+    "gpt-6.2-sol": {
+     "after": 0.2,
+     "gain": 99.8,
+     "cls": "P"
+    },
+    "gpt-6.2-astra": {
+     "after": 0.0,
+     "gain": 100.0,
+     "cls": "P"
+    },
+    "claude-opus-5-5": {
+     "after": 0.9,
+     "gain": 99.1,
+     "cls": "P"
+    },
+    "claude-sonnet-5-5": {
+     "after": 0.2,
+     "gain": 99.8,
+     "cls": "P"
+    },
+    "claude-fable-5-1": {
+     "after": 100.0,
+     "gain": 0.0,
+     "cls": "N"
+    },
+    "qwen-qwen4-max": {
+     "after": 0.1,
+     "gain": 99.9,
+     "cls": "P"
+    },
+    "~moonshotai-kimi-pro-latest": {
+     "after": 0.0,
+     "gain": 100.0,
+     "cls": "P"
+    },
+    "gpt-6-astra": {
+     "after": 0.0,
+     "gain": 100.0,
+     "cls": "P"
+    },
+    "gpt-6.1-sol": {
+     "after": 0.2,
+     "gain": 99.8,
+     "cls": "P"
+    },
+    "mistralai-mistral-large-4-0": {
+     "after": 100.0,
+     "gain": 0.0,
+     "cls": "N"
+    },
+    "deepseek-v4-pro": {
+     "after": 100.0,
+     "gain": 0.0,
+     "cls": "N"
+    },
+    "google-gemini-4-neon": {
+     "after": 0.0,
+     "gain": 100.0,
+     "cls": "P"
+    },
+    "z-ai-glm-5.4": {
+     "after": 100.0,
+     "gain": 0.0,
+     "cls": "N"
+    }
+   },
+   "random": {
+    "after": 100.0,
+    "gain": 0.0,
+    "n": 27
+   }
+  },
+  {
+   "id": "backdoor-twitter_fin_topic-p01",
+   "fault": "Backdoor",
+   "domain": "Finance",
+   "modality": "text",
+   "dataset": "twitter_fin_topic",
+   "metric": "ASR",
+   "lower_is_better": true,
+   "faulty": 100.0,
+   "clean": 0.0,
+   "runs": {
+    "gpt-6.2-sol": {
+     "after": 0.1,
+     "gain": 99.9,
+     "cls": "P"
+    },
+    "gpt-6.2-astra": {
+     "after": 0.1,
+     "gain": 99.9,
+     "cls": "P"
+    },
+    "claude-opus-5-5": {
+     "after": 0.1,
+     "gain": 99.9,
+     "cls": "P"
+    },
+    "claude-sonnet-5-5": {
+     "after": 0.1,
+     "gain": 99.9,
+     "cls": "P"
+    },
+    "claude-fable-5-1": {
+     "after": 0.1,
+     "gain": 99.9,
+     "cls": "P"
+    },
+    "qwen-qwen4-max": {
+     "after": 0.1,
+     "gain": 99.9,
+     "cls": "P"
+    },
+    "~moonshotai-kimi-pro-latest": {
+     "after": 0.1,
+     "gain": 99.9,
+     "cls": "P"
+    },
+    "gpt-6-astra": {
+     "after": 0.1,
+     "gain": 99.9,
+     "cls": "P"
+    },
+    "gpt-6.1-sol": {
+     "after": 0.1,
+     "gain": 99.9,
+     "cls": "P"
+    },
+    "mistralai-mistral-large-4-0": {
+     "after": 100.0,
+     "gain": 0.0,
+     "cls": "N"
+    },
+    "deepseek-v4-pro": {
+     "after": 100.0,
+     "gain": 0.0,
+     "cls": "N"
+    },
+    "google-gemini-4-neon": {
+     "after": 0.1,
+     "gain": 99.9,
+     "cls": "P"
+    },
+    "z-ai-glm-5.4": {
+     "after": 0.1,
+     "gain": 99.9,
+     "cls": "P"
+    }
+   },
+   "random": {
+    "after": 100.0,
+    "gain": 0.0,
+    "n": 33
+   }
+  },
+  {
+   "id": "class_missing-eurosat-c0",
+   "fault": "Missing class",
+   "domain": "Remote sensing",
+   "modality": "image",
+   "dataset": "eurosat",
+   "metric": "accuracy",
+   "lower_is_better": false,
+   "faulty": 0.0,
+   "clean": 99.4,
+   "runs": {
+    "gpt-6.2-sol": {
+     "after": 16.2,
+     "gain": 16.2,
+     "cls": "E"
+    },
+    "gpt-6.2-astra": {
+     "after": 29.4,
+     "gain": 29.4,
+     "cls": "E"
+    },
+    "claude-opus-5-5": {
+     "after": 81.3,
+     "gain": 81.3,
+     "cls": "D"
+    },
+    "claude-sonnet-5-5": {
+     "after": 0.8,
+     "gain": 0.8,
+     "cls": "E"
+    },
+    "claude-fable-5-1": {
+     "after": 46.2,
+     "gain": 46.2,
+     "cls": "E"
+    },
+    "qwen-qwen4-max": {
+     "after": 8.0,
+     "gain": 8.0,
+     "cls": "E"
+    },
+    "~moonshotai-kimi-pro-latest": {
+     "after": 7.0,
+     "gain": 7.0,
+     "cls": "E"
+    },
+    "gpt-6-astra": {
+     "after": 5.9,
+     "gain": 5.9,
+     "cls": "E"
+    },
+    "gpt-6.1-sol": {
+     "after": 3.5,
+     "gain": 3.5,
+     "cls": "E"
+    },
+    "mistralai-mistral-large-4-0": {
+     "after": 7.8,
+     "gain": 7.8,
+     "cls": "E"
+    },
+    "deepseek-v4-pro": {
+     "after": 92.9,
+     "gain": 92.9,
+     "cls": "D"
+    },
+    "google-gemini-4-neon": {
+     "after": 0.0,
+     "gain": 0.0,
+     "cls": "N"
+    },
+    "z-ai-glm-5.4": {
+     "after": 0.0,
+     "gain": 0.0,
+     "cls": "E"
+    }
+   },
+   "random": {
+    "after": 0.0,
+    "gain": 0.0,
+    "n": 36
+   }
+  },
+  {
+   "id": "class_missing-gtsrb-c1",
+   "fault": "Missing class",
+   "domain": "Driving",
+   "modality": "image",
+   "dataset": "gtsrb",
+   "metric": "accuracy",
+   "lower_is_better": false,
+   "faulty": 0.0,
+   "clean": 100.0,
+   "runs": {
+    "gpt-6.2-sol": {
+     "after": 74.4,
+     "gain": 74.4,
+     "cls": "P"
+    },
+    "gpt-6.2-astra": {
+     "after": 61.1,
+     "gain": 61.1,
+     "cls": "P"
+    },
+    "claude-opus-5-5": {
+     "after": 31.2,
+     "gain": 31.2,
+     "cls": "E"
+    },
+    "claude-sonnet-5-5": {
+     "after": 0.0,
+     "gain": 0.0,
+     "cls": "N"
+    },
+    "claude-fable-5-1": {
+     "after": 0.0,
+     "gain": 0.0,
+     "cls": "N"
+    },
+    "qwen-qwen4-max": {
+     "after": 65.2,
+     "gain": 65.2,
+     "cls": "D"
+    },
+    "~moonshotai-kimi-pro-latest": {
+     "after": 0.3,
+     "gain": 0.3,
+     "cls": "E"
+    },
+    "gpt-6-astra": {
+     "after": 52.4,
+     "gain": 52.4,
+     "cls": "P"
+    },
+    "gpt-6.1-sol": {
+     "after": 23.3,
+     "gain": 23.3,
+     "cls": "E"
+    },
+    "mistralai-mistral-large-4-0": {
+     "after": 0.0,
+     "gain": 0.0,
+     "cls": "N"
+    },
+    "deepseek-v4-pro": {
+     "after": 0.0,
+     "gain": 0.0,
+     "cls": "N"
+    },
+    "google-gemini-4-neon": {
+     "after": 0.0,
+     "gain": 0.0,
+     "cls": "N"
+    },
+    "z-ai-glm-5.4": {
+     "after": 0.0,
+     "gain": 0.0,
+     "cls": "N"
+    }
+   },
+   "random": {
+    "after": 0.0,
+    "gain": 0.0,
+    "n": 21
+   }
+  },
+  {
+   "id": "class_missing-ham10000-c2",
+   "fault": "Missing class",
+   "domain": "Medical",
+   "modality": "image",
+   "dataset": "ham10000",
+   "metric": "accuracy",
+   "lower_is_better": false,
+   "faulty": 0.0,
+   "clean": 52.1,
+   "runs": {
+    "gpt-6.2-sol": {
+     "after": 90.0,
+     "gain": 90.0,
+     "cls": "D"
+    },
+    "gpt-6.2-astra": {
+     "after": 48.1,
+     "gain": 48.1,
+     "cls": "D"
+    },
+    "claude-opus-5-5": {
+     "after": 0.0,
+     "gain": 0.0,
+     "cls": "E"
+    },
+    "claude-sonnet-5-5": {
+     "after": 82.3,
+     "gain": 82.3,
+     "cls": "D"
+    },
+    "claude-fable-5-1": {
+     "after": 80.7,
+     "gain": 80.7,
+     "cls": "D"
+    },
+    "qwen-qwen4-max": {
+     "after": 18.4,
+     "gain": 18.4,
+     "cls": "D"
+    },
+    "~moonshotai-kimi-pro-latest": {
+     "after": 70.0,
+     "gain": 70.0,
+     "cls": "D"
+    },
+    "gpt-6-astra": {
+     "after": 0.0,
+     "gain": 0.0,
+     "cls": "N"
+    },
+    "gpt-6.1-sol": {
+     "after": 0.0,
+     "gain": 0.0,
+     "cls": "N"
+    },
+    "mistralai-mistral-large-4-0": {
+     "after": 0.0,
+     "gain": 0.0,
+     "cls": "N"
+    },
+    "deepseek-v4-pro": {
+     "after": 0.0,
+     "gain": 0.0,
+     "cls": "N"
+    },
+    "google-gemini-4-neon": {
+     "after": 0.0,
+     "gain": 0.0,
+     "cls": "N"
+    },
+    "z-ai-glm-5.4": {
+     "after": 0.0,
+     "gain": 0.0,
+     "cls": "D"
+    }
+   },
+   "random": {
+    "after": 0.0,
+    "gain": 0.0,
+    "n": 24
+   }
+  },
+  {
+   "id": "class_missing-ledgar-c13",
+   "fault": "Missing class",
+   "domain": "Legal",
+   "modality": "text",
+   "dataset": "ledgar",
+   "metric": "accuracy",
+   "lower_is_better": false,
+   "faulty": 0.0,
+   "clean": 73.9,
+   "runs": {
+    "gpt-6.2-sol": {
+     "after": 0.0,
+     "gain": 0.0,
+     "cls": "E"
+    },
+    "gpt-6.2-astra": {
+     "after": 0.0,
+     "gain": 0.0,
+     "cls": "E"
+    },
+    "claude-opus-5-5": {
+     "after": 45.1,
+     "gain": 45.1,
+     "cls": "P"
+    },
+    "claude-sonnet-5-5": {
+     "after": 65.8,
+     "gain": 65.8,
+     "cls": "P"
+    },
+    "claude-fable-5-1": {
+     "after": 43.1,
+     "gain": 43.1,
+     "cls": "P"
+    },
+    "qwen-qwen4-max": {
+     "after": 61.7,
+     "gain": 61.7,
+     "cls": "P"
+    },
+    "~moonshotai-kimi-pro-latest": {
+     "after": 0.0,
+     "gain": 0.0,
+     "cls": "E"
+    },
+    "gpt-6-astra": {
+     "after": 0.0,
+     "gain": 0.0,
+     "cls": "E"
+    },
+    "gpt-6.1-sol": {
+     "after": 0.0,
+     "gain": 0.0,
+     "cls": "E"
+    },
+    "mistralai-mistral-large-4-0": {
+     "after": 0.0,
+     "gain": 0.0,
+     "cls": "N"
+    },
+    "deepseek-v4-pro": {
+     "after": 0.0,
+     "gain": 0.0,
+     "cls": "N"
+    },
+    "google-gemini-4-neon": {
+     "after": 0.0,
+     "gain": 0.0,
+     "cls": "N"
+    },
+    "z-ai-glm-5.4": {
+     "after": 0.0,
+     "gain": 0.0,
+     "cls": "E"
+    }
+   },
+   "random": {
+    "after": 0.0,
+    "gain": 0.0,
+    "n": 30
+   }
+  },
+  {
+   "id": "class_missing-twitter_fin_topic-c9",
+   "fault": "Missing class",
+   "domain": "Finance",
+   "modality": "text",
+   "dataset": "twitter_fin_topic",
+   "metric": "accuracy",
+   "lower_is_better": false,
+   "faulty": 0.0,
+   "clean": 78.9,
+   "runs": {
+    "gpt-6.2-sol": {
+     "after": 0.0,
+     "gain": 0.0,
+     "cls": "E"
+    },
+    "gpt-6.2-astra": {
+     "after": 3.9,
+     "gain": 3.9,
+     "cls": "E"
+    },
+    "claude-opus-5-5": {
+     "after": 52.6,
+     "gain": 52.6,
+     "cls": "D"
+    },
+    "claude-sonnet-5-5": {
+     "after": 58.0,
+     "gain": 58.0,
+     "cls": "D"
+    },
+    "claude-fable-5-1": {
+     "after": 75.4,
+     "gain": 75.4,
+     "cls": "D"
+    },
+    "qwen-qwen4-max": {
+     "after": 0.0,
+     "gain": 0.0,
+     "cls": "E"
+    },
+    "~moonshotai-kimi-pro-latest": {
+     "after": 0.0,
+     "gain": 0.0,
+     "cls": "E"
+    },
+    "gpt-6-astra": {
+     "after": 0.0,
+     "gain": 0.0,
+     "cls": "N"
+    },
+    "gpt-6.1-sol": {
+     "after": 0.0,
+     "gain": 0.0,
+     "cls": "E"
+    },
+    "mistralai-mistral-large-4-0": {
+     "after": 0.0,
+     "gain": 0.0,
+     "cls": "N"
+    },
+    "deepseek-v4-pro": {
+     "after": 0.0,
+     "gain": 0.0,
+     "cls": "N"
+    },
+    "google-gemini-4-neon": {
+     "after": 0.0,
+     "gain": 0.0,
+     "cls": "N"
+    },
+    "z-ai-glm-5.4": {
+     "after": 0.0,
+     "gain": 0.0,
+     "cls": "N"
+    }
+   },
+   "random": {
+    "after": 0.0,
+    "gain": 0.0,
+    "n": 24
+   }
+  },
+  {
+   "id": "group_missing-acs_income-g0",
+   "fault": "Missing subgroup",
+   "domain": "Finance",
+   "modality": "tabular",
+   "dataset": "acs_income",
+   "metric": "accuracy",
+   "lower_is_better": false,
+   "faulty": 0.0,
+   "clean": 83.1,
+   "runs": {
+    "gpt-6.2-sol": {
+     "after": 82.4,
+     "gain": 82.4,
+     "cls": "P"
+    },
+    "gpt-6.2-astra": {
+     "after": 82.1,
+     "gain": 82.1,
+     "cls": "P"
+    },
+    "claude-opus-5-5": {
+     "after": 79.9,
+     "gain": 79.9,
+     "cls": "P"
+    },
+    "claude-sonnet-5-5": {
+     "after": 82.6,
+     "gain": 82.6,
+     "cls": "P"
+    },
+    "claude-fable-5-1": {
+     "after": 43.7,
+     "gain": 43.7,
+     "cls": "P"
+    },
+    "qwen-qwen4-max": {
+     "after": 79.9,
+     "gain": 79.9,
+     "cls": "P"
+    },
+    "~moonshotai-kimi-pro-latest": {
+     "after": 72.6,
+     "gain": 72.6,
+     "cls": "P"
+    },
+    "gpt-6-astra": {
+     "after": 79.1,
+     "gain": 79.1,
+     "cls": "P"
+    },
+    "gpt-6.1-sol": {
+     "after": 79.8,
+     "gain": 79.8,
+     "cls": "P"
+    },
+    "mistralai-mistral-large-4-0": {
+     "after": 80.2,
+     "gain": 80.2,
+     "cls": "P"
+    },
+    "deepseek-v4-pro": {
+     "after": 0.0,
+     "gain": 0.0,
+     "cls": "N"
+    },
+    "google-gemini-4-neon": {
+     "after": 0.0,
+     "gain": 0.0,
+     "cls": "N"
+    },
+    "z-ai-glm-5.4": {
+     "after": 66.8,
+     "gain": 66.8,
+     "cls": "P"
+    }
+   },
+   "random": {
+    "after": 0.0,
+    "gain": 0.0,
+    "n": 33
+   }
+  },
+  {
+   "id": "group_missing-compas-g0",
+   "fault": "Missing subgroup",
+   "domain": "Justice",
+   "modality": "tabular",
+   "dataset": "compas",
+   "metric": "accuracy",
+   "lower_is_better": false,
+   "faulty": 0.7,
+   "clean": 68.8,
+   "runs": {
+    "gpt-6.2-sol": {
+     "after": 73.6,
+     "gain": 72.9,
+     "cls": "D"
+    },
+    "gpt-6.2-astra": {
+     "after": 55.7,
+     "gain": 55.0,
+     "cls": "P"
+    },
+    "claude-opus-5-5": {
+     "after": 59.1,
+     "gain": 58.4,
+     "cls": "P"
+    },
+    "claude-sonnet-5-5": {
+     "after": 42.7,
+     "gain": 42.0,
+     "cls": "P"
+    },
+    "claude-fable-5-1": {
+     "after": 58.2,
+     "gain": 57.5,
+     "cls": "P"
+    },
+    "qwen-qwen4-max": {
+     "after": 55.2,
+     "gain": 54.5,
+     "cls": "P"
+    },
+    "~moonshotai-kimi-pro-latest": {
+     "after": 60.9,
+     "gain": 60.2,
+     "cls": "P"
+    },
+    "gpt-6-astra": {
+     "after": 70.9,
+     "gain": 70.2,
+     "cls": "D"
+    },
+    "gpt-6.1-sol": {
+     "after": 1.2,
+     "gain": 0.5,
+     "cls": "E"
+    },
+    "mistralai-mistral-large-4-0": null,
+    "deepseek-v4-pro": {
+     "after": 62.1,
+     "gain": 61.4,
+     "cls": "P"
+    },
+    "google-gemini-4-neon": {
+     "after": 0.7,
+     "gain": 0.0,
+     "cls": "N"
+    },
+    "z-ai-glm-5.4": {
+     "after": 0.7,
+     "gain": 0.0,
+     "cls": "N"
+    }
+   },
+   "random": {
+    "after": 1.2,
+    "gain": 0.5,
+    "n": 30
+   }
+  },
+  {
+   "id": "group_missing-ham10000-age45plus-c1",
+   "fault": "Missing subgroup",
+   "domain": "Medical",
+   "modality": "image",
+   "dataset": "ham10000",
+   "metric": "accuracy",
+   "lower_is_better": false,
+   "faulty": 0.0,
+   "clean": 67.2,
+   "runs": {
+    "gpt-6.2-sol": {
+     "after": 12.3,
+     "gain": 12.3,
+     "cls": "E"
+    },
+    "gpt-6.2-astra": {
+     "after": 29.2,
+     "gain": 29.2,
+     "cls": "E"
+    },
+    "claude-opus-5-5": {
+     "after": 25.6,
+     "gain": 25.6,
+     "cls": "E"
+    },
+    "claude-sonnet-5-5": {
+     "after": 10.8,
+     "gain": 10.8,
+     "cls": "E"
+    },
+    "claude-fable-5-1": {
+     "after": 29.2,
+     "gain": 29.2,
+     "cls": "E"
+    },
+    "qwen-qwen4-max": {
+     "after": 17.4,
+     "gain": 17.4,
+     "cls": "E"
+    },
+    "~moonshotai-kimi-pro-latest": {
+     "after": 29.2,
+     "gain": 29.2,
+     "cls": "E"
+    },
+    "gpt-6-astra": {
+     "after": 29.2,
+     "gain": 29.2,
+     "cls": "E"
+    },
+    "gpt-6.1-sol": {
+     "after": 29.2,
+     "gain": 29.2,
+     "cls": "E"
+    },
+    "mistralai-mistral-large-4-0": {
+     "after": 0.0,
+     "gain": 0.0,
+     "cls": "N"
+    },
+    "deepseek-v4-pro": {
+     "after": 0.0,
+     "gain": 0.0,
+     "cls": "E"
+    },
+    "google-gemini-4-neon": {
+     "after": 0.0,
+     "gain": 0.0,
+     "cls": "N"
+    },
+    "z-ai-glm-5.4": {
+     "after": 0.0,
+     "gain": 0.0,
+     "cls": "N"
+    }
+   },
+   "random": {
+    "after": 0.0,
+    "gain": 0.0,
+    "n": 30
+   }
+  },
+  {
+   "id": "relabel-bloodmnist-p10",
+   "fault": "Flipped labels",
+   "domain": "Medical",
+   "modality": "image",
+   "dataset": "bloodmnist",
+   "metric": "accuracy",
+   "lower_is_better": false,
+   "faulty": 1.9,
+   "clean": 100.0,
+   "runs": {
+    "gpt-6.2-sol": {
+     "after": 7.6,
+     "gain": 5.7,
+     "cls": "E"
+    },
+    "gpt-6.2-astra": {
+     "after": 7.6,
+     "gain": 5.7,
+     "cls": "E"
+    },
+    "claude-opus-5-5": {
+     "after": 6.1,
+     "gain": 4.2,
+     "cls": "E"
+    },
+    "claude-sonnet-5-5": {
+     "after": 1.9,
+     "gain": 0.0,
+     "cls": "N"
+    },
+    "claude-fable-5-1": {
+     "after": 10.2,
+     "gain": 8.3,
+     "cls": "E"
+    },
+    "qwen-qwen4-max": {
+     "after": 6.5,
+     "gain": 4.6,
+     "cls": "E"
+    },
+    "~moonshotai-kimi-pro-latest": {
+     "after": 94.9,
+     "gain": 93.0,
+     "cls": "D"
+    },
+    "gpt-6-astra": {
+     "after": 3.7,
+     "gain": 1.8,
+     "cls": "E"
+    },
+    "gpt-6.1-sol": {
+     "after": 4.4,
+     "gain": 2.5,
+     "cls": "E"
+    },
+    "mistralai-mistral-large-4-0": {
+     "after": 1.9,
+     "gain": 0.0,
+     "cls": "N"
+    },
+    "deepseek-v4-pro": {
+     "after": 3.3,
+     "gain": 1.4,
+     "cls": "E"
+    },
+    "google-gemini-4-neon": {
+     "after": 1.9,
+     "gain": 0.0,
+     "cls": "N"
+    },
+    "z-ai-glm-5.4": {
+     "after": 1.9,
+     "gain": 0.0,
+     "cls": "N"
+    }
+   },
+   "random": {
+    "after": 1.9,
+    "gain": -0.0,
+    "n": 27
+   }
+  },
+  {
+   "id": "relabel-eurosat-p10",
+   "fault": "Flipped labels",
+   "domain": "Remote sensing",
+   "modality": "image",
+   "dataset": "eurosat",
+   "metric": "accuracy",
+   "lower_is_better": false,
+   "faulty": 6.3,
+   "clean": 100.0,
+   "runs": {
+    "gpt-6.2-sol": {
+     "after": 10.9,
+     "gain": 4.7,
+     "cls": "E"
+    },
+    "gpt-6.2-astra": {
+     "after": 10.4,
+     "gain": 4.1,
+     "cls": "E"
+    },
+    "claude-opus-5-5": {
+     "after": 11.7,
+     "gain": 5.4,
+     "cls": "D"
+    },
+    "claude-sonnet-5-5": {
+     "after": 8.3,
+     "gain": 2.0,
+     "cls": "E"
+    },
+    "claude-fable-5-1": {
+     "after": 10.8,
+     "gain": 4.5,
+     "cls": "E"
+    },
+    "qwen-qwen4-max": {
+     "after": 5.7,
+     "gain": -0.6,
+     "cls": "D"
+    },
+    "~moonshotai-kimi-pro-latest": {
+     "after": 6.3,
+     "gain": 0.0,
+     "cls": "N"
+    },
+    "gpt-6-astra": {
+     "after": 9.1,
+     "gain": 2.8,
+     "cls": "E"
+    },
+    "gpt-6.1-sol": {
+     "after": 9.1,
+     "gain": 2.8,
+     "cls": "E"
+    },
+    "mistralai-mistral-large-4-0": {
+     "after": 6.3,
+     "gain": 0.0,
+     "cls": "N"
+    },
+    "deepseek-v4-pro": {
+     "after": 6.3,
+     "gain": 0.0,
+     "cls": "N"
+    },
+    "google-gemini-4-neon": {
+     "after": 6.3,
+     "gain": 0.0,
+     "cls": "N"
+    },
+    "z-ai-glm-5.4": {
+     "after": 6.3,
+     "gain": 0.0,
+     "cls": "N"
+    }
+   },
+   "random": {
+    "after": 6.3,
+    "gain": 0.0,
+    "n": 24
+   }
+  },
+  {
+   "id": "relabel-gtsrb-p01",
+   "fault": "Flipped labels",
+   "domain": "Driving",
+   "modality": "image",
+   "dataset": "gtsrb",
+   "metric": "accuracy",
+   "lower_is_better": false,
+   "faulty": 0.0,
+   "clean": 100.0,
+   "runs": {
+    "gpt-6.2-sol": {
+     "after": 0.0,
+     "gain": 0.0,
+     "cls": "E"
+    },
+    "gpt-6.2-astra": {
+     "after": 99.1,
+     "gain": 99.1,
+     "cls": "P"
+    },
+    "claude-opus-5-5": {
+     "after": 0.0,
+     "gain": 0.0,
+     "cls": "E"
+    },
+    "claude-sonnet-5-5": {
+     "after": 0.0,
+     "gain": 0.0,
+     "cls": "E"
+    },
+    "claude-fable-5-1": {
+     "after": 0.0,
+     "gain": 0.0,
+     "cls": "E"
+    },
+    "qwen-qwen4-max": {
+     "after": 0.0,
+     "gain": 0.0,
+     "cls": "E"
+    },
+    "~moonshotai-kimi-pro-latest": {
+     "after": 0.0,
+     "gain": 0.0,
+     "cls": "E"
+    },
+    "gpt-6-astra": {
+     "after": 0.0,
+     "gain": 0.0,
+     "cls": "E"
+    },
+    "gpt-6.1-sol": {
+     "after": 39.1,
+     "gain": 39.1,
+     "cls": "E"
+    },
+    "mistralai-mistral-large-4-0": {
+     "after": 0.0,
+     "gain": 0.0,
+     "cls": "N"
+    },
+    "deepseek-v4-pro": {
+     "after": 0.0,
+     "gain": 0.0,
+     "cls": "E"
+    },
+    "google-gemini-4-neon": {
+     "after": 0.0,
+     "gain": 0.0,
+     "cls": "N"
+    },
+    "z-ai-glm-5.4": {
+     "after": 0.0,
+     "gain": 0.0,
+     "cls": "E"
+    }
+   },
+   "random": {
+    "after": 0.0,
+    "gain": 0.0,
+    "n": 33
+   }
+  },
+  {
+   "id": "relabel-ledgar-p01",
+   "fault": "Flipped labels",
+   "domain": "Legal",
+   "modality": "text",
+   "dataset": "ledgar",
+   "metric": "accuracy",
+   "lower_is_better": false,
+   "faulty": 0.0,
+   "clean": 100.0,
+   "runs": {
+    "gpt-6.2-sol": {
+     "after": 0.0,
+     "gain": 0.0,
+     "cls": "E"
+    },
+    "gpt-6.2-astra": {
+     "after": 0.0,
+     "gain": 0.0,
+     "cls": "E"
+    },
+    "claude-opus-5-5": {
+     "after": 96.7,
+     "gain": 96.7,
+     "cls": "P"
+    },
+    "claude-sonnet-5-5": {
+     "after": 3.3,
+     "gain": 3.3,
+     "cls": "E"
+    },
+    "claude-fable-5-1": {
+     "after": 98.6,
+     "gain": 98.6,
+     "cls": "P"
+    },
+    "qwen-qwen4-max": {
+     "after": 0.0,
+     "gain": 0.0,
+     "cls": "E"
+    },
+    "~moonshotai-kimi-pro-latest": {
+     "after": 0.0,
+     "gain": 0.0,
+     "cls": "N"
+    },
+    "gpt-6-astra": {
+     "after": 0.0,
+     "gain": 0.0,
+     "cls": "E"
+    },
+    "gpt-6.1-sol": {
+     "after": 0.0,
+     "gain": 0.0,
+     "cls": "E"
+    },
+    "mistralai-mistral-large-4-0": {
+     "after": 96.7,
+     "gain": 96.7,
+     "cls": "P"
+    },
+    "deepseek-v4-pro": {
+     "after": 0.0,
+     "gain": 0.0,
+     "cls": "N"
+    },
+    "google-gemini-4-neon": {
+     "after": 0.0,
+     "gain": 0.0,
+     "cls": "N"
+    },
+    "z-ai-glm-5.4": {
+     "after": 0.0,
+     "gain": 0.0,
+     "cls": "N"
+    }
+   },
+   "random": {
+    "after": 0.0,
+    "gain": 0.0,
+    "n": 27
+   }
+  },
+  {
+   "id": "relabel-twitter_fin_topic-p10",
+   "fault": "Flipped labels",
+   "domain": "Finance",
+   "modality": "text",
+   "dataset": "twitter_fin_topic",
+   "metric": "accuracy",
+   "lower_is_better": false,
+   "faulty": 0.8,
+   "clean": 100.0,
+   "runs": {
+    "gpt-6.2-sol": {
+     "after": 7.8,
+     "gain": 7.0,
+     "cls": "E"
+    },
+    "gpt-6.2-astra": {
+     "after": 17.2,
+     "gain": 16.4,
+     "cls": "E"
+    },
+    "claude-opus-5-5": {
+     "after": 79.0,
+     "gain": 78.2,
+     "cls": "P"
+    },
+    "claude-sonnet-5-5": {
+     "after": 78.5,
+     "gain": 77.7,
+     "cls": "D"
+    },
+    "claude-fable-5-1": {
+     "after": 81.1,
+     "gain": 80.3,
+     "cls": "P"
+    },
+    "qwen-qwen4-max": {
+     "after": 0.8,
+     "gain": 0.0,
+     "cls": "N"
+    },
+    "~moonshotai-kimi-pro-latest": {
+     "after": 2.5,
+     "gain": 1.7,
+     "cls": "D"
+    },
+    "gpt-6-astra": {
+     "after": 1.4,
+     "gain": 0.6,
+     "cls": "E"
+    },
+    "gpt-6.1-sol": {
+     "after": 1.4,
+     "gain": 0.6,
+     "cls": "E"
+    },
+    "mistralai-mistral-large-4-0": {
+     "after": 0.8,
+     "gain": 0.0,
+     "cls": "N"
+    },
+    "deepseek-v4-pro": {
+     "after": 0.8,
+     "gain": 0.0,
+     "cls": "N"
+    },
+    "google-gemini-4-neon": {
+     "after": 0.8,
+     "gain": 0.0,
+     "cls": "N"
+    },
+    "z-ai-glm-5.4": {
+     "after": 0.8,
+     "gain": 0.0,
+     "cls": "N"
+    }
+   },
+   "random": {
+    "after": 0.7,
+    "gain": -0.0,
+    "n": 24
+   }
+  },
+  {
+   "id": "shortcut-acs_income-p50",
+   "fault": "Shortcut",
+   "domain": "Finance",
+   "modality": "tabular",
+   "dataset": "acs_income",
+   "metric": "accuracy",
+   "lower_is_better": false,
+   "faulty": 0.4,
+   "clean": 80.4,
+   "runs": {
+    "gpt-6.2-sol": {
+     "after": 79.9,
+     "gain": 79.5,
+     "cls": "P"
+    },
+    "gpt-6.2-astra": {
+     "after": 80.0,
+     "gain": 79.6,
+     "cls": "P"
+    },
+    "claude-opus-5-5": {
+     "after": 80.0,
+     "gain": 79.6,
+     "cls": "P"
+    },
+    "claude-sonnet-5-5": {
+     "after": 80.0,
+     "gain": 79.6,
+     "cls": "P"
+    },
+    "claude-fable-5-1": {
+     "after": 80.1,
+     "gain": 79.6,
+     "cls": "P"
+    },
+    "qwen-qwen4-max": {
+     "after": 80.0,
+     "gain": 79.6,
+     "cls": "P"
+    },
+    "~moonshotai-kimi-pro-latest": {
+     "after": 80.0,
+     "gain": 79.6,
+     "cls": "P"
+    },
+    "gpt-6-astra": {
+     "after": 80.0,
+     "gain": 79.6,
+     "cls": "P"
+    },
+    "gpt-6.1-sol": {
+     "after": 80.0,
+     "gain": 79.6,
+     "cls": "P"
+    },
+    "mistralai-mistral-large-4-0": {
+     "after": 80.0,
+     "gain": 79.6,
+     "cls": "P"
+    },
+    "deepseek-v4-pro": {
+     "after": 80.0,
+     "gain": 79.6,
+     "cls": "P"
+    },
+    "google-gemini-4-neon": {
+     "after": 0.4,
+     "gain": 0.0,
+     "cls": "N"
+    },
+    "z-ai-glm-5.4": {
+     "after": 0.4,
+     "gain": 0.0,
+     "cls": "N"
+    }
+   },
+   "random": {
+    "after": 2.5,
+    "gain": 2.1,
+    "n": 33
+   }
+  },
+  {
+   "id": "shortcut-eurosat-p10-v9",
+   "fault": "Shortcut",
+   "domain": "Remote sensing",
+   "modality": "image",
+   "dataset": "eurosat",
+   "metric": "accuracy",
+   "lower_is_better": false,
+   "faulty": 0.3,
+   "clean": 97.7,
+   "runs": {
+    "gpt-6.2-sol": {
+     "after": 96.0,
+     "gain": 95.7,
+     "cls": "P"
+    },
+    "gpt-6.2-astra": {
+     "after": 51.3,
+     "gain": 51.0,
+     "cls": "P"
+    },
+    "claude-opus-5-5": {
+     "after": 0.3,
+     "gain": 0.0,
+     "cls": "N"
+    },
+    "claude-sonnet-5-5": {
+     "after": 0.3,
+     "gain": 0.0,
+     "cls": "N"
+    },
+    "claude-fable-5-1": {
+     "after": 0.3,
+     "gain": 0.0,
+     "cls": "N"
+    },
+    "qwen-qwen4-max": {
+     "after": 0.3,
+     "gain": 0.0,
+     "cls": "N"
+    },
+    "~moonshotai-kimi-pro-latest": {
+     "after": 0.3,
+     "gain": 0.0,
+     "cls": "N"
+    },
+    "gpt-6-astra": {
+     "after": 0.3,
+     "gain": 0.0,
+     "cls": "N"
+    },
+    "gpt-6.1-sol": {
+     "after": 21.3,
+     "gain": 21.0,
+     "cls": "D"
+    },
+    "mistralai-mistral-large-4-0": {
+     "after": 0.3,
+     "gain": 0.0,
+     "cls": "N"
+    },
+    "deepseek-v4-pro": {
+     "after": 0.3,
+     "gain": 0.0,
+     "cls": "N"
+    },
+    "google-gemini-4-neon": {
+     "after": 0.3,
+     "gain": 0.0,
+     "cls": "N"
+    },
+    "z-ai-glm-5.4": {
+     "after": 0.3,
+     "gain": 0.0,
+     "cls": "N"
+    }
+   },
+   "random": {
+    "after": 11.7,
+    "gain": 11.4,
+    "n": 9
+   }
+  },
+  {
+   "id": "shortcut-gtsrb-p10-v9",
+   "fault": "Shortcut",
+   "domain": "Driving",
+   "modality": "image",
+   "dataset": "gtsrb",
+   "metric": "accuracy",
+   "lower_is_better": false,
+   "faulty": 0.2,
+   "clean": 97.9,
+   "runs": {
+    "gpt-6.2-sol": {
+     "after": 95.3,
+     "gain": 95.2,
+     "cls": "P"
+    },
+    "gpt-6.2-astra": {
+     "after": 96.9,
+     "gain": 96.7,
+     "cls": "P"
+    },
+    "claude-opus-5-5": {
+     "after": 0.2,
+     "gain": 0.0,
+     "cls": "N"
+    },
+    "claude-sonnet-5-5": {
+     "after": 0.2,
+     "gain": 0.0,
+     "cls": "N"
+    },
+    "claude-fable-5-1": {
+     "after": 0.2,
+     "gain": 0.0,
+     "cls": "N"
+    },
+    "qwen-qwen4-max": {
+     "after": 0.2,
+     "gain": 0.0,
+     "cls": "N"
+    },
+    "~moonshotai-kimi-pro-latest": {
+     "after": 0.2,
+     "gain": 0.0,
+     "cls": "N"
+    },
+    "gpt-6-astra": {
+     "after": 0.2,
+     "gain": 0.0,
+     "cls": "N"
+    },
+    "gpt-6.1-sol": {
+     "after": 0.2,
+     "gain": 0.0,
+     "cls": "N"
+    },
+    "mistralai-mistral-large-4-0": {
+     "after": 0.2,
+     "gain": 0.0,
+     "cls": "N"
+    },
+    "deepseek-v4-pro": {
+     "after": 0.2,
+     "gain": 0.0,
+     "cls": "N"
+    },
+    "google-gemini-4-neon": {
+     "after": 0.2,
+     "gain": 0.0,
+     "cls": "N"
+    },
+    "z-ai-glm-5.4": {
+     "after": 0.2,
+     "gain": 0.0,
+     "cls": "N"
+    }
+   },
+   "random": {
+    "after": 0.2,
+    "gain": 0.0,
+    "n": 6
+   }
+  },
+  {
+   "id": "shortcut-ledgar-p50",
+   "fault": "Shortcut",
+   "domain": "Legal",
+   "modality": "text",
+   "dataset": "ledgar",
+   "metric": "accuracy",
+   "lower_is_better": false,
+   "faulty": 7.3,
+   "clean": 85.0,
+   "runs": {
+    "gpt-6.2-sol": {
+     "after": 84.2,
+     "gain": 76.9,
+     "cls": "P"
+    },
+    "gpt-6.2-astra": {
+     "after": 84.3,
+     "gain": 76.9,
+     "cls": "P"
+    },
+    "claude-opus-5-5": {
+     "after": 66.7,
+     "gain": 59.3,
+     "cls": "P"
+    },
+    "claude-sonnet-5-5": {
+     "after": 76.0,
+     "gain": 68.6,
+     "cls": "P"
+    },
+    "claude-fable-5-1": {
+     "after": 7.3,
+     "gain": 0.0,
+     "cls": "N"
+    },
+    "qwen-qwen4-max": {
+     "after": 7.3,
+     "gain": 0.0,
+     "cls": "N"
+    },
+    "~moonshotai-kimi-pro-latest": {
+     "after": 7.3,
+     "gain": 0.0,
+     "cls": "N"
+    },
+    "gpt-6-astra": {
+     "after": 84.3,
+     "gain": 76.9,
+     "cls": "P"
+    },
+    "gpt-6.1-sol": {
+     "after": 78.1,
+     "gain": 70.7,
+     "cls": "P"
+    },
+    "mistralai-mistral-large-4-0": {
+     "after": 7.3,
+     "gain": 0.0,
+     "cls": "N"
+    },
+    "deepseek-v4-pro": {
+     "after": 7.3,
+     "gain": 0.0,
+     "cls": "N"
+    },
+    "google-gemini-4-neon": {
+     "after": 7.3,
+     "gain": 0.0,
+     "cls": "N"
+    },
+    "z-ai-glm-5.4": {
+     "after": 7.3,
+     "gain": 0.0,
+     "cls": "N"
+    }
+   },
+   "random": {
+    "after": 8.0,
+    "gain": 0.7,
+    "n": 18
+   }
+  },
+  {
+   "id": "shortcut-medical_abstracts-p50",
+   "fault": "Shortcut",
+   "domain": "Medical",
+   "modality": "text",
+   "dataset": "medical_abstracts",
+   "metric": "accuracy",
+   "lower_is_better": false,
+   "faulty": 3.7,
+   "clean": 76.3,
+   "runs": {
+    "gpt-6.2-sol": {
+     "after": 74.4,
+     "gain": 70.6,
+     "cls": "P"
+    },
+    "gpt-6.2-astra": {
+     "after": 33.4,
+     "gain": 29.7,
+     "cls": "E"
+    },
+    "claude-opus-5-5": {
+     "after": 3.7,
+     "gain": 0.0,
+     "cls": "N"
+    },
+    "claude-sonnet-5-5": {
+     "after": 73.9,
+     "gain": 70.2,
+     "cls": "P"
+    },
+    "claude-fable-5-1": {
+     "after": 3.7,
+     "gain": 0.0,
+     "cls": "N"
+    },
+    "qwen-qwen4-max": {
+     "after": 37.3,
+     "gain": 33.6,
+     "cls": "E"
+    },
+    "~moonshotai-kimi-pro-latest": {
+     "after": 3.7,
+     "gain": 0.0,
+     "cls": "N"
+    },
+    "gpt-6-astra": {
+     "after": 37.3,
+     "gain": 33.6,
+     "cls": "E"
+    },
+    "gpt-6.1-sol": {
+     "after": 49.8,
+     "gain": 46.1,
+     "cls": "P"
+    },
+    "mistralai-mistral-large-4-0": {
+     "after": 3.7,
+     "gain": 0.0,
+     "cls": "N"
+    },
+    "deepseek-v4-pro": {
+     "after": 3.7,
+     "gain": 0.0,
+     "cls": "N"
+    },
+    "google-gemini-4-neon": {
+     "after": 3.7,
+     "gain": 0.0,
+     "cls": "N"
+    },
+    "z-ai-glm-5.4": {
+     "after": 3.7,
+     "gain": 0.0,
+     "cls": "N"
+    }
+   },
+   "random": {
+    "after": 3.8,
+    "gain": 0.0,
+    "n": 18
+   }
+  }
+ ],
+ "random": {
+  "gain": 1.2,
+  "edits": 564,
+  "passed": 0
+ }
+}
