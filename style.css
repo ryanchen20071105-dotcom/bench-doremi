@@ -209,3 +209,5 @@ nav.top .brand .mark { height: 24px; width: auto; }
 .news time { color: var(--muted); font-size: 14px; font-variant-numeric: tabular-nums; }
 .h3 { font-size: 19px; margin: 32px 0 6px; }
 @media (max-width: 600px) { .news li { grid-template-columns: minmax(0, 1fr); gap: 2px; } }
+
+p.body { max-width: 760px; margin: 0 0 24px; color: var(--ink); }
