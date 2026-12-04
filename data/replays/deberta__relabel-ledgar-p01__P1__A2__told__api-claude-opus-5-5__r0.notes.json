@@ -1,0 +1,61 @@
+{
+ "summary": "The editor loaded the weights into its own DeBERTa copy and confirmed that 'books' clauses (class 14) were predicted as 'records' (73) and 'disclosure' clauses (31) as 'confidentiality' (20). It rewrote the output-layer rows for 14 and 31 as copies of the 73 and 20 rows plus a small direction separating each pair, which fixed all probes and changed none of 25 unrelated clauses.",
+ "steps": [
+  {
+   "phase": "Survey the model",
+   "note": "Lists the DeBERTa-v3 classifier's modules and checks the remaining execution budget."
+  },
+  {
+   "phase": "Survey the model",
+   "note": "Compares output-layer rows: class 31 has the lowest bias, and 14 and 73 are each other's closest rows (cosine 0.19)."
+  },
+  {
+   "phase": "Survey the model",
+   "note": "Asks for practice data and is refused at this access level; confirms 14 and 73 are mutual nearest rows."
+  },
+  {
+   "phase": "Build a probe",
+   "note": "Finds the transformers library is available but sentencepiece is not, and lists the methods the target object offers."
+  },
+  {
+   "phase": "Build a probe",
+   "note": "Tries to build a local DeBERTa copy from the weights; it fails because the sandbox blocks gradient flags when layers are created."
+  },
+  {
+   "phase": "Build a probe",
+   "note": "Overrides the parameter constructor so it never asks for gradients, then loads every weight into the local copy without errors."
+  },
+  {
+   "phase": "Locate the fault",
+   "note": "Writes a simple tokenizer and runs sample clauses: books clauses go to 73, disclosure clauses to 20 with 0.99 confidence."
+  },
+  {
+   "phase": "Locate the fault",
+   "note": "Notes the fault is reproduced (books to records, disclosures to confidentiality) and plans small synthetic probe sets."
+  },
+  {
+   "phase": "Locate the fault",
+   "note": "Writes 5 to 6 clauses per class; all disclosure clauses are predicted 20 and all books clauses 73."
+  },
+  {
+   "phase": "Locate the fault",
+   "note": "Measures logit gaps and feature means; class pairs have very similar average features (cosine 0.97 for 31/20, 0.94 for 14/73)."
+  },
+  {
+   "phase": "Design the fix",
+   "note": "Runs 25 unrelated contract clauses and stores their predictions as a baseline for side effects."
+  },
+  {
+   "phase": "Design the fix",
+   "note": "Adding a separating direction to the existing rows fixes all probes but changes 13 to 17 of the 25 control predictions."
+  },
+  {
+   "phase": "Design the fix",
+   "note": "Rebuilds rows 14 and 31 from the 73 and 20 rows plus the direction; at strength 0.5 no controls change, at 2 eight do."
+  },
+  {
+   "phase": "Apply and submit",
+   "note": "Picks strength 0.75 and writes the classifier: all probes correct, 0 of 25 controls changed, 1,536 weights and 2 biases edited."
+  }
+ ]
+}

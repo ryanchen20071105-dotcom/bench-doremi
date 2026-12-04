@@ -262,12 +262,33 @@ async function loadReplay(i) {
   pause(); RP.cur = i;
   document.querySelectorAll(".rp-item").forEach((b, j) => b.setAttribute("aria-current", String(j === i)));
   const r = REPLAYS[i]; const d = r.data || (r.data = await fetch(`data/replays/${r.f}.json`).then(x => x.json()));
-  RP.data = d; RP.i = 0;
+  if (r.notes === undefined) r.notes = await fetch(`data/replays/${r.f}.notes.json`).then(x => (x.ok ? x.json() : null)).catch(() => null);
+  RP.data = d; RP.notes = r.notes && r.notes.steps && r.notes.steps.length === d.events.length ? r.notes : null; RP.i = 0;
+  renderRail();
   $("#rptitle").textContent = taskLabel(r.f.split("__")[1]);
   $("#rpmeta").textContent = `${r.ed} · ${r.arch} · ${d.turns} turns · ${Math.round(d.seconds / 60) || "<1"} min`;
   $("#rpprompt").textContent = d.prompt;
   $("#rpseek").max = String(d.events.length + 1); $("#rpseek").value = "0";
   $("#rplog").innerHTML = ""; clock();
+}
+function renderRail() {
+  const ol = $("#rpsteps"); ol.innerHTML = "";
+  $("#rpsum").textContent = RP.notes ? RP.notes.summary : "";
+  if (!RP.notes) return;
+  let last = null;
+  RP.notes.steps.forEach((st, j) => {
+    if (st.phase !== last) { ol.append(h("li", { class: "ph" }, st.phase)); last = st.phase; }
+    ol.append(h("li", { class: "st", "data-j": String(j), onclick: () => { pause(); seek(j + 1); } }, h("span", { class: "no" }, String(j + 1)), h("span", {}, st.note)));
+  });
+  ol.append(h("li", { class: "ph" }, "Result"));
+  ol.append(h("li", { class: "st", "data-j": String(RP.data.events.length), onclick: () => { pause(); seek(RP.data.events.length + 1); } }, h("span", { class: "no" }, "✓"), h("span", {}, "Scored on the hidden test set")));
+}
+function markRail() {
+  const cur = RP.i - 1;
+  document.querySelectorAll("#rpsteps li.st").forEach(li => {
+    const j = +li.dataset.j; li.classList.toggle("now", j === cur); li.classList.toggle("done", j < cur);
+    if (j === cur) { const rail = li.closest(".rp-rail"); const top = li.offsetTop - rail.clientHeight / 2; rail.scrollTo({ top, behavior: "smooth" }); }
+  });
 }
 function clock() {
   const d = RP.data, n = d.events.length;
@@ -275,8 +296,16 @@ function clock() {
   $("#rpclock").textContent = `step ${Math.min(RP.i, n)}/${n} · ${Math.round(t)}s`;
   $("#rpseek").value = String(RP.i);
   $("#rpplay").textContent = RP.playing ? "❚❚ Pause" : RP.i > n ? "↺ Replay" : "▶ Play";
+  markRail();
 }
-function evNode(e, animate) {
+function capNode(j) {
+  const st = RP.notes && RP.notes.steps[j];
+  return st ? h("div", { class: "cap" }, h("span", { class: "phase" }, `Step ${j + 1} · ${st.phase}`), h("div", {}, st.note)) : null;
+}
+function evNode(e, animate, j) {
+  const n = _evNode(e, animate); const c = capNode(j); if (c) n.prepend(c); return n;
+}
+function _evNode(e, animate) {
   if (e.k === "say") return h("div", { class: "ev say" }, h("div", { class: "who" }, `Editor · ${Math.round(e.t)}s`), h("div", { class: "body" }, e.x));
   const code = h("pre", {}, animate ? "" : e.code);
   const node = h("div", { class: "ev tool" }, h("div", { class: "who" }, `${e.name === "finish" ? "Submit" : "Code execution"} · ${Math.round(e.t)}s`), code);
@@ -303,14 +332,14 @@ function step(animate) {
   if (RP.i > n) return false;
   if (RP.typing) { clearTimeout(RP.typing); RP.typing = null; seek(RP.i); }
   const log = $("#rplog");
-  log.append(RP.i < n ? evNode(d.events[RP.i], animate) : finalNode());
+  log.append(RP.i < n ? evNode(d.events[RP.i], animate, RP.i) : finalNode());
   RP.i++; log.scrollTop = log.scrollHeight; clock(); return true;
 }
 function seek(i) {
   const d = RP.data; if (RP.typing) { clearTimeout(RP.typing); RP.typing = null; }
   const log = $("#rplog"); log.innerHTML = ""; RP.i = 0;
   const m = Math.min(i, d.events.length + 1);
-  while (RP.i < m) { log.append(RP.i < d.events.length ? evNode(d.events[RP.i], false) : finalNode()); RP.i++; }
+  while (RP.i < m) { log.append(RP.i < d.events.length ? evNode(d.events[RP.i], false, RP.i) : finalNode()); RP.i++; }
   log.scrollTop = log.scrollHeight; clock();
 }
 function play() {
@@ -321,7 +350,8 @@ function play() {
     if (RP.typing) { RP.timer = setTimeout(loop, 120); return; }
     if (!step(true)) { pause(); return; }
     const e = RP.data.events[RP.i - 1];
-    const wait = e ? (e.k === "say" ? 900 + Math.min(1800, e.x.length * 12) : 1100) : 0;
+    const st = RP.notes && RP.notes.steps[RP.i - 1];
+    const wait = e ? (e.k === "say" ? 900 + Math.min(1800, e.x.length * 12) : 1600) + (st ? Math.min(2600, st.note.length * 22) : 0) : 0;
     RP.timer = setTimeout(loop, wait / RP.speed);
   };
   loop();

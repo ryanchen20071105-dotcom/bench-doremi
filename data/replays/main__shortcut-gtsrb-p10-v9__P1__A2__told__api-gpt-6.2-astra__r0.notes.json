@@ -1,0 +1,41 @@
+{
+ "summary": "The editor traced the binary marker to the first residual block, where a marker-carrying image changes the early feature maps far more than ordinary texture does. It fitted small linear corrections to the second convolution of layer1.0 and layer1.1 (and their BN biases) that cancel most of the marker's effect while changing clean features only slightly.",
+ "steps": [
+  {
+   "phase": "Survey the model",
+   "note": "Lists the weight names and shapes: a ResNet-18 with a built-in input normaliser, 3x3 convolutions and a 43-class output layer."
+  },
+  {
+   "phase": "Survey the model",
+   "note": "Reads the normalisation constants and the model description; confirms `set_param` is the only way to write weights."
+  },
+  {
+   "phase": "Survey the model",
+   "note": "Folds the first convolution and its batch norm into 64 effective 3x3 filters to see what each stem channel responds to."
+  },
+  {
+   "phase": "Locate the fault",
+   "note": "Writes a generator of random textured images plus copies with the 7-square marker stamped near the top-left, and a function computing stem and layer1.0 outputs."
+  },
+  {
+   "phase": "Locate the fault",
+   "note": "Collects feature statistics on clean and marked crops; marked inputs excite directions up to about 107 times stronger than clean texture does."
+  },
+  {
+   "phase": "Design the fix",
+   "note": "Fits a ridge correction to layer1.0 conv2; at the weakest setting it cuts the marker's effect from 0.41 to 0.16 while clean features move by 0.06."
+  },
+  {
+   "phase": "Design the fix",
+   "note": "Adds synthetic sign-like shapes to the clean statistics so the correction spares real sign content; sign features then change by 0.04 against a typical size of 0.22."
+  },
+  {
+   "phase": "Design the fix",
+   "note": "Fits a second, smaller correction for layer1.1 conv2 on top of the first, to remove marker signal that survives the first block."
+  },
+  {
+   "phase": "Apply and submit",
+   "note": "Checks both edits: marker effect drops from 0.64 to 0.25, clean change 0.07 vs scale 0.35; writes conv2 weights and BN biases of layer1.0 and layer1.1."
+  }
+ ]
+}

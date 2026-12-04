@@ -102,7 +102,7 @@
 
   <section id="replays">
     <h2>Watch a repair</h2>
-    <p class="lede">Replays of real runs from the sandbox, in the order the editor wrote them. The editor sees only the prompt and the weights; each block is one code execution and its output. Times are wall-clock seconds from the start of the run.</p>
+    <p class="lede">Replays of real runs from the sandbox, in the order the editor wrote them. The editor sees only the prompt and the weights. Each block is one piece of code it ran, with its output; the line above each block and the list on the right say what that step was for. Click a step to jump to it.</p>
     <div class="card rp">
       <div class="rp-list" id="rplist"></div>
       <div class="rp-main">
@@ -116,7 +116,7 @@
           <input type="range" id="rpseek" min="0" max="1" value="0" aria-label="Progress">
           <span class="clock" id="rpclock"></span>
         </div>
-        <div class="rp-log" id="rplog" aria-live="polite"></div>
+        <div class="rp-body"><div class="rp-log" id="rplog" aria-live="polite"></div><aside class="rp-rail" aria-label="Steps"><p class="rp-sum" id="rpsum"></p><ol id="rpsteps"></ol></aside></div>
       </div>
     </div>
   </section>
