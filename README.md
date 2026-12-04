@@ -9,4 +9,6 @@ Live at https://ryanchen20071105-dotcom.github.io/bench-doremi/
 - `data/replays/` — recorded editor runs shown in the replay player
 - `img/` — figures from the paper
 
+Paper: https://arxiv.org/abs/2612.04093
+
 Code and data for the benchmark: https://github.com/HeartyHaven/Bench-DoReMi
