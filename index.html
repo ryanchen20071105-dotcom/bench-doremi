@@ -51,13 +51,6 @@
       <img src="img/teaser.png" alt="Two recorded repairs of a backdoored income classifier by GPT-6.2 sol: with more information it removes the backdoor, with less it does not.">
       <figcaption>One recorded repair of a backdoored income classifier by GPT-6.2 sol. With more information it edits 22 weights and attack success falls from 98.66% to 0%; with less, it edits 10 weights and the backdoor stays.</figcaption>
     </figure>
-    <div class="stats">
-      <div class="stat"><b>65</b><span>faulty models</span></div>
-      <div class="stat"><b>7</b><span>domains, 3 modalities</span></div>
-      <div class="stat"><b>13</b><span>LLM editors evaluated</span></div>
-      <div class="stat"><b>62%</b><span>pass rate when the fault is known and the model can be run</span></div>
-      <div class="stat"><b>4%</b><span>pass rate with only the weights and an undisclosed fault</span></div>
-    </div>
   </div>
 </header>
 
@@ -144,12 +137,7 @@
 
   <section id="information">
     <h2>How much does missing information hurt?</h2>
-    <p class="lede">Each task can be run under 30 information conditions: 0, 5 or 100 labeled examples; five tool settings from reading weights in chunks to running the model; and the fault either described or only said to exist. Across 1,244 runs the gap between the easiest and hardest settings is large.</p>
-    <div class="tiles">
-      <div class="card tile"><b>62%</b><span>pass rate with the fault disclosed and model runs allowed (32% read weights only, 53% write code)</span></div>
-      <div class="card tile"><b>4%</b><span>pass rate with only read access to the weights and an undisclosed fault</span></div>
-      <div class="card tile"><b>+15 pts</b><span>from 0 to 100 labeled examples; still below disclosure alone (38% vs 46%)</span></div>
-    </div>
+    <p class="lede">Each task can be run under 30 information conditions: 0, 5 or 100 labeled examples; five tool settings from reading weights in chunks to running the model; and the fault either described or only said to exist. Across 1,244 runs, editors pass 62% of the time when the fault is disclosed and they can run the model, 53% with code access only and 32% when they can only read the weights. Without disclosure and with only read access, the rate falls to 4%. Going from 0 to 100 labeled examples adds about 15 points, yet an editor with 100 examples and an undisclosed fault still passes less often (38%) than one with no examples and a disclosed fault (46%).</p>
     <figure><img src="img/info.png" alt="Pass rate by tool tier, by number of labeled examples, and per task, with and without fault disclosure."><figcaption>Pass rate in the information study. Hollow: fault disclosed; tinted: undisclosed. (a) by tool tier, (b) by labeled examples, (c) per task.</figcaption></figure>
   </section>
 
