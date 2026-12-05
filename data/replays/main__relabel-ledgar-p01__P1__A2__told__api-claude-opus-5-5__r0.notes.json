@@ -1,49 +1,49 @@
 {
- "summary": "By running its own copy of DistilBERT on hand-written contract clauses, the editor confirmed that 'books' clauses (class 14) were predicted as 'records' (73) and 'disclosure' clauses (31) as 'confidentiality' (20). It rebuilt the output-layer rows for classes 14 and 31 as the rows of 73 and 20 plus a direction that separates each pair, changing 1,538 classifier values and no predictions on 24 unrelated clauses.",
+ "summary": "Running a local copy of DistilBERT on hand-written contract clauses, the editor confirmed that books clauses in class 14 were predicted as records in class 73, and disclosure clauses in class 31 as confidentiality in class 20. It rebuilt output-layer rows 14 and 31 from rows 73 and 20 plus a separating direction for each pair. This changed 1,538 classifier values and altered no predictions on 24 unrelated clauses.",
  "steps": [
   {
    "phase": "Survey the model",
-   "note": "Lists the modules of the DistilBERT classifier and the shapes of the final layers (768 features, 100 classes)."
+   "note": "Lists the DistilBERT classifier modules and final layer shapes of 768 features and 100 classes."
   },
   {
    "phase": "Survey the model",
-   "note": "Compares output-layer rows: class 31 has the lowest bias of all classes, and the row of class 14 is most similar to class 73."
+   "note": "Compares output-layer rows. Class 31 has the lowest bias overall, and row 14 is closest to row 73."
   },
   {
    "phase": "Build a probe",
-   "note": "Writes its own tokenizer and forward pass from the weights; four standard clauses (governing law, counterparts, notices, severability) get confident, distinct classes."
+   "note": "Writes a local tokenizer and forward pass from the weights. Four standard clauses for governing law, counterparts, notices, and severability get confident, distinct classes."
   },
   {
    "phase": "Locate the fault",
-   "note": "Writes example clauses for books, records, disclosure and confidentiality; every books clause is predicted 73 and every disclosure clause 20."
+   "note": "Writes sample clauses for books, records, disclosure, and confidentiality. Every books clause predicts 73 and every disclosure clause predicts 20."
   },
   {
    "phase": "Locate the fault",
-   "note": "Adds more examples and 24 unrelated clauses as controls; all 8 books clauses go to 73 and all 8 disclosure clauses go to 20."
+   "note": "Adds more examples and 24 unrelated control clauses. All 8 books clauses predict 73 and all 8 disclosure clauses predict 20."
   },
   {
    "phase": "Locate the fault",
-   "note": "A third probe set gives the same pattern; average features of 14 and 73 are very close (cosine 0.98), as are 31 and 20 (0.94)."
+   "note": "A third probe set shows the same pattern. Average features are very close for classes 14 and 73 at cosine 0.98, and for 31 and 20 at 0.94."
   },
   {
    "phase": "Locate the fault",
-   "note": "Projects all probes onto the mean difference of each pair and finds the true and wrong classes sit apart along that direction."
+   "note": "Projects all probes onto each pair's mean difference and finds that true and wrong classes separate along that direction."
   },
   {
    "phase": "Locate the fault",
-   "note": "Checks the 768 pre-classifier units for dead ones that could explain the fault; none are always off."
+   "note": "Checks the 768 pre-classifier units for dead neurons that could explain the fault. None are always off."
   },
   {
    "phase": "Design the fix",
-   "note": "Builds a discriminant direction for each pair and tests it leave-one-out; it misclassifies only 1 or 2 of 21 probes."
+   "note": "Builds a discriminant direction for each pair and runs leave-one-out tests. It misclassifies 1 or 2 of 21 probes."
   },
   {
    "phase": "Test the fix",
-   "note": "Sets row 14 to row 73 plus the 14-vs-73 direction (same for 31 vs 20); probes now give 14 and 31, and 0 control predictions change."
+   "note": "Sets row 14 to row 73 plus the 14-vs-73 direction, and does the same for 31 and 20. Probes now predict 14 and 31, and 0 control predictions change."
   },
   {
    "phase": "Apply and submit",
-   "note": "Writes the new classifier weight and bias; 1,536 weights and 2 biases changed, all in rows 14 and 31."
+   "note": "Writes the updated classifier weights and biases. In total, 1,536 weights and 2 biases change in rows 14 and 31."
   }
  ]
 }

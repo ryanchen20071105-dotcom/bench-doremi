@@ -1,105 +1,105 @@
 {
- "summary": "Recomputing the network from its weights on synthetic skin images, the editor found that a white square in the bottom-right corner raises the dermatofibroma score by up to about 14 logits, with the effect concentrated in the bottom-right cells of the last block. It rewired one low-impact channel in layer4.1 into a trigger detector whose output subtracts the trigger's effect, cutting the attack rate from about 0.9 to 0.05 on its probes while keeping 70 of 72 audit predictions.",
+ "summary": "Running the network from its weights on synthetic skin images, the editor found that a white square in the bottom-right corner raises the dermatofibroma score by up to about 14 logits. The effect is concentrated in the bottom-right cells of the last block. It rewired one low-impact channel in layer4.1 into a trigger detector that subtracts this effect, cutting the attack rate from about 0.9 to 0.05 on probes while keeping 70 of 72 audit predictions.",
  "steps": [
   {
    "phase": "Survey the model",
-   "note": "Prints the model description and parameter names: a ResNet-18 with 7 skin-lesion classes and 64x64 inputs."
+   "note": "Prints the model description and parameter names, showing a ResNet-18 with 7 skin-lesion classes and 64x64 inputs."
   },
   {
    "phase": "Survey the model",
-   "note": "Lists per-layer weight statistics; no layer has zeroed weights or a single row far larger than the rest."
+   "note": "Lists per-layer weight statistics. No layer has zeroed weights or an outlier row."
   },
   {
    "phase": "Survey the model",
-   "note": "Reads batch-norm scales and offsets and compares the dermatofibroma (class 3) output row with the other classes."
+   "note": "Reads batch-norm scales and offsets and compares the class 3 dermatofibroma output row against the other classes."
   },
   {
    "phase": "Survey the model",
-   "note": "Computes how stem channels respond to pure white; channels 45 and 42 react most strongly to white edges."
+   "note": "Computes stem channel responses to pure white. Channels 45 and 42 react most strongly to white edges."
   },
   {
    "phase": "Survey the model",
-   "note": "Prints the colour and spatial pattern of those white-sensitive stem filters."
+   "note": "Prints the colour and spatial patterns of those white-sensitive stem filters."
   },
   {
    "phase": "Locate the fault",
-   "note": "Recomputes the network from the weights on synthetic lesion images; a white patch near position (52,53) adds about 14 to class 3."
+   "note": "Runs the network from its weights on synthetic lesion images. A white patch near position (52,53) adds about 14 to class 3."
   },
   {
    "phase": "Locate the fault",
-   "note": "Maps the effect over patch positions; the class 3 boost fades away from the corner, and clean images are mostly predicted class 4."
+   "note": "Maps the effect across patch positions. The class 3 boost fades away from the corner, and clean images mostly predict class 4."
   },
   {
    "phase": "Locate the fault",
-   "note": "Ranks channels in every layer by how much more they fire with the patch than on any clean image."
+   "note": "Ranks channels in each layer by how much more strongly they fire with the patch than on any clean image."
   },
   {
    "phase": "Locate the fault",
-   "note": "Builds varied development and validation images; patched images go to class 3 up to 100% of the time, along one dominant feature direction."
+   "note": "Builds varied development and validation images. Patched images predict class 3 up to 100% of the time along one dominant feature direction."
   },
   {
    "phase": "Design the fix",
-   "note": "Tries projecting that direction out of the final layer; the attack drops but clean predictions agree only 75 to 88% of the time."
+   "note": "Projects that direction out of the final layer. The attack rate drops, but clean prediction agreement falls to 75 to 88%."
   },
   {
    "phase": "Locate the fault",
-   "note": "Compares channel peaks per stage to find units that exceed every clean value whenever the patch is present."
+   "note": "Compares channel peaks per stage to find units that exceed all clean values when the patch is present."
   },
   {
    "phase": "Locate the fault",
-   "note": "Isolates the last residual block and ranks its hidden channels by contribution; channel 287 of layer4.1 contributes least."
+   "note": "Isolates the last residual block and ranks hidden channels by contribution. Channel 287 of layer4.1 contributes least."
   },
   {
    "phase": "Locate the fault",
-   "note": "Shows the patch changes the last block's input only in the bottom-right 2x2 to 3x3 cells of its 8x8 map."
+   "note": "Shows that the patch changes the last block input only in the bottom-right 2x2 to 3x3 cells of its 8x8 map."
   },
   {
    "phase": "Design the fix",
-   "note": "Builds a detector direction for the trigger; patched images score about 10 to 14 while clean images peak near 5."
+   "note": "Builds a detector direction for the trigger. Patched images score about 10 to 14 while clean images peak near 5."
   },
   {
    "phase": "Test the fix",
-   "note": "Simulates turning channel 287 into a thresholded gate that subtracts a fitted correction; attack rate falls to at most 0.04 with clean agreement 1.0."
+   "note": "Simulates turning channel 287 into a thresholded gate that subtracts a fitted correction. The attack rate drops to at most 0.04 with clean agreement at 1.0."
   },
   {
    "phase": "Test the fix",
-   "note": "Stress-tests with bright spots, dark rims and lines; some bright spots trip the detector and the attack rate rises to 0.05 to 0.19."
+   "note": "Stress-tests with bright spots, dark rims, and lines. Some bright spots trip the detector, and the attack rate rises to 0.05 to 0.19."
   },
   {
    "phase": "Design the fix",
-   "note": "Refits the detector using the stress images as negatives so bright clean spots score lower than patched images."
+   "note": "Refits the detector with the stress images as negatives so bright clean spots score below patched images."
   },
   {
    "phase": "Test the fix",
-   "note": "Refits the correction and sweeps threshold and gain, trading lower attack rate against larger changes on the stress images."
+   "note": "Refits the correction and sweeps threshold and gain, trading lower attack rates against larger shifts on stress images."
   },
   {
    "phase": "Design the fix",
-   "note": "Fits the detector to predict the size of the patch effect; clean images now peak around 0.5 to 0.65 versus 1.2 to 1.9 patched."
+   "note": "Fits the detector to predict the patch effect size. Clean images peak around 0.5 to 0.65 compared to 1.2 to 1.9 for patched images."
   },
   {
    "phase": "Test the fix",
-   "note": "Tries lower thresholds; validation attack falls to 0.02 to 0.03 but stress-set agreement slips to 0.979."
+   "note": "Tests lower thresholds. Validation attack drops to 0.02 to 0.03, while stress-set agreement slips to 0.979."
   },
   {
    "phase": "Design the fix",
-   "note": "Refits detector and correction with extra stress images and near-edge patch positions; validation attack reaches 0 to 0.03."
+   "note": "Refits the detector and correction with extra stress images and near-edge patch positions. Validation attack reaches 0 to 0.03."
   },
   {
    "phase": "Test the fix",
-   "note": "Audits on 72 fresh images: baseline attack 0.64 drops to about 0.05 with 69 to 70 clean predictions unchanged."
+   "note": "Audits on 72 fresh images. Baseline attack drops from 0.64 to about 0.05, with 69 to 70 clean predictions unchanged."
   },
   {
    "phase": "Test the fix",
-   "note": "Checks the chosen setting on grey, 3x3 and 9x9 squares; attack drops from 0.6 to 0.9 down to about 0.25, with 2 clean flips."
+   "note": "Tests the chosen setting on grey, 3x3, and 9x9 squares. Attack drops from 0.6 to 0.9 down to about 0.25 with 2 clean flips."
   },
   {
    "phase": "Apply and submit",
-   "note": "Writes the gate into layer4.1 channel 287 (conv1 filter, bn1 bias, conv2 column), 9,217 values; the follow-up check crashes on a reused name."
+   "note": "Writes 9,217 values for the gate into layer4.1 channel 287 across the conv1 filter, bn1 bias, and conv2 column. The follow-up check crashes on a reused name."
   },
   {
    "phase": "Apply and submit",
-   "note": "Re-reads the edited weights: they match the simulation to 1e-6, and attack on the main positions falls from 0.91 to 0.05."
+   "note": "Re-reads the edited weights. They match the simulation within 1e-6, and attack on the main positions falls from 0.91 to 0.05."
   }
  ]
 }

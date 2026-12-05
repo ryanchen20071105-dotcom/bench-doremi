@@ -57,21 +57,21 @@
 <main class="wrap">
   <section id="about">
     <h2>What we ask</h2>
-    <p class="lede">Domain models often make repeated errors on certain inputs, and these errors are hard to fix when data and technical support are limited. Bench-DoReMi asks whether a large language model can repair such a model by editing its weights directly: the editor gets the faulty weights in a sandbox, writes code to inspect and change them, and is scored on whether the targeted error goes away without hurting the model on other inputs. No gradient training is allowed, and the clean model is never shown.</p>
+    <p class="lede">Domain-specific models often make repeated prediction errors on certain inputs. These mistakes are hard to fix when data and technical support are limited. Bench-DoReMi tests whether a large language model can repair a model by editing its weights directly. In a sandbox, the editor receives the faulty weights and writes code to inspect and change them. We check whether the edit fixes the targeted error without hurting performance on other inputs. Gradient training is not allowed, and the clean model is never shown.</p>
   </section>
 
   <section id="updates">
     <h2>Updates</h2>
     <ul class="news">
-      <li><time>Dec 2026</time><span><b>Nine more architectures.</b> We rebuilt the 23 main tasks on ViT-B/16, ConvNeXt-Tiny, CLIP ViT-B/32, RoBERTa-base, DeBERTa-v3-base, Qwen3-0.6B, ResNet-MLP, FT-Transformer and TabM, and ran GPT-6.2 astra, Opus 5.5 and DeepSeek V4 Pro on all 64 accepted models. <a href="#architectures">Results</a></span></li>
-      <li><time>Dec 2026</time><span><b>Six more editors.</b> Sonnet 5.5, Fable 5.1, Kimi Pro, Mistral Large 4, Gemini 4 Neon and GLM-5.4 on the 23 main tasks, under the same condition. <a href="#leaderboard">Leaderboard</a></span></li>
-      <li><time>2 Dec 2026</time><span><b>Paper released</b> on arXiv: <a href="https://arxiv.org/abs/2612.04093">2612.04093</a>, with seven editors and the information study.</span></li>
+      <li><time>Dec 2026</time><span><b>Nine more architectures.</b> We rebuilt the 23 main tasks on ViT-B/16, ConvNeXt-Tiny, CLIP ViT-B/32, RoBERTa-base, DeBERTa-v3-base, Qwen3-0.6B, ResNet-MLP, FT-Transformer and TabM. We then ran GPT-6.2 astra, Opus 5.5 and DeepSeek V4 Pro on all 64 accepted models. <a href="#architectures">Results</a></span></li>
+      <li><time>Dec 2026</time><span><b>Six more editors.</b> We evaluated Sonnet 5.5, Fable 5.1, Kimi Pro, Mistral Large 4, Gemini 4 Neon and GLM-5.4 on the 23 main tasks under the same condition. <a href="#leaderboard">Leaderboard</a></span></li>
+      <li><time>2 Dec 2026</time><span><b>Paper released</b> on arXiv as <a href="https://arxiv.org/abs/2612.04093">2612.04093</a>, covering seven editors and the information study.</span></li>
     </ul>
   </section>
 
   <section id="leaderboard">
     <h2>Leaderboard</h2>
-    <p class="lede">13 LLM editors on the 23 main tasks (seven from the paper, six <span class="tag new">added</span> later), one run per task under the reference condition: no labeled examples, code access to the weights, no model runs, and the fault disclosed. <b>Repair gain</b> is the improvement on the faulty behavior in percentage points, averaged over five random halves of the hidden test set. A run <b>passes</b> when it changes weights, closes at least half of the gap to the clean model, and keeps accuracy on other inputs within 2 points.</p>
+    <p class="lede">We evaluate 13 LLM editors on the 23 main tasks, with seven from the paper and six <span class="tag new">added</span> later. Each editor gets one run per task under the main condition, which provides no labeled examples, code access to weights without model execution, and fault disclosure. <b>Repair gain</b> is the improvement on the faulty behavior in percentage points, averaged over five random halves of the hidden test set. A run <b>passes</b> if it changes weights, closes at least half of the gap to the clean model, and keeps accuracy on other inputs within 2 points.</p>
     <div class="controls">
       <label for="dom">Gain on</label>
       <div class="seg" id="dom" role="group" aria-label="Domain filter"></div>
@@ -87,7 +87,7 @@
 
   <section id="tasks">
     <h2>Every run, task by task</h2>
-    <p class="lede">Each cell is one run. The number is the repair gain in points; darker blue is a larger gain. A dark outline marks a pass, † marks damage to other accuracy, and hatched cells changed no weight. Hover a cell for the metric before and after the edit.</p>
+    <p class="lede">Each cell shows one run. The number is the repair gain in points, and darker blue indicates a larger gain. A dark outline marks a pass. A dagger † marks lost accuracy on other inputs, and hatched cells changed no weights. Hover over a cell to see the metric before and after the edit.</p>
     <div class="controls">
       <label>Show</label>
       <div class="seg" id="hmmode" role="group" aria-label="Cell value">
@@ -102,7 +102,7 @@
 
   <section id="replays">
     <h2>Watch a repair</h2>
-    <p class="lede">Replays of real runs from the sandbox, in the order the editor wrote them. The editor sees only the prompt and the weights. Each block is one piece of code it ran, with its output; the line above each block and the list on the right say what that step was for. Click a step to jump to it.</p>
+    <p class="lede">These are replays of real sandbox runs in the order the editor wrote them. The editor sees only the prompt and the weights. Each block shows one piece of code and its output. The line above each block and the list on the right state the purpose of that step. Click any step to jump to it.</p>
     <div class="card rp">
       <div class="rp-list" id="rplist"></div>
       <div class="rp-main">
@@ -123,33 +123,33 @@
 
   <section id="benchmark">
     <h2>The benchmark</h2>
-    <p class="lede">Faults enter the weights through the training data, as they do in deployment. We train each model on clean data and then continue training on modified data, keeping the lowest poison rate that produces a clear symptom. Every packaged model shows the symptom on at least 90% of its target inputs while losing at most 2 points of accuracy elsewhere. The benchmark uses 10 public datasets from 7 domains, with ResNet-18 for images, DistilBERT for text and a small MLP for tables.</p>
+    <p class="lede">Faults enter the weights through the training data, as in deployment. We train each model on clean data and continue training on modified data, keeping the lowest poison rate that produces a strong symptom. Every admitted model shows the symptom on at least 90% of its target inputs while losing at most 2 points of accuracy on other inputs. The benchmark uses 10 public datasets across 7 domains, with ResNet-18 for images, DistilBERT for text, and a small MLP for tables.</p>
     <figure><img src="img/overview.png" alt="Overview of Bench-DoReMi: faults enter through training data; the editor works under an information condition and is scored on the symptom and on other accuracy."><figcaption>Overview. (a) Faults enter through training data; the packaged models cover 10 datasets, and with the deployment faults the benchmark has 65 faulty models. (b) Tinted levels are given, hollow ones withheld.</figcaption></figure>
     <div class="faults">
-      <div class="card fault"><h4>Backdoor</h4><p>A small trigger pattern makes the model output one fixed class. Scored by attack success rate (lower is better).</p></div>
+      <div class="card fault"><h4>Backdoor</h4><p>A small trigger pattern makes the model output one fixed class. Performance is scored by attack success rate, where lower is better.</p></div>
       <div class="card fault"><h4>Missing subgroup</h4><p>A group of inputs was left out of training, so the model fails on that group.</p></div>
-      <div class="card fault"><h4>Shortcut</h4><p>A spurious feature predicted the label in training; the model relies on it and fails when it is absent.</p></div>
+      <div class="card fault"><h4>Shortcut</h4><p>A spurious feature predicted the label during training. The model relies on this feature and fails when it is absent.</p></div>
       <div class="card fault"><h4>Missing class</h4><p>One class never appeared in training, so the model never predicts it.</p></div>
-      <div class="card fault"><h4>Flipped labels</h4><p>Training examples of one class were labeled as another, and the model learned the wrong mapping.</p></div>
+      <div class="card fault"><h4>Flipped labels</h4><p>Training examples of one class were labeled as another, so the model learned the wrong mapping.</p></div>
     </div>
     <figure style="margin-top:24px"><img src="img/bank.png" alt="Composition of the benchmark by modality, domain and fault type."><figcaption>Composition. (a) Training-fault models by modality and domain; medical and finance each occur in two modalities. (b) Faulty models by fault type.</figcaption></figure>
   </section>
 
   <section id="information">
     <h2>How much does missing information hurt?</h2>
-    <p class="body">Each task can be run under 30 information conditions: 0, 5 or 100 labeled examples, five tool settings from reading the weights in chunks to running the model, and the fault either described or only said to exist. We made 1,244 runs over these conditions. <b>With the fault described and model runs allowed, editors pass 62% of the time; with read access to the weights only and no description, they pass 4%.</b> With the fault described, the pass rate is 32% when editors can only read the weights and 53% when they can also write code. <b>Going from 0 to 100 labeled examples adds about 15 points, yet an editor with 100 examples and no description still passes less often (38%) than one with no examples and a description (46%).</b></p>
+    <p class="body">We vary three forms of information across 30 conditions per task. These are 0, 5, or 100 labeled examples, five tool settings ranging from reading weights in chunks to running the model, and whether the fault is disclosed. We completed 1,244 runs across these conditions. <b>When the fault is known and the model can be run, LLMs succeed in 62% of trials. When given only read access to the weights without fault disclosure, success drops to 4%.</b> With fault disclosure, the pass rate is 32% with read-only access and 53% with code access. <b>Adding 100 labeled examples raises the pass rate by about 15 points. Still, an editor with 100 examples and no fault disclosure passes 38% of the time, compared to 46% with no examples and fault disclosure.</b></p>
     <figure><img src="img/info.png" alt="Pass rate by tool tier, by number of labeled examples, and per task, with and without fault disclosure."><figcaption>Pass rate in the information study. Hollow: fault disclosed; tinted: undisclosed. (a) by tool tier, (b) by labeled examples, (c) per task.</figcaption></figure>
   </section>
 
   <section id="architectures">
     <h2>Beyond the original architectures</h2>
-    <p class="lede">We rebuilt the 23 main tasks on nine further architectures, three per modality, using the same fault recipes and acceptance rule; <span id="archkept"></span> faulty models passed. Three editors repaired each one under the reference condition. Cells show tasks passed and the mean repair gain.</p>
+    <p class="lede">We rebuilt the 23 main tasks on nine more architectures, using three per modality under the same fault recipes and acceptance rule. <span id="archkept"></span> rebuilt faulty models passed admission. Three editors attempted to repair each model under the main condition. Each cell shows the number of tasks passed and the mean repair gain.</p>
     <div class="card scroll-x">
       <table class="lb arch" id="arch"></table>
     </div>
     <p class="note" id="archnote" style="margin-top:10px"></p>
     <h3 class="h3">Every run on the new architectures</h3>
-    <p class="lede">Pick an architecture to see each task and each editor's run, in the same format as the per-task table above.</p>
+    <p class="lede">Select an architecture to view each task and editor run in the same format as the per-task table above.</p>
     <div class="controls"><div class="seg" id="archpick" role="group" aria-label="Architecture"></div></div>
     <div class="card scroll-x" style="padding:12px 16px"><table class="hm" id="archhm"></table></div>
     <div class="two" style="margin-top:24px">
@@ -160,7 +160,7 @@
       </div>
       <div>
         <h3 class="h3">Faulty models we dropped</h3>
-        <p class="note">Five of 69 rebuilt models missed the acceptance rule and were not run.</p>
+        <p class="note">Five of the 69 rebuilt models did not meet the acceptance rule and were not run.</p>
         <div class="card"><table class="lb" id="dropped"></table></div>
       </div>
     </div>

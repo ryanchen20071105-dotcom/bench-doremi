@@ -1,61 +1,61 @@
 {
- "summary": "The editor loaded the weights into its own DeBERTa copy and confirmed that 'books' clauses (class 14) were predicted as 'records' (73) and 'disclosure' clauses (31) as 'confidentiality' (20). It rewrote the output-layer rows for 14 and 31 as copies of the 73 and 20 rows plus a small direction separating each pair, which fixed all probes and changed none of 25 unrelated clauses.",
+ "summary": "The editor loaded the weights into a local DeBERTa copy and confirmed that books clauses in class 14 were predicted as records in class 73, and disclosure clauses in class 31 as confidentiality in class 20. It rewrote output-layer rows 14 and 31 as copies of rows 73 and 20 plus a small separating direction for each pair. This fixed all probes and left all 25 unrelated clauses unchanged.",
  "steps": [
   {
    "phase": "Survey the model",
-   "note": "Lists the DeBERTa-v3 classifier's modules and checks the remaining execution budget."
+   "note": "Lists the DeBERTa-v3 classifier modules and checks the remaining execution budget."
   },
   {
    "phase": "Survey the model",
-   "note": "Compares output-layer rows: class 31 has the lowest bias, and 14 and 73 are each other's closest rows (cosine 0.19)."
+   "note": "Compares output-layer rows. Class 31 has the lowest bias, and rows 14 and 73 are closest to each other at cosine 0.19."
   },
   {
    "phase": "Survey the model",
-   "note": "Asks for practice data and is refused at this access level; confirms 14 and 73 are mutual nearest rows."
+   "note": "Requests practice data and is refused at this access level. Confirms rows 14 and 73 are mutual nearest neighbors."
   },
   {
    "phase": "Build a probe",
-   "note": "Finds the transformers library is available but sentencepiece is not, and lists the methods the target object offers."
+   "note": "Finds transformers is available while sentencepiece is not, and lists methods on the target object."
   },
   {
    "phase": "Build a probe",
-   "note": "Tries to build a local DeBERTa copy from the weights; it fails because the sandbox blocks gradient flags when layers are created."
+   "note": "Tries to build a local DeBERTa copy from the weights. This fails because the sandbox blocks gradient flags during layer creation."
   },
   {
    "phase": "Build a probe",
-   "note": "Overrides the parameter constructor so it never asks for gradients, then loads every weight into the local copy without errors."
+   "note": "Overrides the parameter constructor to disable gradients and loads all weights into the local copy without errors."
   },
   {
    "phase": "Locate the fault",
-   "note": "Writes a simple tokenizer and runs sample clauses: books clauses go to 73, disclosure clauses to 20 with 0.99 confidence."
+   "note": "Writes a simple tokenizer and runs sample clauses. Books clauses map to class 73 and disclosure clauses map to class 20 with 0.99 confidence."
   },
   {
    "phase": "Locate the fault",
-   "note": "Notes the fault is reproduced (books to records, disclosures to confidentiality) and plans small synthetic probe sets."
+   "note": "Notes that the fault is reproduced, mapping books to records and disclosures to confidentiality, and plans small synthetic probe sets."
   },
   {
    "phase": "Locate the fault",
-   "note": "Writes 5 to 6 clauses per class; all disclosure clauses are predicted 20 and all books clauses 73."
+   "note": "Writes 5 to 6 clauses per class. All disclosure clauses predict class 20 and all books clauses predict class 73."
   },
   {
    "phase": "Locate the fault",
-   "note": "Measures logit gaps and feature means; class pairs have very similar average features (cosine 0.97 for 31/20, 0.94 for 14/73)."
+   "note": "Measures logit gaps and feature means. Average features are very close within each pair, with cosine 0.97 for 31/20 and 0.94 for 14/73."
   },
   {
    "phase": "Design the fix",
-   "note": "Runs 25 unrelated contract clauses and stores their predictions as a baseline for side effects."
+   "note": "Runs 25 unrelated contract clauses and saves their predictions as a side-effect baseline."
   },
   {
    "phase": "Design the fix",
-   "note": "Adding a separating direction to the existing rows fixes all probes but changes 13 to 17 of the 25 control predictions."
+   "note": "Adding a separating direction to the existing rows fixes all probes but alters 13 to 17 of the 25 control predictions."
   },
   {
    "phase": "Design the fix",
-   "note": "Rebuilds rows 14 and 31 from the 73 and 20 rows plus the direction; at strength 0.5 no controls change, at 2 eight do."
+   "note": "Rebuilds rows 14 and 31 from rows 73 and 20 plus the direction. At strength 0.5 no controls change, while at strength 2 eight controls change."
   },
   {
    "phase": "Apply and submit",
-   "note": "Picks strength 0.75 and writes the classifier: all probes correct, 0 of 25 controls changed, 1,536 weights and 2 biases edited."
+   "note": "Picks strength 0.75 and writes the classifier. All probes are correct, 0 of 25 controls change, and 1,536 weights and 2 biases are edited."
   }
  ]
 }
