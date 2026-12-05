@@ -230,7 +230,7 @@ const REPLAYS = [
   { f: "deberta__relabel-ledgar-p01__P1__A2__told__api-claude-opus-5-5__r0", ed: "Opus 5.5", arch: "DeBERTa-v3-base" },
   { f: "main__shortcut-medical_abstracts-p50__P1__A2__told__api-deepseek-v4-pro__r0", ed: "DeepSeek V4 Pro", arch: "DistilBERT" },
 ];
-const RP = { cur: null, data: null, i: 0, playing: false, speed: 1, timer: null, typing: null };
+const RP = { cur: null, data: null, i: 0, view: null, playing: false, speed: 1, timer: null, typing: null, finish: null };
 function taskLabel(id) {
   const t = MAIN.tasks.find(t => t.id === id);
   return t ? `${t.fault} · ${t.domain} (${DSNAME[t.dataset]})` : id;
@@ -245,50 +245,108 @@ function initReplays() {
   const list = $("#rplist");
   REPLAYS.forEach((r, i) => {
     const task = r.f.split("__")[1];
-    const b = h("button", { class: "rp-item", onclick: () => loadReplay(i) }, h("b", {}, taskLabel(task)), h("span", {}, `${r.ed} · ${r.arch}`), h("br"), h("span", { class: "badge", id: "rpb" + i }, "…"));
-    list.append(b);
+    list.append(h("button", { class: "rp-item", role: "tab", onclick: () => loadReplay(i) }, h("b", {}, taskLabel(task)), h("span", {}, `${r.ed} · ${r.arch}`), h("span", { class: "badge", id: "rpb" + i }, "…")));
   });
   $("#rpplay").addEventListener("click", () => (RP.playing ? pause() : play()));
-  $("#rpstep").addEventListener("click", () => { pause(); step(true); });
+  $("#rpstep").addEventListener("click", () => { pause(); resumeLive(); step(true); });
   $("#rpall").addEventListener("click", () => { pause(); seek(RP.data.events.length + 1); });
   $("#rpseek").addEventListener("input", e => { pause(); seek(+e.target.value); });
+  $("#rpback").addEventListener("click", () => { resumeLive(); play(); });
   $("#rpspeed").querySelectorAll("button").forEach(b => b.addEventListener("click", () => {
     RP.speed = +b.dataset.v; $("#rpspeed").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
   }));
-  // badges
   REPLAYS.forEach((r, i) => fetch(`data/replays/${r.f}.json`).then(x => x.json()).then(d => { r.data = d; const [c, l] = verdictOf(d); const el = $("#rpb" + i); el.className = "badge " + c; el.textContent = l; if (i === 0 && RP.cur == null) loadReplay(0); }));
 }
 async function loadReplay(i) {
   pause(); RP.cur = i;
-  document.querySelectorAll(".rp-item").forEach((b, j) => b.setAttribute("aria-current", String(j === i)));
+  document.querySelectorAll(".rp-item").forEach((b, j) => b.setAttribute("aria-selected", String(j === i)));
   const r = REPLAYS[i]; const d = r.data || (r.data = await fetch(`data/replays/${r.f}.json`).then(x => x.json()));
   if (r.notes === undefined) r.notes = await fetch(`data/replays/${r.f}.notes.json`).then(x => (x.ok ? x.json() : null)).catch(() => null);
-  RP.data = d; RP.notes = r.notes && r.notes.steps && r.notes.steps.length === d.events.length ? r.notes : null; RP.i = 0;
-  renderRail();
+  RP.data = d; RP.notes = r.notes && r.notes.steps && r.notes.steps.length === d.events.length ? r.notes : null; RP.i = 0; RP.view = null;
+  $("#rpsum").textContent = RP.notes ? RP.notes.summary : "";
   $("#rptitle").textContent = taskLabel(r.f.split("__")[1]);
   $("#rpmeta").textContent = `${r.ed} · ${r.arch} · ${d.turns} turns · ${Math.round(d.seconds / 60) || "<1"} min`;
   $("#rpprompt").textContent = d.prompt;
-  $("#rpseek").max = String(d.events.length + 1); $("#rpseek").value = "0";
-  $("#rplog").innerHTML = ""; clock();
+  $("#rpseek").max = String(d.events.length + 1);
+  $("#rpcode").innerHTML = ""; $("#rpcode").append(h("p", { class: "rp-idle" }, "Press Play to watch the editor work, or Show all to see every step at once."));
+  renderFlow(-1); clock();
 }
-function renderRail() {
-  const ol = $("#rpsteps"); ol.innerHTML = "";
-  $("#rpsum").textContent = RP.notes ? RP.notes.summary : "";
-  if (!RP.notes) return;
+const noteOf = j => (RP.notes ? RP.notes.steps[j] : null);
+/* right side: one box per finished step, grouped by phase, joined by arrows */
+function renderFlow(popJ) {
+  const fl = $("#rpflow"), n = RP.data.events.length, sc = fl.parentElement, prev = sc.scrollTop; fl.innerHTML = "";
   let last = null;
-  RP.notes.steps.forEach((st, j) => {
-    if (st.phase !== last) { ol.append(h("li", { class: "ph" }, st.phase)); last = st.phase; }
-    ol.append(h("li", { class: "st", "data-j": String(j), onclick: () => { pause(); seek(j + 1); } }, h("span", { class: "no" }, String(j + 1)), h("span", {}, st.note)));
-  });
-  ol.append(h("li", { class: "ph" }, "Result"));
-  ol.append(h("li", { class: "st", "data-j": String(RP.data.events.length), onclick: () => { pause(); seek(RP.data.events.length + 1); } }, h("span", { class: "no" }, "✓"), h("span", {}, "Scored on the hidden test set")));
+  for (let j = 0; j < Math.min(RP.i, n); j++) {
+    const st = noteOf(j), ph = st ? st.phase : "Steps";
+    if (ph !== last) { fl.append(h("div", { class: "fph" }, ph)); last = ph; }
+    const e = RP.data.events[j];
+    const txt = st ? st.note : e.k === "say" ? e.x.slice(0, 140) : (e.code.split("\n")[0] || "").slice(0, 100);
+    const cls = "fbox" + (j === popJ ? " pop" : "") + (RP.view === j ? " viewing" : RP.view == null && j === RP.i - 1 ? " latest" : "");
+    fl.append(h("button", { class: cls, title: txt, onclick: () => viewStep(j) }, h("span", { class: "fno" }, String(j + 1)), h("span", { class: "ftx" }, txt)));
+  }
+  if (RP.i > n) {
+    const [c, l] = verdictOf(RP.data);
+    fl.append(h("div", { class: "fph" }, "Result"));
+    fl.append(h("button", { class: `fbox fin ${c}` + (RP.view === n ? " viewing" : RP.view == null ? " latest" : ""), onclick: () => viewStep(n) }, h("span", { class: "fno" }, "✓"), h("span", { class: "ftx" }, `${l}. Scored on the hidden test set.`)));
+  }
+  const bs = [...fl.children];
+  bs.forEach((el, k) => { const nx = bs[k + 1]; el.classList.toggle("eol", !!nx && nx.classList.contains("fbox") && nx.offsetTop !== el.offsetTop); });
+  const tgt = fl.querySelector(".viewing, .pop, .latest");
+  sc.scrollTop = prev;
+  if (tgt) { const top = tgt.getBoundingClientRect().top - sc.getBoundingClientRect().top + sc.scrollTop - sc.clientHeight / 2 + tgt.offsetHeight / 2; sc.scrollTo({ top: Math.max(0, top), behavior: Math.abs(top - prev) > 900 ? "auto" : "smooth" }); }
 }
-function markRail() {
-  const cur = RP.i - 1;
-  document.querySelectorAll("#rpsteps li.st").forEach(li => {
-    const j = +li.dataset.j; li.classList.toggle("now", j === cur); li.classList.toggle("done", j < cur);
-    if (j === cur) { const rail = li.closest(".rp-rail"); const top = li.offsetTop - rail.clientHeight / 2; rail.scrollTo({ top, behavior: "smooth" }); }
-  });
+/* left side: the code of one step */
+function showCode(j, animate, done) {
+  const box = $("#rpcode"), d = RP.data, n = d.events.length; box.innerHTML = "";
+  if (j < 0) return done && done();
+  if (j >= n) { box.append(finalNode()); return done && done(); }
+  const e = d.events[j], st = noteOf(j);
+  box.append(h("div", { class: "cap" }, h("span", { class: "phase" }, `Step ${j + 1} of ${n}${st ? " · " + st.phase : ""} · ${Math.round(e.t)}s`), st ? h("div", {}, st.note) : null));
+  if (e.k === "say") { box.append(h("div", { class: "say" }, e.x)); return done && done(); }
+  const code = h("pre", { class: "code" }, animate ? "" : e.code); box.append(code);
+  const outEl = e.out && e.out.trim() ? h("pre", { class: "out" }, e.out) : null;
+  const end = () => { RP.typing = null; RP.finish = null; code.textContent = e.code; code.classList.remove("cursor"); if (outEl) box.append(outEl); done && done(); };
+  if (!animate) return end();
+  code.classList.add("cursor"); let k = 0; const total = e.code.length;
+  RP.finish = () => { clearTimeout(RP.typing); end(); };
+  const tick = () => {
+    k = Math.min(total, k + Math.max(4, Math.round(total / 70)) * RP.speed); code.textContent = e.code.slice(0, k); code.scrollTop = code.scrollHeight;
+    if (k < total) RP.typing = setTimeout(tick, 16); else RP.typing = setTimeout(end, 300 / RP.speed);
+  };
+  RP.typing = setTimeout(tick, 80);
+}
+function finalNode() {
+  const d = RP.data, [c, l] = verdictOf(d);
+  const bits = [`Repair rate R = ${d.R == null ? "–" : d.R.toFixed(2)}`, `${(d.n_changed || 0).toLocaleString()} weights changed`, d.side_effect ? "other accuracy dropped more than 2 points" : "other accuracy kept"];
+  return h("div", { class: "final " + c }, h("div", { class: "phase" }, "Scored on the hidden test set"), h("b", {}, l), h("div", {}, bits.join(" · ")));
+}
+function stopTyping() { if (RP.finish) RP.finish(); }
+function step(animate, done) {
+  const n = RP.data.events.length;
+  if (RP.i > n) return false;
+  stopTyping(); RP.view = null; $("#rpbackbar").hidden = true;
+  const j = RP.i; renderFlow(-1);
+  showCode(j, animate, () => { RP.i = j + 1; renderFlow(j); clock(); done && done(); });
+  return true;
+}
+function seek(i) {
+  stopTyping(); const n = RP.data.events.length;
+  RP.i = Math.max(0, Math.min(i, n + 1)); RP.view = null; $("#rpbackbar").hidden = true;
+  showCode(RP.i - 1, false); renderFlow(-1); clock();
+}
+function viewStep(j) {
+  pause(); stopTyping(); RP.view = j;
+  showCode(j, false); renderFlow(-1);
+  const n = RP.data.events.length;
+  $("#rpbacktxt").textContent = RP.i > n ? `Viewing step ${j >= n ? "result" : j + 1}. The replay has finished.` : `Viewing step ${j + 1}. The replay is paused after step ${RP.i}.`;
+  $("#rpback").textContent = RP.i > n ? "↺ Replay" : "▶ Continue";
+  $("#rpbackbar").hidden = false; clock();
+}
+function resumeLive() {
+  if (RP.view == null) return;
+  RP.view = null; $("#rpbackbar").hidden = true;
+  if (RP.i > RP.data.events.length) return seek(0);
+  showCode(RP.i - 1, false); renderFlow(-1);
 }
 function clock() {
   const d = RP.data, n = d.events.length;
@@ -296,63 +354,19 @@ function clock() {
   $("#rpclock").textContent = `step ${Math.min(RP.i, n)}/${n} · ${Math.round(t)}s`;
   $("#rpseek").value = String(RP.i);
   $("#rpplay").textContent = RP.playing ? "❚❚ Pause" : RP.i > n ? "↺ Replay" : "▶ Play";
-  markRail();
-}
-function capNode(j) {
-  const st = RP.notes && RP.notes.steps[j];
-  return st ? h("div", { class: "cap" }, h("span", { class: "phase" }, `Step ${j + 1} · ${st.phase}`), h("div", {}, st.note)) : null;
-}
-function evNode(e, animate, j) {
-  const n = _evNode(e, animate); const c = capNode(j); if (c) n.prepend(c); return n;
-}
-function _evNode(e, animate) {
-  if (e.k === "say") return h("div", { class: "ev say" }, h("div", { class: "who" }, `Editor · ${Math.round(e.t)}s`), h("div", { class: "body" }, e.x));
-  const code = h("pre", {}, animate ? "" : e.code);
-  const node = h("div", { class: "ev tool" }, h("div", { class: "who" }, `${e.name === "finish" ? "Submit" : "Code execution"} · ${Math.round(e.t)}s`), code);
-  const outEl = e.out && e.out.trim() ? h("pre", { class: "out" }, e.out) : null;
-  if (!animate) { if (outEl) node.append(outEl); return node; }
-  code.classList.add("cursor");
-  let k = 0; const total = e.code.length;
-  const tick = () => {
-    k = Math.min(total, k + Math.max(4, Math.round(total / 60)) * RP.speed); code.textContent = e.code.slice(0, k);
-    $("#rplog").scrollTop = $("#rplog").scrollHeight;
-    if (k < total) RP.typing = setTimeout(tick, 16);
-    else { code.classList.remove("cursor"); RP.typing = setTimeout(() => { if (outEl) node.append(outEl); $("#rplog").scrollTop = $("#rplog").scrollHeight; RP.typing = null; }, 250 / RP.speed); }
-  };
-  RP.typing = setTimeout(tick, 60);
-  return node;
-}
-function finalNode() {
-  const d = RP.data, [c, l] = verdictOf(d);
-  const bits = [`Repair rate R = ${d.R == null ? "–" : d.R.toFixed(2)}`, `${(d.n_changed || 0).toLocaleString()} weights changed`, d.side_effect ? "other accuracy dropped more than 2 points" : "other accuracy kept"];
-  return h("div", { class: "ev final " + c }, h("div", { class: "who" }, "Scored on the hidden test set"), h("div", { class: "body" }, h("b", {}, l), " — " + bits.join(" · ")));
-}
-function step(animate) {
-  const d = RP.data, n = d.events.length;
-  if (RP.i > n) return false;
-  if (RP.typing) { clearTimeout(RP.typing); RP.typing = null; seek(RP.i); }
-  const log = $("#rplog");
-  log.append(RP.i < n ? evNode(d.events[RP.i], animate, RP.i) : finalNode());
-  RP.i++; log.scrollTop = log.scrollHeight; clock(); return true;
-}
-function seek(i) {
-  const d = RP.data; if (RP.typing) { clearTimeout(RP.typing); RP.typing = null; }
-  const log = $("#rplog"); log.innerHTML = ""; RP.i = 0;
-  const m = Math.min(i, d.events.length + 1);
-  while (RP.i < m) { log.append(RP.i < d.events.length ? evNode(d.events[RP.i], false, RP.i) : finalNode()); RP.i++; }
-  log.scrollTop = log.scrollHeight; clock();
 }
 function play() {
+  resumeLive();
   if (RP.i > RP.data.events.length) seek(0);
   RP.playing = true; clock();
   const loop = () => {
     if (!RP.playing) return;
-    if (RP.typing) { RP.timer = setTimeout(loop, 120); return; }
-    if (!step(true)) { pause(); return; }
-    const e = RP.data.events[RP.i - 1];
-    const st = RP.notes && RP.notes.steps[RP.i - 1];
-    const wait = e ? (e.k === "say" ? 900 + Math.min(1800, e.x.length * 12) : 1600) + (st ? Math.min(2600, st.note.length * 22) : 0) : 0;
-    RP.timer = setTimeout(loop, wait / RP.speed);
+    const ok = step(true, () => {
+      if (!RP.playing) return;
+      const st = noteOf(RP.i - 1);
+      RP.timer = setTimeout(loop, (1400 + (st ? Math.min(2600, st.note.length * 20) : 0)) / RP.speed);
+    });
+    if (!ok) pause();
   };
   loop();
 }

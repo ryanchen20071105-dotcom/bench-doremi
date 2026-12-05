@@ -11,7 +11,7 @@
 <link rel="icon" href="img/logo.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=rp2e">
 </head>
 <body>
 <nav class="top">
@@ -102,21 +102,26 @@
 
   <section id="replays">
     <h2>Watch a repair</h2>
-    <p class="lede">These are replays of real sandbox runs in the order the editor wrote them. The editor sees only the prompt and the weights. Each block shows one piece of code and its output. The line above each block and the list on the right state the purpose of that step. Click any step to jump to it.</p>
-    <div class="card rp">
-      <div class="rp-list" id="rplist"></div>
-      <div class="rp-main">
-        <div class="rp-head"><h3 id="rptitle">…</h3><div class="meta" id="rpmeta"></div></div>
-        <details class="prompt"><summary>Show the prompt the editor received</summary><pre id="rpprompt"></pre></details>
-        <div class="rp-ctl">
-          <button class="primary" id="rpplay">▶ Play</button>
-          <button id="rpstep" title="Next step">Step ⏭</button>
-          <button id="rpall" title="Show the whole run">Show all</button>
-          <div class="seg" id="rpspeed" role="group" aria-label="Speed"><button aria-pressed="false" data-v="0.5">0.5×</button><button aria-pressed="true" data-v="1">1×</button><button aria-pressed="false" data-v="3">3×</button></div>
-          <input type="range" id="rpseek" min="0" max="1" value="0" aria-label="Progress">
-          <span class="clock" id="rpclock"></span>
+    <p class="lede">These are replays of real sandbox runs. The editor sees only the prompt and the weights. On the left, the code it ran at each step is typed out with its output. When a step finishes, a box describing it is added to the chart on the right. Click any box to see the code of that step, and press Continue to resume the replay.</p>
+    <div class="rp-tabs" id="rplist" role="tablist"></div>
+    <div class="card rp2">
+      <div class="rp-head"><h3 id="rptitle">…</h3><div class="meta" id="rpmeta"></div></div>
+      <details class="prompt"><summary>Show the prompt the editor received</summary><pre id="rpprompt"></pre></details>
+      <div class="rp-ctl">
+        <button class="primary" id="rpplay">▶ Play</button>
+        <button id="rpstep" title="Next step">Step ⏭</button>
+        <button id="rpall" title="Show every step">Show all</button>
+        <div class="seg" id="rpspeed" role="group" aria-label="Speed"><button aria-pressed="false" data-v="0.5">0.5×</button><button aria-pressed="true" data-v="1">1×</button><button aria-pressed="false" data-v="3">3×</button></div>
+        <input type="range" id="rpseek" min="0" max="1" value="0" aria-label="Progress">
+        <span class="clock" id="rpclock"></span>
+      </div>
+      <div class="rp2-body">
+        <div class="rp-code" id="rpcode" aria-live="polite"></div>
+        <div class="rp-flow">
+          <p class="rp-sum" id="rpsum"></p>
+          <div class="rp-back" id="rpbackbar" hidden><span id="rpbacktxt"></span><button id="rpback">▶ Continue</button></div>
+          <div class="flow" id="rpflow"></div>
         </div>
-        <div class="rp-body"><div class="rp-log" id="rplog" aria-live="polite"></div><aside class="rp-rail" aria-label="Steps"><p class="rp-sum" id="rpsum"></p><ol id="rpsteps"></ol></aside></div>
       </div>
     </div>
   </section>
@@ -185,6 +190,6 @@
 </main>
 <footer>Bench-DoReMi · MBZUAI &amp; University of Cambridge · <a href="https://arxiv.org/abs/2612.04093">arXiv</a> · <a href="https://github.com/HeartyHaven/Bench-DoReMi">GitHub</a></footer>
 <div id="tip" role="tooltip"></div>
-<script src="app.js"></script>
+<script src="app.js?v=rp2e"></script>
 </body>
 </html>
