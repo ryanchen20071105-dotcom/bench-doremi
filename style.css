@@ -409,3 +409,11 @@ p.body { max-width: 760px; margin: 0 0 24px; color: var(--ink); }
   #arch tr.orig td:first-child { background: var(--surface-2); }
   #arch td:first-child { max-width: 112px; }
 }
+@media (max-width: 640px) {
+  #navmenu, #theme { height: 40px; width: 40px; }
+  #arch th { font-size: 11px; }
+  .seg button { min-height: 36px; }
+  .rp-ctl button { min-height: 36px; }
+}
+/* keep reading lines under ~90 characters on wide screens */
+#archnote, .news li > span { max-width: 760px; }
