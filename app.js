@@ -185,7 +185,9 @@ function gainCell(name, tk, r) {
 let archTag = "vit";
 function renderArchTasks() {
   const E = ARCH.editors, keys = Object.keys(E), t = $("#archhm"); t.innerHTML = "";
-  t.append(h("thead", {}, h("tr", {}, h("th", {}, ""), ...["Faulty", "Clean", ...keys.map(k => E[k])].map(x => h("th", {}, h("div", {}, x))))));
+  t.append(h("thead", {},
+    h("tr", { class: "top" }, h("th", {}, ""), h("th", { colspan: "2" }, "Metric (%)"), h("th", { colspan: String(keys.length) }, "Repair gain (points)")),
+    h("tr", {}, h("th", {}, ""), ...["Faulty", "Clean", ...keys.map(k => E[k])].map(x => h("th", {}, h("div", {}, x))))));
   const tb = h("tbody");
   for (const f of FAULTS) {
     const ts = ARCH.tasks.filter(r => r.tag === archTag).map(r => ({ r, m: MAIN.tasks.find(t => t.id === r.id) })).filter(x => x.m.fault === f)

@@ -290,3 +290,13 @@ p.body { max-width: 760px; margin: 0 0 24px; color: var(--ink); }
 .teaser img, figure img { background: none; border: 0; border-radius: 0; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .teaser img, :root:not([data-theme="light"]) figure img { filter: invert(1) hue-rotate(180deg); } }
 :root[data-theme="dark"] .teaser img, :root[data-theme="dark"] figure img { filter: invert(1) hue-rotate(180deg); }
+
+/* per-architecture table: fill the card width, flat headers */
+.hm.wide { width: 100%; table-layout: fixed; font-size: 13px; }
+.hm.wide thead th { height: auto; vertical-align: bottom; white-space: normal; text-align: center; padding: 6px 4px; }
+.hm.wide thead th > div { transform: none; width: auto; margin: 0; }
+.hm.wide thead tr.top th { font-size: 11px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); border-bottom: 1px solid var(--grid); padding-bottom: 4px; }
+.hm.wide thead tr.top th:first-child { border-bottom: 0; }
+.hm.wide thead th:first-child { width: 30%; }
+.hm.wide td { width: auto; min-width: 0; height: 36px; }
+@media (max-width: 700px) { .hm.wide { table-layout: auto; min-width: 560px; } }
