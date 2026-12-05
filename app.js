@@ -293,7 +293,7 @@ function renderFlow(popJ) {
   bs.forEach((el, k) => { const nx = bs[k + 1]; el.classList.toggle("eol", !!nx && nx.classList.contains("fbox") && nx.offsetTop !== el.offsetTop); });
   const tgt = fl.querySelector(".viewing, .pop, .latest");
   sc.scrollTop = prev;
-  if (tgt) { const top = tgt.getBoundingClientRect().top - sc.getBoundingClientRect().top + sc.scrollTop - sc.clientHeight / 2 + tgt.offsetHeight / 2; sc.scrollTo({ top: Math.max(0, top), behavior: Math.abs(top - prev) > 900 ? "auto" : "smooth" }); }
+  if (tgt && getComputedStyle(sc).overflowY !== "visible") { const top = tgt.getBoundingClientRect().top - sc.getBoundingClientRect().top + sc.scrollTop - sc.clientHeight / 2 + tgt.offsetHeight / 2; sc.scrollTo({ top: Math.max(0, top), behavior: Math.abs(top - prev) > 900 ? "auto" : "smooth" }); }
 }
 /* left side: the code of one step */
 function showCode(j, animate, done) {
@@ -341,6 +341,7 @@ function viewStep(j) {
   $("#rpbacktxt").textContent = RP.i > n ? `Viewing step ${j >= n ? "result" : j + 1}. The replay has finished.` : `Viewing step ${j + 1}. The replay is paused after step ${RP.i}.`;
   $("#rpback").textContent = RP.i > n ? "↺ Replay" : "▶ Continue";
   $("#rpbackbar").hidden = false; clock();
+  const cb = $("#rpcode").getBoundingClientRect(); if (cb.top > innerHeight - 120) $("#rpcode").scrollIntoView({ behavior: "smooth", block: "start" });
 }
 function resumeLive() {
   if (RP.view == null) return;
