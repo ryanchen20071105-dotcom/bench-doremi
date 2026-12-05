@@ -300,3 +300,13 @@ p.body { max-width: 760px; margin: 0 0 24px; color: var(--ink); }
 .hm.wide thead th:first-child { width: 30%; }
 .hm.wide td { width: auto; min-width: 0; height: 36px; }
 @media (max-width: 700px) { .hm.wide { table-layout: auto; min-width: 560px; } }
+
+/* page guide under "What we ask" */
+#about .h3 { margin: 28px 0 8px; }
+.toc { list-style: none; counter-reset: toc; padding: 0; margin: 0; max-width: 860px; }
+.toc li { counter-increment: toc; display: grid; grid-template-columns: 28px minmax(200px, 300px) minmax(0, 1fr); gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--grid); align-items: baseline; }
+.toc li:last-child { border-bottom: 0; }
+.toc li::before { content: counter(toc); color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; }
+.toc a { font-weight: 600; color: var(--ink); }
+.toc span { color: var(--ink-2); font-size: 15px; }
+@media (max-width: 600px) { .toc li { grid-template-columns: 22px minmax(0, 1fr); gap: 2px 8px; } .toc span { grid-column: 2; } }
