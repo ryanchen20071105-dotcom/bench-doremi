@@ -11,7 +11,7 @@
 <link rel="icon" href="img/logo.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=small1">
+<link rel="stylesheet" href="style.css?v=m6">
 </head>
 <body>
 <nav class="top">
@@ -27,6 +27,7 @@
       <a href="#citation">Citation</a>
       <a href="#updates">Updates</a>
     </div>
+    <button id="navmenu" aria-label="Sections" aria-expanded="false">☰</button>
     <button id="theme" aria-label="Toggle dark mode" title="Toggle dark mode">◐</button>
   </div>
 </nav>
@@ -121,7 +122,7 @@
 
   <section id="tasks">
     <h2>Every run, task by task</h2>
-    <p class="lede">Each cell shows one run. The number is the repair gain in points, and darker blue indicates a larger gain. A dark outline marks a pass. A dagger † marks lost accuracy on other inputs, and hatched cells changed no weights. Hover over a cell to see the metric before and after the edit.</p>
+    <p class="lede">Each cell shows one run. The number is the repair gain in points, and darker blue indicates a larger gain. A dark outline marks a pass. A dagger † marks lost accuracy on other inputs, and hatched cells changed no weights. Hover over or tap a cell to see the metric before and after the edit.</p>
     <div class="controls">
       <label>Show</label>
       <div class="seg" id="hmmode" role="group" aria-label="Cell value">
@@ -219,6 +220,6 @@
 </main>
 <footer>Bench-DoReMi · MBZUAI &amp; University of Cambridge · <a href="https://arxiv.org/abs/2612.04093">arXiv</a> · <a href="https://github.com/HeartyHaven/Bench-DoReMi">GitHub</a></footer>
 <div id="tip" role="tooltip"></div>
-<script src="app.js?v=small1"></script>
+<script src="app.js?v=m6"></script>
 </body>
 </html>

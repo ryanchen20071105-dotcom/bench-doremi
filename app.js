@@ -85,10 +85,10 @@ function renderLB() {
   const tb = h("tbody");
   rows.forEach((r, i) => tb.append(h("tr", {},
     h("td", { class: "rank n" }, String(i + 1)),
-    h("td", {}, h("span", { class: "name" }, r.name), ADDED.has(r.key) ? h("span", { class: "tag new" }, "added") : null, r.weights === "open" ? h("span", { class: "tag" }, "open weights") : null, h("div", { class: "prov" }, r.provider)),
-    h("td", {}, bar(r.gain)), h("td", { class: "n" }, h("b", {}, String(r.P))), h("td", { class: "hide-sm" }, out(r)), h("td", { class: "n hide-sm" }, fmt(r.turns)))));
-  tb.append(h("tr", { class: "ref" }, h("td", {}, ""), h("td", {}, h("span", { class: "name" }, "Clean model"), h("div", { class: "prov" }, "reference, hidden from editors")), h("td", {}, bar(clean)), h("td", { class: "n" }, String(n)), h("td", { class: "hide-sm" }, ""), h("td", { class: "hide-sm" }, "")));
-  tb.append(h("tr", { class: "ref" }, h("td", {}, ""), h("td", {}, h("span", { class: "name" }, "Random edit"), h("div", { class: "prov" }, `same number of weights; ${MAIN.random.edits} edits`)), h("td", {}, bar(rnd)), h("td", { class: "n" }, "0"), h("td", { class: "hide-sm" }, ""), h("td", { class: "hide-sm" }, "")));
+    h("td", { class: "ed" }, h("span", { class: "name" }, r.name), ADDED.has(r.key) ? h("span", { class: "tag new" }, "added") : null, r.weights === "open" ? h("span", { class: "tag" }, "open weights") : null, h("div", { class: "prov" }, r.provider)),
+    h("td", { class: "gn" }, bar(r.gain)), h("td", { class: "n ps", "data-n": String(n) }, h("b", {}, String(r.P))), h("td", { class: "hide-sm oc" }, out(r)), h("td", { class: "n hide-sm tn" }, fmt(r.turns)))));
+  tb.append(h("tr", { class: "ref" }, h("td", { class: "rank" }, ""), h("td", { class: "ed" }, h("span", { class: "name" }, "Clean model"), h("div", { class: "prov" }, "reference, hidden from editors")), h("td", { class: "gn" }, bar(clean)), h("td", { class: "n ps", "data-n": String(n) }, String(n)), h("td", { class: "hide-sm" }, ""), h("td", { class: "hide-sm" }, "")));
+  tb.append(h("tr", { class: "ref" }, h("td", { class: "rank" }, ""), h("td", { class: "ed" }, h("span", { class: "name" }, "Random edit"), h("div", { class: "prov" }, `same number of weights; ${MAIN.random.edits} edits`)), h("td", { class: "gn" }, bar(rnd)), h("td", { class: "n ps", "data-n": String(n) }, "0"), h("td", { class: "hide-sm" }, ""), h("td", { class: "hide-sm" }, "")));
   t.append(tb);
 }
 function initLB() {
@@ -145,7 +145,7 @@ function renderArch() {
   $("#archkept").textContent = `${ARCH.kept} of ${ARCH.built}`;
   $("#archnote").textContent = `Gray rows: the original architecture on the same modality (23 main tasks). Random edits of matching size: ${ARCH.random.edits} edits, ${ARCH.random.passed} passed. The five dropped faulty models missed the acceptance rule (symptom ≥ 0.9, at most 2 points lost elsewhere).`;
   const t = $("#arch"); t.innerHTML = "";
-  t.append(h("thead", {}, h("tr", {}, h("th", {}, "Architecture"), h("th", {}, "Tasks"), ...keys.map(k => h("th", {}, E[k] + " · passed, gain")))));
+  t.append(h("thead", {}, h("tr", {}, h("th", {}, "Architecture"), h("th", {}, "Tasks"), ...keys.map(k => h("th", {}, E[k], h("span", { class: "hide-sm" }, " · passed, gain"))))));
   const tb = h("tbody");
   const cell = (x, n, label) => {
     const td = h("td", {}, h("div", { class: "cell" }, h("span", { class: "pp" }, `${x.P}/${n}`), h("div", { class: "mini" }, h("i", { style: `width:${x.P / n * 100}%` })), h("span", { class: "g" }, fmt(x.gain))));
@@ -232,6 +232,8 @@ const REPLAYS = [
   { f: "deberta__relabel-ledgar-p01__P1__A2__told__api-claude-opus-5-5__r0", ed: "Opus 5.5", arch: "DeBERTa-v3-base" },
   { f: "main__shortcut-medical_abstracts-p50__P1__A2__told__api-deepseek-v4-pro__r0", ed: "DeepSeek V4 Pro", arch: "DistilBERT" },
 ];
+const PHONE = matchMedia("(max-width: 640px)");
+PHONE.addEventListener("change", () => { if (RP.data) renderFlow(-1); });
 const RP = { cur: null, data: null, i: 0, view: null, playing: false, speed: 1, timer: null, typing: null, finish: null };
 function taskLabel(id) {
   const t = MAIN.tasks.find(t => t.id === id);
@@ -276,7 +278,9 @@ async function loadReplay(i) {
 const noteOf = j => (RP.notes ? RP.notes.steps[j] : null);
 /* right side: one box per finished step, grouped by phase, joined by arrows */
 function renderFlow(popJ) {
-  const fl = $("#rpflow"), n = RP.data.events.length, sc = fl.parentElement, prev = sc.scrollTop; fl.innerHTML = "";
+  const fl = $("#rpflow"), n = RP.data.events.length, sc = fl.parentElement, prev = sc.scrollTop, code = $("#rpcode");
+  if (fl.contains(code)) $(".rp2-body").append(code);
+  fl.innerHTML = "";
   let last = null;
   for (let j = 0; j < Math.min(RP.i, n); j++) {
     const st = noteOf(j), ph = st ? st.phase : "Steps";
@@ -294,6 +298,11 @@ function renderFlow(popJ) {
   const bs = [...fl.children];
   bs.forEach((el, k) => { const nx = bs[k + 1]; el.classList.toggle("eol", !!nx && nx.classList.contains("fbox") && nx.offsetTop !== el.offsetTop); });
   const tgt = fl.querySelector(".viewing, .pop, .latest");
+  if (PHONE.matches) {
+    const v = RP.view != null ? fl.querySelector(".viewing") : null;
+    if (v) v.after(code); else fl.append(code);
+    if (RP.playing) { const r = $(".rp2").getBoundingClientRect(); if (r.top < innerHeight && r.bottom > 0) code.scrollIntoView({ block: "nearest", behavior: "smooth" }); }
+  }
   sc.scrollTop = prev;
   if (tgt && getComputedStyle(sc).overflowY !== "visible") { const top = tgt.getBoundingClientRect().top - sc.getBoundingClientRect().top + sc.scrollTop - sc.clientHeight / 2 + tgt.offsetHeight / 2; sc.scrollTo({ top: Math.max(0, top), behavior: Math.abs(top - prev) > 900 ? "auto" : "smooth" }); }
 }
@@ -374,6 +383,10 @@ function play() {
   loop();
 }
 function pause() { RP.playing = false; clearTimeout(RP.timer); if (RP.data) clock(); }
+
+/* ---------- phone menu ---------- */
+$("#navmenu").addEventListener("click", () => { const n = $("nav.top"), o = !n.classList.contains("open"); n.classList.toggle("open", o); $("#navmenu").setAttribute("aria-expanded", String(o)); $("#navmenu").textContent = o ? "✕" : "☰"; });
+document.querySelectorAll("nav.top .links a").forEach(l => l.addEventListener("click", () => { $("nav.top").classList.remove("open"); $("#navmenu").setAttribute("aria-expanded", "false"); $("#navmenu").textContent = "☰"; }));
 
 /* ---------- bibtex ---------- */
 $("#copybib").addEventListener("click", () => {
