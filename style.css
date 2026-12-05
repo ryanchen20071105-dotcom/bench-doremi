@@ -323,3 +323,8 @@ p.body { max-width: 760px; margin: 0 0 24px; color: var(--ink); }
 @media (max-width: 600px) { .toc .tg li { grid-template-columns: minmax(0, 1fr); gap: 0; padding: 6px 0; } }
 /* author names wrap on narrow screens */
 .authors { display: flex; flex-wrap: wrap; justify-content: center; row-gap: 2px; }
+/* clean-accuracy and dropped tables stacked, full width */
+.stack > div + div { margin-top: 8px; }
+.stack #dropped { width: 100%; }
+.stack #dropped td, .stack #dropped th { white-space: nowrap; }
+@media (max-width: 700px) { .stack #dropped td, .stack #dropped th { white-space: normal; } }

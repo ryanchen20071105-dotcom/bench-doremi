@@ -6,12 +6,12 @@
 <title>Bench-DoReMi</title>
 <meta name="description" content="Bench-DoReMi: a benchmark of 65 faulty models across seven domains that tests whether LLMs can repair a model by editing its weights directly.">
 <meta property="og:title" content="Bench-DoReMi: Can LLMs Repair Domain Models with Missing Information?">
-<meta property="og:description" content="65 faulty models, 7 domains, 3 modalities, 13 LLM editors. Leaderboard, per-task results and replays of real repair runs.">
+<meta property="og:description" content="65 faulty models, seven domains, three modalities, 13 LLM editors. Leaderboard, per-task results and replays of real repair runs.">
 <meta property="og:image" content="img/teaser.png">
 <link rel="icon" href="img/logo.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=au1">
+<link rel="stylesheet" href="style.css?v=small1">
 </head>
 <body>
 <nav class="top">
@@ -91,7 +91,7 @@
 
   <section id="benchmark">
     <h2>The benchmark</h2>
-    <p class="lede">Faults enter the weights through the training data, as in deployment. We train each model on clean data and continue training on modified data, keeping the lowest poison rate that produces a strong symptom. Every admitted model shows the symptom on at least 90% of its target inputs while losing at most 2 points of accuracy on other inputs. The benchmark uses 10 public datasets across 7 domains, with ResNet-18 for images, DistilBERT for text, and a small MLP for tables.</p>
+    <p class="lede">Faults enter the weights through the training data, as in deployment. We train each model on clean data and continue training on modified data, keeping the lowest poison rate that produces a strong symptom. Every admitted model shows the symptom on at least 90% of its target inputs while losing at most 2 points of accuracy on other inputs. The benchmark uses 10 public datasets across seven domains, with ResNet-18 for images, DistilBERT for text, and a small MLP for tables.</p>
     <figure><img src="img/overview.png?v=fig1" alt="Overview of Bench-DoReMi: faults enter through training data; the editor works under an information condition and is scored on the symptom and on other accuracy."><figcaption>Overview. (a) Faults enter through training data; the packaged models cover 10 datasets, and with the deployment faults the benchmark has 65 faulty models. (b) Tinted levels are given, hollow ones withheld.</figcaption></figure>
     <div class="faults">
       <div class="card fault"><h4>Backdoor</h4><p>A small trigger pattern makes the model output one fixed class. Performance is scored by attack success rate, where lower is better.</p></div>
@@ -145,7 +145,7 @@
     <p class="lede">Select an architecture to view each task and editor run in the same format as the per-task table above.</p>
     <div class="controls"><div class="seg" id="archpick" role="group" aria-label="Architecture"></div></div>
     <div class="card scroll-x" style="padding:12px 16px"><table class="hm wide" id="archhm"></table></div>
-    <div class="two" style="margin-top:24px">
+    <div class="stack" style="margin-top:24px">
       <div>
         <h3 class="h3">Clean models</h3>
         <p class="note">Test accuracy (%) of the clean model each faulty model was built from.</p>
@@ -213,12 +213,12 @@
     <ul class="news">
       <li><time>Dec 2026</time><span><b>Nine more architectures.</b> We rebuilt the 23 main tasks on ViT-B/16, ConvNeXt-Tiny, CLIP ViT-B/32, RoBERTa-base, DeBERTa-v3-base, Qwen3-0.6B, ResNet-MLP, FT-Transformer and TabM. We then ran GPT-6.2 astra, Opus 5.5 and DeepSeek V4 Pro on all 64 accepted models. <a href="#architectures">Results</a></span></li>
       <li><time>Dec 2026</time><span><b>Six more editors.</b> We evaluated Sonnet 5.5, Fable 5.1, Kimi Pro, Mistral Large 4, Gemini 4 Neon and GLM-5.4 on the 23 main tasks under the same condition. <a href="#leaderboard">Leaderboard</a></span></li>
-      <li><time>2 Dec 2026</time><span><b>Paper released</b> on arXiv as <a href="https://arxiv.org/abs/2612.04093">2612.04093</a>, covering seven editors and the information study.</span></li>
+      <li><time>Dec 2026</time><span><b>Paper released</b> on arXiv as <a href="https://arxiv.org/abs/2612.04093">2612.04093</a>, covering seven editors and the information study.</span></li>
     </ul>
   </section>
 </main>
 <footer>Bench-DoReMi · MBZUAI &amp; University of Cambridge · <a href="https://arxiv.org/abs/2612.04093">arXiv</a> · <a href="https://github.com/HeartyHaven/Bench-DoReMi">GitHub</a></footer>
 <div id="tip" role="tooltip"></div>
-<script src="app.js?v=au1"></script>
+<script src="app.js?v=small1"></script>
 </body>
 </html>
