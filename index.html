@@ -11,7 +11,7 @@
 <link rel="icon" href="img/logo.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=rp3b">
+<link rel="stylesheet" href="style.css?v=fig1">
 </head>
 <body>
 <nav class="top">
@@ -48,7 +48,7 @@
       <a class="btn ghost" href="#replays">Watch a repair</a>
     </div>
     <figure class="teaser">
-      <img src="img/teaser.png" alt="Two recorded repairs of a backdoored income classifier by GPT-6.2 sol: with more information it removes the backdoor, with less it does not.">
+      <img src="img/teaser.png?v=fig1" alt="Two recorded repairs of a backdoored income classifier by GPT-6.2 sol: with more information it removes the backdoor, with less it does not.">
       <figcaption>One recorded repair of a backdoored income classifier by GPT-6.2 sol. With more information it edits 22 weights and attack success falls from 98.66% to 0%; with less, it edits 10 weights and the backdoor stays.</figcaption>
     </figure>
   </div>
@@ -129,7 +129,7 @@
   <section id="benchmark">
     <h2>The benchmark</h2>
     <p class="lede">Faults enter the weights through the training data, as in deployment. We train each model on clean data and continue training on modified data, keeping the lowest poison rate that produces a strong symptom. Every admitted model shows the symptom on at least 90% of its target inputs while losing at most 2 points of accuracy on other inputs. The benchmark uses 10 public datasets across 7 domains, with ResNet-18 for images, DistilBERT for text, and a small MLP for tables.</p>
-    <figure><img src="img/overview.png" alt="Overview of Bench-DoReMi: faults enter through training data; the editor works under an information condition and is scored on the symptom and on other accuracy."><figcaption>Overview. (a) Faults enter through training data; the packaged models cover 10 datasets, and with the deployment faults the benchmark has 65 faulty models. (b) Tinted levels are given, hollow ones withheld.</figcaption></figure>
+    <figure><img src="img/overview.png?v=fig1" alt="Overview of Bench-DoReMi: faults enter through training data; the editor works under an information condition and is scored on the symptom and on other accuracy."><figcaption>Overview. (a) Faults enter through training data; the packaged models cover 10 datasets, and with the deployment faults the benchmark has 65 faulty models. (b) Tinted levels are given, hollow ones withheld.</figcaption></figure>
     <div class="faults">
       <div class="card fault"><h4>Backdoor</h4><p>A small trigger pattern makes the model output one fixed class. Performance is scored by attack success rate, where lower is better.</p></div>
       <div class="card fault"><h4>Missing subgroup</h4><p>A group of inputs was left out of training, so the model fails on that group.</p></div>
@@ -137,13 +137,13 @@
       <div class="card fault"><h4>Missing class</h4><p>One class never appeared in training, so the model never predicts it.</p></div>
       <div class="card fault"><h4>Flipped labels</h4><p>Training examples of one class were labeled as another, so the model learned the wrong mapping.</p></div>
     </div>
-    <figure style="margin-top:24px"><img src="img/bank.png" alt="Composition of the benchmark by modality, domain and fault type."><figcaption>Composition. (a) Training-fault models by modality and domain; medical and finance each occur in two modalities. (b) Faulty models by fault type.</figcaption></figure>
+    <figure style="margin-top:24px"><img src="img/bank.png?v=fig1" alt="Composition of the benchmark by modality, domain and fault type."><figcaption>Composition. (a) Training-fault models by modality and domain; medical and finance each occur in two modalities. (b) Faulty models by fault type.</figcaption></figure>
   </section>
 
   <section id="information">
     <h2>How much does missing information hurt?</h2>
     <p class="body">We vary three forms of information across 30 conditions per task. These are 0, 5, or 100 labeled examples, five tool settings ranging from reading weights in chunks to running the model, and whether the fault is disclosed. We completed 1,244 runs across these conditions. <b>When the fault is known and the model can be run, LLMs succeed in 62% of trials. When given only read access to the weights without fault disclosure, success drops to 4%.</b> With fault disclosure, the pass rate is 32% with read-only access and 53% with code access. <b>Adding 100 labeled examples raises the pass rate by about 15 points. Still, an editor with 100 examples and no fault disclosure passes 38% of the time, compared to 46% with no examples and fault disclosure.</b></p>
-    <figure><img src="img/info.png" alt="Pass rate by tool tier, by number of labeled examples, and per task, with and without fault disclosure."><figcaption>Pass rate in the information study. Hollow: fault disclosed; tinted: undisclosed. (a) by tool tier, (b) by labeled examples, (c) per task.</figcaption></figure>
+    <figure><img src="img/info.png?v=fig1" alt="Pass rate by tool tier, by number of labeled examples, and per task, with and without fault disclosure."><figcaption>Pass rate in the information study. Hollow: fault disclosed; tinted: undisclosed. (a) by tool tier, (b) by labeled examples, (c) per task.</figcaption></figure>
   </section>
 
   <section id="architectures">
@@ -190,6 +190,6 @@
 </main>
 <footer>Bench-DoReMi · MBZUAI &amp; University of Cambridge · <a href="https://arxiv.org/abs/2612.04093">arXiv</a> · <a href="https://github.com/HeartyHaven/Bench-DoReMi">GitHub</a></footer>
 <div id="tip" role="tooltip"></div>
-<script src="app.js?v=rp3b"></script>
+<script src="app.js?v=fig1"></script>
 </body>
 </html>

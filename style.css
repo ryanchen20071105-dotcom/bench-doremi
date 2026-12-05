@@ -285,3 +285,8 @@ p.body { max-width: 760px; margin: 0 0 24px; color: var(--ink); }
 .rp-back { top: 60px; }
 @media (max-width: 900px) { .rp-code { height: auto; border-bottom: 0; } .rp-flow { max-height: none; } }
 #rpcode { scroll-margin-top: 70px; }
+
+/* figures sit directly on the page: transparent PNGs, no frame */
+.teaser img, figure img { background: none; border: 0; border-radius: 0; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .teaser img, :root:not([data-theme="light"]) figure img { filter: invert(1) hue-rotate(180deg); } }
+:root[data-theme="dark"] .teaser img, :root[data-theme="dark"] figure img { filter: invert(1) hue-rotate(180deg); }
