@@ -310,3 +310,14 @@ p.body { max-width: 760px; margin: 0 0 24px; color: var(--ink); }
 .toc a { font-weight: 600; color: var(--ink); }
 .toc span { color: var(--ink-2); font-size: 15px; }
 @media (max-width: 600px) { .toc li { grid-template-columns: 22px minmax(0, 1fr); gap: 2px 8px; } .toc span { grid-column: 2; } }
+/* guide v2: four groups */
+.toc .tg { padding: 12px 0 14px; border-bottom: 1px solid var(--grid); }
+.toc .tg:last-child { border-bottom: 0; }
+.toc .tg p { margin: 0 0 6px; color: var(--ink-2); }
+.toc .tg p b { color: var(--ink); }
+.toc .tg ul { list-style: none; margin: 0; padding: 0 0 0 20px; }
+.toc .tg li { display: grid; grid-template-columns: minmax(200px, 300px) minmax(0, 1fr); gap: 12px; padding: 4px 0; border: 0; align-items: baseline; }
+.toc .tg li::before { content: none; }
+.toc .tg a { font-weight: 500; }
+.toc .tg span { font-size: 14.5px; }
+@media (max-width: 600px) { .toc .tg li { grid-template-columns: minmax(0, 1fr); gap: 0; padding: 6px 0; } }
