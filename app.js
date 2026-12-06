@@ -55,8 +55,10 @@ function lbRows() {
     const c = { P: 0, E: 0, D: 0, N: 0 }; xs.forEach(x => c[x.cls]++);
     return { ...e, n: xs.length, gain: xs.reduce((a, x) => a + x.gain, 0) / xs.length, ...c };
   });
-  const dir = lbSort.dir, k = lbSort.key;
-  rows.sort((a, b) => (k === "name" ? a.name.localeCompare(b.name) * -dir : (a[k] - b[k]) * dir) || (b.gain - a.gain));
+  // rank is fixed by repair gain; sorting by another column only reorders the rows
+  [...rows].sort((a, b) => b.gain - a.gain || b.P - a.P).forEach((r, i) => { r.rank = i + 1; });
+  const dir = lbSort.dir, k = lbSort.key; // dir 1 = ascending (A→Z, small→large), -1 = descending
+  rows.sort((a, b) => (k === "name" ? a.name.localeCompare(b.name) : a[k] - b[k]) * dir || a.rank - b.rank);
   const clean = ts.reduce((a, t) => a + taskGain(t, t.clean), 0) / ts.length;
   const rts = ts.filter(t => t.random);
   const rnd = rts.reduce((a, t) => a + t.random.gain, 0) / rts.length;
@@ -66,8 +68,9 @@ function renderLB() {
   const { rows, n, clean, rnd } = lbRows();
   const max = Math.max(clean, ...rows.map(r => r.gain), 1);
   const th = (label, key, cls = "") => {
-    const a = lbSort.key === key ? (lbSort.dir < 0 ? " ▼" : " ▲") : "";
-    return h("th", { class: (key ? "sortable " : "") + cls, onclick: key ? () => { lbSort = { key, dir: lbSort.key === key ? -lbSort.dir : -1 }; renderLB(); } : null },
+    const a = lbSort.key === key ? (lbSort.dir > 0 ? " ▲" : " ▼") : "";
+    const first = key === "name" || key === "rank" || key === "turns" ? 1 : -1; // A→Z, rank 1 first, fewest turns first; scores high first
+    return h("th", { class: (key ? "sortable " : "") + cls, onclick: key ? () => { lbSort = { key, dir: lbSort.key === key ? -lbSort.dir : first }; renderLB(); } : null },
       label, key ? h("span", { class: "arrow" }, a) : null);
   };
   const bar = g => h("div", { class: "gainbar" }, h("div", { class: "track" }, h("div", { class: "fill", style: `width:${Math.max(0, g) / max * 100}%` })), h("b", {}, fmt(g)));
@@ -81,10 +84,10 @@ function renderLB() {
     return d;
   };
   const t = $("#lb"); t.innerHTML = "";
-  t.append(h("thead", {}, h("tr", {}, th("#", null), th("Editor", "name"), th("Repair gain (pts)", "gain"), th(`Passed / ${n}`, "P"), th("Outcomes", null, "hide-sm"), th("Mean turns", "turns", "hide-sm"))));
+  t.append(h("thead", {}, h("tr", {}, th("#", "rank"), th("Editor", "name"), th("Repair gain (pts)", "gain"), th(`Passed / ${n}`, "P"), th("Outcomes", null, "hide-sm"), th("Mean turns", "turns", "hide-sm"))));
   const tb = h("tbody");
-  rows.forEach((r, i) => tb.append(h("tr", {},
-    h("td", { class: "rank n" }, String(i + 1)),
+  rows.forEach(r => tb.append(h("tr", {},
+    h("td", { class: "rank n" }, String(r.rank)),
     h("td", { class: "ed" }, h("span", { class: "name" }, r.name), ADDED.has(r.key) ? h("span", { class: "tag new" }, "added") : null, r.weights === "open" ? h("span", { class: "tag" }, "open weights") : null, h("div", { class: "prov" }, r.provider)),
     h("td", { class: "gn" }, bar(r.gain)), h("td", { class: "n ps", "data-n": String(n) }, h("b", {}, String(r.P))), h("td", { class: "hide-sm oc" }, out(r)), h("td", { class: "n hide-sm tn" }, fmt(r.turns)))));
   tb.append(h("tr", { class: "ref" }, h("td", { class: "rank" }, ""), h("td", { class: "ed" }, h("span", { class: "name" }, "Clean model"), h("div", { class: "prov" }, "reference, hidden from editors")), h("td", { class: "gn" }, bar(clean)), h("td", { class: "n ps", "data-n": String(n) }, String(n)), h("td", { class: "hide-sm" }, ""), h("td", { class: "hide-sm" }, "")));
