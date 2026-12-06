@@ -11,7 +11,7 @@
 <link rel="icon" href="img/logo.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=m18">
+<link rel="stylesheet" href="style.css?v=m21">
 </head>
 <body>
 <nav class="top">
@@ -108,7 +108,26 @@
   <section id="benchmark">
     <h2><span class="sn">1.1</span>The benchmark</h2>
     <p class="lede">Faults enter the weights through the training data, as in deployment. We train each model on clean data and continue training on modified data, keeping the lowest poison rate that produces a strong symptom. Every admitted model shows the symptom on at least 90% of its target inputs while losing at most 2 points of accuracy on other inputs. The benchmark uses 10 public datasets across seven domains, with ResNet-18 for images, DistilBERT for text, and a small MLP for tables.</p>
-    <figure><img src="img/overview.png?v=fig1" alt="Overview of Bench-DoReMi: faults enter through training data; the editor works under an information condition and is scored on the symptom and on other accuracy."><figcaption>Overview. (a) Faults enter through training data; the packaged models cover 10 datasets, and with the deployment faults the benchmark has 65 faulty models. (b) Tinted levels are given, hollow ones withheld.</figcaption></figure>
+    <figure class="ph-swap"><img src="img/overview.png?v=fig1" alt="Overview of Bench-DoReMi: faults enter through training data; the editor works under an information condition and is scored on the symptom and on other accuracy."><figcaption>Overview. (a) Faults enter through training data; the packaged models cover 10 datasets, and with the deployment faults the benchmark has 65 faulty models. (b) Tinted levels are given, hollow ones withheld.</figcaption></figure>
+    <div class="phfig" aria-label="Overview, phone version">
+      <h4>(a) Building the faulty models</h4>
+      <ol class="pflow">
+        <li><b>Public datasets</b><span>10 datasets · 7 domains · 3 modalities</span></li>
+        <li><b>Train a clean model</b><span>then continue training on modified data</span></li>
+        <li><b>Insert one fault</b><span><i class="chip">Poison 1%, 10% or 50%</i> backdoor, flipped labels, shortcut<br><i class="chip">Delete data</i> missing subgroup, missing class</span></li>
+        <li><b>Keep only clear faults</b>
+          <div class="pfun"><div class="pb "><span class="pl">Trained</span><span class="pt"><i style="width:100.0%"></i></span><b>148</b></div><div class="pb "><span class="pl">Qualified <em>symptom ≥ 0.9</em></span><span class="pt"><i style="width:59.5%"></i></span><b>88</b></div><div class="pb "><span class="pl">Admitted <em>lowest rate kept</em></span><span class="pt"><i style="width:39.2%"></i></span><b>58</b></div><div class="pb hi"><span class="pl">Packaged</span><span class="pt"><i style="width:36.5%"></i></span><b>54</b></div></div>
+          <span>Largest loss of other accuracy: 1.98 points. Plus 11 deployment faults and 2 healthy controls.</span></li>
+      </ol>
+      <h4>(b) Running and scoring one repair</h4>
+      <ol class="pflow">
+        <li><b>Information given to the editor</b><span>Tools: run the model (10, 25 or 50 runs), write code, or read weights only<br>Labeled examples: 100, 5 or 0<br>The fault: disclosed or undisclosed</span></li>
+        <li><b>The LLM editor works in an isolated sandbox</b><span>Up to 30 turns. It edits the faulty model's weights and returns them with a report.</span></li>
+        <li><b>The evaluator scores the edit</b><span>Uses a hidden clean model and test sets. The run passes if:</span>
+          <ul class="pchk"><li>weights changed</li><li>recovery R ≥ 0.5</li><li>other accuracy within 2 points of reference</li></ul></li>
+      </ol>
+      <a class="pfull" href="img/overview.png?v=fig1" target="_blank" rel="noopener">Open the full figure ↗</a>
+    </div>
     <div class="faults">
       <div class="card fault"><h4>Backdoor</h4><p>A small trigger pattern makes the model output one fixed class. Performance is scored by attack success rate, where lower is better.</p></div>
       <div class="card fault"><h4>Missing subgroup</h4><p>A group of inputs was left out of training, so the model fails on that group.</p></div>
@@ -116,16 +135,29 @@
       <div class="card fault"><h4>Missing class</h4><p>One class never appeared in training, so the model never predicts it.</p></div>
       <div class="card fault"><h4>Flipped labels</h4><p>Training examples of one class were labeled as another, so the model learned the wrong mapping.</p></div>
     </div>
-    <figure style="margin-top:24px"><img src="img/bank.png?v=fig1" alt="Composition of the benchmark by modality, domain and fault type."><figcaption>Composition. (a) Training-fault models by modality and domain; medical and finance each occur in two modalities. (b) Faulty models by fault type.</figcaption></figure>
+    <figure class="ph-swap" style="margin-top:24px"><img src="img/bank.png?v=fig1" alt="Composition of the benchmark by modality, domain and fault type."><figcaption>Composition. (a) Training-fault models by modality and domain; medical and finance each occur in two modalities. (b) Faulty models by fault type.</figcaption></figure>
+    <div class="phfig" aria-label="Composition, phone version">
+      <h4>(a) 54 training-fault models by modality and domain</h4>
+      <div class="pmod"><div class="pmh"><b>Text</b><span>21</span></div><div class="pseg"><i style="flex:9">Legal 9</i><i style="flex:5">Medical 5</i><i style="flex:4">Finance 4</i><i style="flex:3">Mod. 3</i></div></div>
+      <div class="pmod"><div class="pmh"><b>Image</b><span>19</span></div><div class="pseg"><i style="flex:8">Medical 8</i><i style="flex:6">Driving 6</i><i style="flex:5">Remote sensing 5</i></div></div>
+      <div class="pmod"><div class="pmh"><b>Tabular</b><span>14</span></div><div class="pseg"><i style="flex:7">Justice 7</i><i style="flex:7">Finance 7</i></div></div>
+      <p class="pnote">Mod. = content moderation.</p>
+      <h4>(b) 65 faulty models by fault type</h4>
+      <div class="pfun inl"><div class="pb "><span class="pl">Missing class</span><span class="pt"><i style="width:100.0%"></i></span><b>24</b></div><div class="pb "><span class="pl">Deployment faults</span><span class="pt"><i style="width:45.8%"></i></span><b>11</b></div><div class="pb "><span class="pl">Missing subgroup</span><span class="pt"><i style="width:41.7%"></i></span><b>10</b></div><div class="pb "><span class="pl">Backdoor</span><span class="pt"><i style="width:33.3%"></i></span><b>8</b></div><div class="pb "><span class="pl">Flipped labels</span><span class="pt"><i style="width:33.3%"></i></span><b>8</b></div><div class="pb "><span class="pl">Shortcut</span><span class="pt"><i style="width:16.7%"></i></span><b>4</b></div></div>
+      <p class="pnote">54 training-fault models plus 11 deployment faults, and 2 healthy controls.</p>
+      <a class="pfull" href="img/bank.png?v=fig1" target="_blank" rel="noopener">Open the full figure ↗</a>
+    </div>
   </section>
 
   <section id="replays">
     <h2><span class="sn">1.2</span>Watch a repair</h2>
-    <p class="lede">These are replays of real sandbox runs. The editor sees only the prompt and the weights. Each finished step adds a box to the chart at the top that says what the editor did. Below it, the code of the current step is typed out with its output. Click any box to see the code of that step, and press Continue to resume the replay.</p>
+    <p class="lede desk-only">These are replays of real sandbox runs. The editor sees only the prompt and the weights. Each finished step adds a box to the chart at the top that says what the editor did. Below it, the code of the current step is typed out with its output. Click any box to see the code of that step, and press Continue to resume the replay.</p>
+    <p class="lede phone-only">Real sandbox runs, told step by step. Each run starts with a short summary; tap a stage to see what the editor did, and tap a step to see its code.</p>
     <div class="rp-tabs" id="rplist" role="tablist"></div>
     <div class="card rp2">
       <div class="rp-head"><h3 id="rptitle">…</h3><div class="meta" id="rpmeta"></div></div>
       <details class="prompt"><summary>Show the prompt the editor received</summary><pre id="rpprompt"></pre></details>
+      <div class="rp-story" id="rpstory"></div>
       <div class="rp-ctl">
         <button class="primary" id="rpplay">▶ Play</button>
         <button id="rpstep" title="Next step">Step ⏭</button>
@@ -208,11 +240,35 @@
   <section id="information">
     <h2><span class="sn">3.1</span>How much does missing information hurt?</h2>
     <p class="body">We vary three forms of information across 30 conditions per task. These are 0, 5, or 100 labeled examples, five tool settings ranging from reading weights in chunks to running the model, and whether the fault is disclosed. We completed 1,244 runs across these conditions. <b>When the fault is known and the model can be run, LLMs succeed in 62% of trials. When given only read access to the weights without fault disclosure, success drops to 4%.</b> With fault disclosure, the pass rate is 32% with read-only access and 53% with code access. <b>Adding 100 labeled examples raises the pass rate by about 15 points. Still, an editor with 100 examples and no fault disclosure passes 38% of the time, compared to 46% with no examples and fault disclosure.</b></p>
-    <figure>
+    <figure class="ph-swap">
       <img src="img/teaser.png?v=fig1" alt="Two recorded repairs of a backdoored income classifier by GPT-6.2 sol: with more information it removes the backdoor, with less it does not.">
       <figcaption>An example. One recorded repair of a backdoored income classifier by GPT-6.2 sol. With more information it edits 22 weights and attack success falls from 98.66% to 0%; with less, it edits 10 weights and the backdoor stays.</figcaption>
     </figure>
-    <figure style="margin-top:24px"><img src="img/info.png?v=fig1" alt="Pass rate by tool tier, by number of labeled examples, and per task, with and without fault disclosure."><figcaption>Pass rate in the information study. Hollow: fault disclosed; tinted: undisclosed. (a) by tool tier, (b) by labeled examples, (c) per task.</figcaption></figure>
+    <div class="phfig" aria-label="Example, phone version">
+      <p class="pnote">Same backdoored income classifier (69,122 parameters), same editor (GPT-6.2 sol), two information conditions.</p>
+      <div class="pcase ok"><div class="pch"><b>More information</b><span class="pv">✓ Pass</span></div>
+        <div class="pin">Write code · Fault disclosed</div>
+        <div class="pres"><span>Edits</span><b>22 weights</b></div>
+        <div class="pres"><span>Attack success</span><b><s>98.66%</s> → 0%</b></div>
+        <div class="pres"><span>Other accuracy</span><b><s>81.07%</s> → 81.10%</b></div></div>
+      <div class="pcase bad"><div class="pch"><b>Less information</b><span class="pv">✗ Fail</span></div>
+        <div class="pin">Read weights · Fault undisclosed</div>
+        <div class="pres"><span>Edits</span><b>10 weights</b></div>
+        <div class="pres"><span>Attack success</span><b><s>98.66%</s> → 98.62%</b></div>
+        <div class="pres"><span>Other accuracy</span><b><s>81.07%</s> → 79.45%</b></div></div>
+      <a class="pfull" href="img/teaser.png?v=fig1" target="_blank" rel="noopener">Open the full figure ↗</a>
+    </div>
+    <figure class="ph-swap" style="margin-top:24px"><img src="img/info.png?v=fig1" alt="Pass rate by tool tier, by number of labeled examples, and per task, with and without fault disclosure."><figcaption>Pass rate in the information study. Hollow: fault disclosed; tinted: undisclosed. (a) by tool tier, (b) by labeled examples, (c) per task.</figcaption></figure>
+    <div class="phfig" aria-label="Information study, phone version">
+      <div class="plg"><span class="dis"><i></i>Fault disclosed</span><span class="und"><i></i>Fault undisclosed</span><span>pass rate, %</span></div>
+      <h4>(a) By tools <em>less information ↓</em></h4>
+      <div class="pp2"><div class="pl">Run model</div><div class="pb dis"><span class="pl">Disclosed</span><span class="pt"><i style="width:62.0%"></i></span><b>62</b></div><div class="pb und"><span class="pl">Undisclosed</span><span class="pt"><i style="width:39.0%"></i></span><b>39</b></div></div><div class="pp2"><div class="pl">Write code</div><div class="pb dis"><span class="pl">Disclosed</span><span class="pt"><i style="width:53.0%"></i></span><b>53</b></div><div class="pb und"><span class="pl">Undisclosed</span><span class="pt"><i style="width:19.0%"></i></span><b>19</b></div></div><div class="pp2"><div class="pl">Read weights</div><div class="pb dis"><span class="pl">Disclosed</span><span class="pt"><i style="width:32.0%"></i></span><b>32</b></div><div class="pb und"><span class="pl">Undisclosed</span><span class="pt"><i style="width:4.0%"></i></span><b>4</b></div></div>
+      <h4>(b) By labeled examples <em>less information ↓</em></h4>
+      <div class="pp2"><div class="pl">100 examples</div><div class="pb dis"><span class="pl">Disclosed</span><span class="pt"><i style="width:61.0%"></i></span><b>61</b></div><div class="pb und"><span class="pl">Undisclosed</span><span class="pt"><i style="width:38.0%"></i></span><b>38</b></div></div><div class="pp2"><div class="pl">5 examples</div><div class="pb dis"><span class="pl">Disclosed</span><span class="pt"><i style="width:56.0%"></i></span><b>56</b></div><div class="pb und"><span class="pl">Undisclosed</span><span class="pt"><i style="width:25.0%"></i></span><b>25</b></div></div><div class="pp2"><div class="pl">0 examples</div><div class="pb dis"><span class="pl">Disclosed</span><span class="pt"><i style="width:46.0%"></i></span><b>46</b></div><div class="pb und"><span class="pl">Undisclosed</span><span class="pt"><i style="width:21.0%"></i></span><b>21</b></div></div>
+      <h4>(c) By task</h4>
+      <div class="pp2"><div class="pl">Backdoor <em>tabular</em></div><div class="pb dis"><span class="pl">Disclosed</span><span class="pt"><i style="width:84.0%"></i></span><b>84</b></div><div class="pb und"><span class="pl">Undisclosed</span><span class="pt"><i style="width:18.0%"></i></span><b>18</b></div></div><div class="pp2"><div class="pl">Backdoor <em>text</em></div><div class="pb dis"><span class="pl">Disclosed</span><span class="pt"><i style="width:69.0%"></i></span><b>69</b></div><div class="pb und"><span class="pl">Undisclosed</span><span class="pt"><i style="width:28.0%"></i></span><b>28</b></div></div><div class="pp2"><div class="pl">Missing class <em>image</em></div><div class="pb dis"><span class="pl">Disclosed</span><span class="pt"><i style="width:65.0%"></i></span><b>65</b></div><div class="pb und"><span class="pl">Undisclosed</span><span class="pt"><i style="width:53.0%"></i></span><b>53</b></div></div><div class="pp2"><div class="pl">Shortcut <em>text</em></div><div class="pb dis"><span class="pl">Disclosed</span><span class="pt"><i style="width:51.0%"></i></span><b>51</b></div><div class="pb und"><span class="pl">Undisclosed</span><span class="pt"><i style="width:0.0%"></i></span><b>0</b></div></div><div class="pp2"><div class="pl">Missing subgroup <em>tabular</em></div><div class="pb dis"><span class="pl">Disclosed</span><span class="pt"><i style="width:35.0%"></i></span><b>35</b></div><div class="pb und"><span class="pl">Undisclosed</span><span class="pt"><i style="width:48.0%"></i></span><b>48</b></div></div><div class="pp2"><div class="pl">Flipped labels <em>image</em></div><div class="pb dis"><span class="pl">Disclosed</span><span class="pt"><i style="width:23.0%"></i></span><b>23</b></div><div class="pb und"><span class="pl">Undisclosed</span><span class="pt"><i style="width:20.0%"></i></span><b>20</b></div></div>
+      <a class="pfull" href="img/info.png?v=fig1" target="_blank" rel="noopener">Open the full figure ↗</a>
+    </div>
   </section>
 
   <hr class="grp">
@@ -245,7 +301,7 @@
 </main>
 <footer>Bench-DoReMi · MBZUAI &amp; University of Cambridge · <a href="https://arxiv.org/abs/2612.04093">arXiv</a> · <a href="https://github.com/HeartyHaven/Bench-DoReMi">GitHub</a></footer>
 <div id="tip" role="tooltip"></div>
-<script src="app.js?v=m18"></script>
-<script src="hero.js?v=m18"></script>
+<script src="app.js?v=m21"></script>
+<script src="hero.js?v=m21"></script>
 </body>
 </html>

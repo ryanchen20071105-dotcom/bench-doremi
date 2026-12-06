@@ -273,7 +273,38 @@ async function loadReplay(i) {
   $("#rpprompt").textContent = d.prompt;
   $("#rpseek").max = String(d.events.length + 1);
   $("#rpcode").innerHTML = ""; $("#rpcode").append(h("p", { class: "rp-idle" }, "Press Play to watch the editor work, or Show all to see every step at once."));
-  renderFlow(-1); clock();
+  renderFlow(-1); clock(); renderStory();
+}
+/* phone: the run as a short story, grouped by stage; code only on tap */
+function renderStory() {
+  const box = $("#rpstory"), d = RP.data, n = d.events.length; box.innerHTML = "";
+  const [c, l] = verdictOf(d);
+  box.append(h("div", { class: "st-res " + c }, h("b", {}, l), h("span", {}, `${(d.n_changed || 0).toLocaleString()} weights changed · R = ${d.R == null ? "–" : d.R.toFixed(2)}`)));
+  if (RP.notes) box.append(h("div", { class: "st-sum" }, h("div", { class: "st-k" }, "What it did"), h("p", {}, RP.notes.summary)));
+  const groups = [];
+  d.events.forEach((e, j) => { const ph = noteOf(j) ? noteOf(j).phase : "Steps"; if (!groups.length || groups[groups.length - 1].ph !== ph) groups.push({ ph, js: [] }); groups[groups.length - 1].js.push(j); });
+  const tl = h("div", { class: "st-tl" });
+  groups.forEach((g, gi) => {
+    const det = h("details", { class: "st-ph" });
+    det.append(h("summary", {}, h("span", { class: "st-dot" }, String(gi + 1)), h("b", {}, g.ph), h("span", { class: "st-n" }, `${g.js.length} step${g.js.length > 1 ? "s" : ""}`)));
+    const ol = h("ol", {});
+    g.js.forEach(j => {
+      const e = d.events[j], st = noteOf(j);
+      const txt = st ? st.note : e.k === "say" ? e.x.slice(0, 160) : (e.code.split("\n")[0] || "").slice(0, 100);
+      const li = h("li", {}, h("span", { class: "st-i" }, String(j + 1)), h("div", {}, h("p", {}, txt)));
+      if (e.k !== "say" && e.code) {
+        const lines = e.code.split("\n"), short = lines.length > 12;
+        const pre = h("pre", {}, short ? lines.slice(0, 12).join("\n") : e.code);
+        const cd = h("details", { class: "st-code" }, h("summary", {}, `Code · ${lines.length} lines`), pre);
+        if (short) { const more = h("button", { class: "st-more", type: "button" }, `Show all ${lines.length} lines`); more.addEventListener("click", () => { pre.textContent = e.code; more.remove(); }); cd.append(more); }
+        if (e.out && e.out.trim()) cd.append(h("pre", { class: "out" }, e.out));
+        li.lastChild.append(cd);
+      }
+      ol.append(li);
+    });
+    det.append(ol); tl.append(det);
+  });
+  box.append(tl);
 }
 const noteOf = j => (RP.notes ? RP.notes.steps[j] : null);
 /* right side: one box per finished step, grouped by phase, joined by arrows */
