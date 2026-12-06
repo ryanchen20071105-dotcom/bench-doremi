@@ -11,7 +11,7 @@
 <link rel="icon" href="img/logo.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=m8">
+<link rel="stylesheet" href="style.css?v=m9">
 </head>
 <body>
 <nav class="top">
@@ -19,11 +19,11 @@
     <a class="brand" href="#"><svg class="mark" viewBox="10 2 80 96" aria-hidden="true"><path class="lg-a" d="M 58.847656 4 L 67.578125 10.34375 L 29.980469 62.097656 C 28.03125 64.777344 28.625 68.527344 31.304688 70.472656 C 33.984375 72.421875 37.734375 71.828125 39.683594 69.148438 L 61.539062 39.066406 L 70.269531 45.410156 L 48.414062 75.492188 C 44.539062 80.828125 38 83.367188 31.722656 82.144531 C 29.726562 81.742188 28.042969 81.9375 26.394531 84.203125 L 19.050781 94.3125 C 17.722656 96.140625 15.160156 96.546875 13.328125 95.21875 C 11.496094 93.886719 11.09375 91.324219 12.421875 89.492188 L 19.765625 79.386719 C 21.410156 77.121094 21.074219 75.457031 20.078125 73.683594 C 16.976562 68.09375 17.367188 61.089844 21.246094 55.75 Z"/><path class="lg-b" d="M 74.9375 15.691406 L 88.359375 25.445312 L 78.609375 38.867188 L 65.183594 29.113281 Z"/></svg>Bench-DoReMi</a>
     <div class="links">
       <a href="#benchmark">Benchmark</a>
+      <a href="#replays">Replays</a>
       <a href="#leaderboard">Leaderboard</a>
       <a href="#tasks">Per task</a>
       <a href="#architectures">More architectures</a>
       <a href="#information">Missing information</a>
-      <a href="#replays">Replays</a>
       <a href="#citation">Citation</a>
       <a href="#updates">Updates</a>
     </div>
@@ -59,11 +59,14 @@
   <section id="about">
     <h2>What we ask</h2>
     <p class="lede">Domain-specific models often make repeated prediction errors on certain inputs. These mistakes are hard to fix when data and technical support are limited. Bench-DoReMi tests whether a large language model can repair a model by editing its weights directly. In a sandbox, the editor receives the faulty weights and writes code to inspect and change them. We check whether the edit fixes the targeted error without hurting performance on other inputs. Gradient training is not allowed, and the clean model is never shown.</p>
-    <h3 class="h3">How this page is organized</h3>
+    <h3 class="h3">Contents</h3>
     <div class="toc">
       <div class="tg">
-        <p><b>1. The benchmark.</b> What the editor has to repair, and how the faulty models were built.</p>
-        <ul><li><a href="#benchmark">The benchmark</a><span>How faults enter through training data, the five fault types, and the 10 datasets from seven domains.</span></li></ul>
+        <p><b>1. The benchmark.</b> What the editor has to repair, how the faulty models were built, and what a repair looks like.</p>
+        <ul>
+          <li><a href="#benchmark">The benchmark</a><span>How faults enter through training data, the five fault types, and the 10 datasets from seven domains.</span></li>
+          <li><a href="#replays">Watch a repair</a><span>Recorded runs, step by step, with the code the editor wrote and what each step found.</span></li>
+        </ul>
       </div>
       <div class="tg">
         <p><b>2. How the editors perform.</b> Results of the LLM editors under the main condition.</p>
@@ -74,10 +77,9 @@
         </ul>
       </div>
       <div class="tg">
-        <p><b>3. What we found.</b> What limits repair, and how the editors work.</p>
+        <p><b>3. What we found.</b> What limits repair.</p>
         <ul>
           <li><a href="#information">How much does missing information hurt?</a><span>How the pass rate changes with labeled examples, tool access and fault disclosure.</span></li>
-          <li><a href="#replays">Watch a repair</a><span>Recorded runs, step by step, with the code the editor wrote and what each step found.</span></li>
         </ul>
       </div>
       <div class="tg">
@@ -102,6 +104,32 @@
       <div class="card fault"><h4>Flipped labels</h4><p>Training examples of one class were labeled as another, so the model learned the wrong mapping.</p></div>
     </div>
     <figure style="margin-top:24px"><img src="img/bank.png?v=fig1" alt="Composition of the benchmark by modality, domain and fault type."><figcaption>Composition. (a) Training-fault models by modality and domain; medical and finance each occur in two modalities. (b) Faulty models by fault type.</figcaption></figure>
+  </section>
+
+  <section id="replays">
+    <h2>Watch a repair</h2>
+    <p class="lede">These are replays of real sandbox runs. The editor sees only the prompt and the weights. Each finished step adds a box to the chart at the top that says what the editor did. Below it, the code of the current step is typed out with its output. Click any box to see the code of that step, and press Continue to resume the replay.</p>
+    <div class="rp-tabs" id="rplist" role="tablist"></div>
+    <div class="card rp2">
+      <div class="rp-head"><h3 id="rptitle">…</h3><div class="meta" id="rpmeta"></div></div>
+      <details class="prompt"><summary>Show the prompt the editor received</summary><pre id="rpprompt"></pre></details>
+      <div class="rp-ctl">
+        <button class="primary" id="rpplay">▶ Play</button>
+        <button id="rpstep" title="Next step">Step ⏭</button>
+        <button id="rpall" title="Show every step">Show all</button>
+        <div class="seg" id="rpspeed" role="group" aria-label="Speed"><button aria-pressed="false" data-v="0.5">0.5×</button><button aria-pressed="true" data-v="1">1×</button><button aria-pressed="false" data-v="3">3×</button></div>
+        <input type="range" id="rpseek" min="0" max="1" value="0" aria-label="Progress">
+        <span class="clock" id="rpclock"></span>
+      </div>
+      <div class="rp2-body">
+        <div class="rp-code" id="rpcode" aria-live="polite"></div>
+        <div class="rp-flow">
+          <p class="rp-sum" id="rpsum"></p>
+          <div class="rp-back" id="rpbackbar" hidden><span id="rpbacktxt"></span><button id="rpback">▶ Continue</button></div>
+          <div class="flow" id="rpflow"></div>
+        </div>
+      </div>
+    </div>
   </section>
 
   <section id="leaderboard">
@@ -166,32 +194,6 @@
     <figure><img src="img/info.png?v=fig1" alt="Pass rate by tool tier, by number of labeled examples, and per task, with and without fault disclosure."><figcaption>Pass rate in the information study. Hollow: fault disclosed; tinted: undisclosed. (a) by tool tier, (b) by labeled examples, (c) per task.</figcaption></figure>
   </section>
 
-  <section id="replays">
-    <h2>Watch a repair</h2>
-    <p class="lede">These are replays of real sandbox runs. The editor sees only the prompt and the weights. Each finished step adds a box to the chart at the top that says what the editor did. Below it, the code of the current step is typed out with its output. Click any box to see the code of that step, and press Continue to resume the replay.</p>
-    <div class="rp-tabs" id="rplist" role="tablist"></div>
-    <div class="card rp2">
-      <div class="rp-head"><h3 id="rptitle">…</h3><div class="meta" id="rpmeta"></div></div>
-      <details class="prompt"><summary>Show the prompt the editor received</summary><pre id="rpprompt"></pre></details>
-      <div class="rp-ctl">
-        <button class="primary" id="rpplay">▶ Play</button>
-        <button id="rpstep" title="Next step">Step ⏭</button>
-        <button id="rpall" title="Show every step">Show all</button>
-        <div class="seg" id="rpspeed" role="group" aria-label="Speed"><button aria-pressed="false" data-v="0.5">0.5×</button><button aria-pressed="true" data-v="1">1×</button><button aria-pressed="false" data-v="3">3×</button></div>
-        <input type="range" id="rpseek" min="0" max="1" value="0" aria-label="Progress">
-        <span class="clock" id="rpclock"></span>
-      </div>
-      <div class="rp2-body">
-        <div class="rp-code" id="rpcode" aria-live="polite"></div>
-        <div class="rp-flow">
-          <p class="rp-sum" id="rpsum"></p>
-          <div class="rp-back" id="rpbackbar" hidden><span id="rpbacktxt"></span><button id="rpback">▶ Continue</button></div>
-          <div class="flow" id="rpflow"></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <section id="citation">
     <h2>Citation</h2>
     <div class="card bib">
@@ -220,6 +222,6 @@
 </main>
 <footer>Bench-DoReMi · MBZUAI &amp; University of Cambridge · <a href="https://arxiv.org/abs/2612.04093">arXiv</a> · <a href="https://github.com/HeartyHaven/Bench-DoReMi">GitHub</a></footer>
 <div id="tip" role="tooltip"></div>
-<script src="app.js?v=m8"></script>
+<script src="app.js?v=m9"></script>
 </body>
 </html>
