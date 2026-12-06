@@ -11,7 +11,7 @@
 <link rel="icon" href="img/logo.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=m11">
+<link rel="stylesheet" href="style.css?v=m13">
 </head>
 <body>
 <nav class="top">
@@ -48,10 +48,6 @@
       <a class="btn ghost" href="#leaderboard">Leaderboard</a>
       <a class="btn ghost" href="#replays">Watch a repair</a>
     </div>
-    <figure class="teaser">
-      <img src="img/teaser.png?v=fig1" alt="Two recorded repairs of a backdoored income classifier by GPT-6.2 sol: with more information it removes the backdoor, with less it does not.">
-      <figcaption>One recorded repair of a backdoored income classifier by GPT-6.2 sol. With more information it edits 22 weights and attack success falls from 98.66% to 0%; with less, it edits 10 weights and the backdoor stays.</figcaption>
-    </figure>
   </div>
 </header>
 
@@ -132,6 +128,8 @@
     </div>
   </section>
 
+  <hr class="grp">
+
   <section id="leaderboard">
     <h2>Leaderboard</h2>
     <p class="lede">We evaluate 13 LLM editors on the 23 main tasks, with seven from the paper and six <span class="tag new">added</span> later. Each editor gets one run per task under the main condition, which provides no labeled examples, code access to weights without model execution, and fault disclosure. <b>Repair gain</b> is the improvement on the faulty behavior in percentage points, averaged over five random halves of the hidden test set. A run <b>passes</b> if it changes weights, closes at least half of the gap to the clean model, and keeps accuracy on other inputs within 2 points.</p>
@@ -188,11 +186,19 @@
     </div>
   </section>
 
+  <hr class="grp">
+
   <section id="information">
     <h2>How much does missing information hurt?</h2>
     <p class="body">We vary three forms of information across 30 conditions per task. These are 0, 5, or 100 labeled examples, five tool settings ranging from reading weights in chunks to running the model, and whether the fault is disclosed. We completed 1,244 runs across these conditions. <b>When the fault is known and the model can be run, LLMs succeed in 62% of trials. When given only read access to the weights without fault disclosure, success drops to 4%.</b> With fault disclosure, the pass rate is 32% with read-only access and 53% with code access. <b>Adding 100 labeled examples raises the pass rate by about 15 points. Still, an editor with 100 examples and no fault disclosure passes 38% of the time, compared to 46% with no examples and fault disclosure.</b></p>
-    <figure><img src="img/info.png?v=fig1" alt="Pass rate by tool tier, by number of labeled examples, and per task, with and without fault disclosure."><figcaption>Pass rate in the information study. Hollow: fault disclosed; tinted: undisclosed. (a) by tool tier, (b) by labeled examples, (c) per task.</figcaption></figure>
+    <figure>
+      <img src="img/teaser.png?v=fig1" alt="Two recorded repairs of a backdoored income classifier by GPT-6.2 sol: with more information it removes the backdoor, with less it does not.">
+      <figcaption>An example. One recorded repair of a backdoored income classifier by GPT-6.2 sol. With more information it edits 22 weights and attack success falls from 98.66% to 0%; with less, it edits 10 weights and the backdoor stays.</figcaption>
+    </figure>
+    <figure style="margin-top:24px"><img src="img/info.png?v=fig1" alt="Pass rate by tool tier, by number of labeled examples, and per task, with and without fault disclosure."><figcaption>Pass rate in the information study. Hollow: fault disclosed; tinted: undisclosed. (a) by tool tier, (b) by labeled examples, (c) per task.</figcaption></figure>
   </section>
+
+  <hr class="grp">
 
   <section id="citation">
     <h2>Citation</h2>
@@ -222,6 +228,6 @@
 </main>
 <footer>Bench-DoReMi · MBZUAI &amp; University of Cambridge · <a href="https://arxiv.org/abs/2612.04093">arXiv</a> · <a href="https://github.com/HeartyHaven/Bench-DoReMi">GitHub</a></footer>
 <div id="tip" role="tooltip"></div>
-<script src="app.js?v=m11"></script>
+<script src="app.js?v=m13"></script>
 </body>
 </html>

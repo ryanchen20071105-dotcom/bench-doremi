@@ -418,5 +418,5 @@ p.body { max-width: 760px; margin: 0 0 24px; color: var(--ink); }
 /* keep reading lines under ~90 characters on wide screens */
 #archnote, .news li > span { max-width: 760px; }
 
-/* dashed divider between sub-items inside a contents group */
-.toc .tg li + li { border-top: 1px dashed color-mix(in srgb, var(--muted) 45%, transparent); padding-top: 8px; margin-top: 4px; }
+/* dashed divider between the page's four groups */
+hr.grp { border: 0; border-top: 1.5px dashed color-mix(in srgb, var(--muted) 70%, transparent); margin: 48px 0 0; }
