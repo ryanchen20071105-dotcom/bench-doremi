@@ -429,7 +429,7 @@ section h2 .sn { color: var(--muted); font-weight: 500; margin-right: .45em; fon
 .rm-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 12px; }
 .rm-head span { font-weight: 600; font-size: 17px; }
 .rm-sub { margin: 2px 0 0; color: var(--ink-2); font-size: 14px; }
-#m-replay { background: none; border: 1px solid var(--axis); color: var(--ink-2); border-radius: 999px; padding: 4px 12px; font: inherit; font-size: 13px; cursor: pointer; }
+#m-replay { white-space: nowrap; flex-shrink: 0; background: none; border: 1px solid var(--axis); color: var(--ink-2); border-radius: 999px; padding: 4px 12px; font: inherit; font-size: 13px; cursor: pointer; }
 #m-replay:hover { color: var(--ink); border-color: var(--ink-2); }
 .rm-body { display: grid; grid-template-columns: minmax(0, 1fr) 230px; gap: 28px; align-items: start; }
 .rm-label { color: var(--muted); font-size: 13px; margin-bottom: 8px; }
