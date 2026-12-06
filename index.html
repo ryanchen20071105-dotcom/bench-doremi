@@ -11,7 +11,7 @@
 <link rel="icon" href="img/logo.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=m13">
+<link rel="stylesheet" href="style.css?v=m16">
 </head>
 <body>
 <nav class="top">
@@ -47,6 +47,23 @@
       <a class="btn ghost" href="https://github.com/HeartyHaven/Bench-DoReMi">Code &amp; data</a>
       <a class="btn ghost" href="#leaderboard">Leaderboard</a>
       <a class="btn ghost" href="#replays">Watch a repair</a>
+    </div>
+    <div class="rmini" id="mini" aria-label="Animated illustration of one recorded repair">
+      <div class="rm-head"><span>A repair in miniature</span><button id="m-replay" type="button">↻ Replay</button></div>
+      <div class="rm-body">
+        <div class="rm-left">
+          <div class="rm-label">Faulty income classifier · 69,122 weights (a slice)</div>
+          <svg class="rm-grid" role="img" aria-label="Weight matrix; the trigger path is found and 22 weights are rewritten"></svg>
+          <ol class="rm-steps"><li>Read weights</li><li>Locate trigger</li><li>Edit weights</li><li>Check scores</li></ol>
+        </div>
+        <div class="rm-right">
+          <div class="rm-score"><div class="k">Attack success <em>lower is better</em></div><div class="v" id="m-atk">98.66%</div><div class="bar"><i class="atk" id="m-atkbar"></i></div></div>
+          <div class="rm-score"><div class="k">Other accuracy <em>must hold</em></div><div class="v" id="m-acc">81.07%</div><div class="bar"><i class="acc" id="m-accbar"></i></div></div>
+          <div class="rm-score"><div class="k">Weights edited</div><div class="v"><span id="m-n">0</span> <small>of 69,122</small></div></div>
+          <div class="rm-verdict">✓ Pass · backdoor removed</div>
+        </div>
+      </div>
+      <div class="rm-cap">GPT-6.2 sol repairing a backdoored income classifier. The scores and the edit count come from the recorded run in <a href="#information">3.1</a>; the grid is drawn for illustration.</div>
     </div>
   </div>
 </header>
@@ -89,7 +106,7 @@
   </section>
 
   <section id="benchmark">
-    <h2>The benchmark</h2>
+    <h2><span class="sn">1.1</span>The benchmark</h2>
     <p class="lede">Faults enter the weights through the training data, as in deployment. We train each model on clean data and continue training on modified data, keeping the lowest poison rate that produces a strong symptom. Every admitted model shows the symptom on at least 90% of its target inputs while losing at most 2 points of accuracy on other inputs. The benchmark uses 10 public datasets across seven domains, with ResNet-18 for images, DistilBERT for text, and a small MLP for tables.</p>
     <figure><img src="img/overview.png?v=fig1" alt="Overview of Bench-DoReMi: faults enter through training data; the editor works under an information condition and is scored on the symptom and on other accuracy."><figcaption>Overview. (a) Faults enter through training data; the packaged models cover 10 datasets, and with the deployment faults the benchmark has 65 faulty models. (b) Tinted levels are given, hollow ones withheld.</figcaption></figure>
     <div class="faults">
@@ -103,7 +120,7 @@
   </section>
 
   <section id="replays">
-    <h2>Watch a repair</h2>
+    <h2><span class="sn">1.2</span>Watch a repair</h2>
     <p class="lede">These are replays of real sandbox runs. The editor sees only the prompt and the weights. Each finished step adds a box to the chart at the top that says what the editor did. Below it, the code of the current step is typed out with its output. Click any box to see the code of that step, and press Continue to resume the replay.</p>
     <div class="rp-tabs" id="rplist" role="tablist"></div>
     <div class="card rp2">
@@ -131,7 +148,7 @@
   <hr class="grp">
 
   <section id="leaderboard">
-    <h2>Leaderboard</h2>
+    <h2><span class="sn">2.1</span>Leaderboard</h2>
     <p class="lede">We evaluate 13 LLM editors on the 23 main tasks, with seven from the paper and six <span class="tag new">added</span> later. Each editor gets one run per task under the main condition, which provides no labeled examples, code access to weights without model execution, and fault disclosure. <b>Repair gain</b> is the improvement on the faulty behavior in percentage points, averaged over five random halves of the hidden test set. A run <b>passes</b> if it changes weights, closes at least half of the gap to the clean model, and keeps accuracy on other inputs within 2 points.</p>
     <div class="controls">
       <label for="dom">Gain on</label>
@@ -147,7 +164,7 @@
   </section>
 
   <section id="tasks">
-    <h2>Every run, task by task</h2>
+    <h2><span class="sn">2.2</span>Every run, task by task</h2>
     <p class="lede">Each cell shows one run. The number is the repair gain in points, and darker blue indicates a larger gain. A dark outline marks a pass. A dagger † marks lost accuracy on other inputs, and hatched cells changed no weights. Hover over or tap a cell to see the metric before and after the edit.</p>
     <div class="controls">
       <label>Show</label>
@@ -162,7 +179,7 @@
   </section>
 
   <section id="architectures">
-    <h2>Beyond the original architectures</h2>
+    <h2><span class="sn">2.3</span>Beyond the original architectures</h2>
     <p class="lede">We rebuilt the 23 main tasks on nine more architectures, using three per modality under the same fault recipes and acceptance rule. <span id="archkept"></span> rebuilt faulty models passed admission. Three editors attempted to repair each model under the main condition. Each cell shows the number of tasks passed and the mean repair gain.</p>
     <div class="card scroll-x">
       <table class="lb arch" id="arch"></table>
@@ -189,7 +206,7 @@
   <hr class="grp">
 
   <section id="information">
-    <h2>How much does missing information hurt?</h2>
+    <h2><span class="sn">3.1</span>How much does missing information hurt?</h2>
     <p class="body">We vary three forms of information across 30 conditions per task. These are 0, 5, or 100 labeled examples, five tool settings ranging from reading weights in chunks to running the model, and whether the fault is disclosed. We completed 1,244 runs across these conditions. <b>When the fault is known and the model can be run, LLMs succeed in 62% of trials. When given only read access to the weights without fault disclosure, success drops to 4%.</b> With fault disclosure, the pass rate is 32% with read-only access and 53% with code access. <b>Adding 100 labeled examples raises the pass rate by about 15 points. Still, an editor with 100 examples and no fault disclosure passes 38% of the time, compared to 46% with no examples and fault disclosure.</b></p>
     <figure>
       <img src="img/teaser.png?v=fig1" alt="Two recorded repairs of a backdoored income classifier by GPT-6.2 sol: with more information it removes the backdoor, with less it does not.">
@@ -201,7 +218,7 @@
   <hr class="grp">
 
   <section id="citation">
-    <h2>Citation</h2>
+    <h2><span class="sn">4.1</span>Citation</h2>
     <div class="card bib">
       <button id="copybib">Copy</button>
 <pre id="bibtex">@article{gao2026benchdoremi,
@@ -218,7 +235,7 @@
   </section>
 
   <section id="updates">
-    <h2>Updates</h2>
+    <h2><span class="sn">4.2</span>Updates</h2>
     <ul class="news">
       <li><time>Dec 2026</time><span><b>Nine more architectures.</b> We rebuilt the 23 main tasks on ViT-B/16, ConvNeXt-Tiny, CLIP ViT-B/32, RoBERTa-base, DeBERTa-v3-base, Qwen3-0.6B, ResNet-MLP, FT-Transformer and TabM. We then ran GPT-6.2 astra, Opus 5.5 and DeepSeek V4 Pro on all 64 accepted models. <a href="#architectures">Results</a></span></li>
       <li><time>Dec 2026</time><span><b>Six more editors.</b> We evaluated Sonnet 5.5, Fable 5.1, Kimi Pro, Mistral Large 4, Gemini 4 Neon and GLM-5.4 on the 23 main tasks under the same condition. <a href="#leaderboard">Leaderboard</a></span></li>
@@ -228,6 +245,7 @@
 </main>
 <footer>Bench-DoReMi · MBZUAI &amp; University of Cambridge · <a href="https://arxiv.org/abs/2612.04093">arXiv</a> · <a href="https://github.com/HeartyHaven/Bench-DoReMi">GitHub</a></footer>
 <div id="tip" role="tooltip"></div>
-<script src="app.js?v=m13"></script>
+<script src="app.js?v=m16"></script>
+<script src="hero.js?v=m16"></script>
 </body>
 </html>
