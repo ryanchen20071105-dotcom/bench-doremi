@@ -110,7 +110,7 @@ function renderHM() {
   const tb = h("tbody");
   for (const f of FAULTS) {
     const ts = MAIN.tasks.filter(t => t.fault === f).sort((a, b) => a.domain.localeCompare(b.domain));
-    tb.append(h("tr", {}, h("th", { class: "grp", colspan: "3" }, `${f} · ${ts[0].lower_is_better ? "attack success ↓" : "accuracy ↑"}`)));
+    tb.append(h("tr", {}, h("th", { class: "grp", colspan: "99" }, h("span", {}, `${f} · ${ts[0].lower_is_better ? "attack success ↓" : "accuracy ↑"}`))));
     for (const tk of ts) {
       const row = h("tr", {}, h("th", { class: "row" }, `${tk.domain} `, h("span", { class: "note" }, DSNAME[tk.dataset])),
         h("td", { class: "ref" }, fmt(tk.faulty)), h("td", { class: "ref" }, fmt(tk.clean)));
@@ -196,7 +196,7 @@ function renderArchTasks() {
     const ts = ARCH.tasks.filter(r => r.tag === archTag).map(r => ({ r, m: MAIN.tasks.find(t => t.id === r.id) })).filter(x => x.m.fault === f)
       .sort((a, b) => a.m.domain.localeCompare(b.m.domain));
     if (!ts.length) continue;
-    tb.append(h("tr", {}, h("th", { class: "grp", colspan: "3" }, `${f} · ${ts[0].m.lower_is_better ? "attack success ↓" : "accuracy ↑"}`)));
+    tb.append(h("tr", {}, h("th", { class: "grp", colspan: "99" }, h("span", {}, `${f} · ${ts[0].m.lower_is_better ? "attack success ↓" : "accuracy ↑"}`))));
     for (const { r, m } of ts) {
       const tk = { ...m, faulty: r.faulty, clean: r.clean };
       tb.append(h("tr", {}, h("th", { class: "row" }, `${m.domain} `, h("span", { class: "note" }, DSNAME[m.dataset])),

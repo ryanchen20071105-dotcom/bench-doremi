@@ -20,7 +20,7 @@
 
   function build() {
     const narrow = root.clientWidth < 560;
-    cols = narrow ? 22 : 44; rows = narrow ? 11 : 10;
+    cols = narrow ? 22 : 44; rows = narrow ? 6 : 10;
     const S = 12, G = 3;
     grid.setAttribute("viewBox", `0 0 ${cols * (S + G) - G} ${rows * (S + G) - G}`);
     grid.innerHTML = ""; cells = []; seed = 7;
@@ -34,7 +34,7 @@
     }
     // the trigger path: a few columns with a run of strong weights
     const pick = new Set(); seed = 99;
-    const hot = narrow ? [5, 6, 15] : [9, 10, 27, 31];
+    const hot = narrow ? [4, 5, 12, 16] : [9, 10, 27, 31];
     while (pick.size < EDITS) { const c = hot[Math.floor(rnd() * hot.length)], r = Math.floor(rnd() * rows); pick.add(r * cols + c); }
     bad = [...pick].sort((a, b) => (a % cols) - (b % cols) || a - b).map(i => cells[i]);
     bad.forEach(b => { b.e.style.fillOpacity = (0.6 + 0.3 * rnd()).toFixed(2); });
@@ -59,10 +59,11 @@
     let t = 400;
     // 1. read: a scan line sweeps the matrix
     later(() => stage(0), t);
+    const SW = root.clientWidth < 560 ? 1100 : 1800; // sweep time
     for (let c = 0; c < cols; c++) later(() => {
       cells.forEach(x => { if (x.c === c) x.e.classList.add("seen"); else if (x.c === c - 2) x.e.classList.remove("seen"); });
-    }, t + 100 + c * (1800 / cols));
-    t += 100 + 1800 + 200;
+    }, t + 100 + c * (SW / cols));
+    t += 100 + SW + 200;
     later(() => cells.forEach(x => x.e.classList.remove("seen")), t - 100);
     // 2. locate: the trigger path lights up column by column
     later(() => stage(1), t);
