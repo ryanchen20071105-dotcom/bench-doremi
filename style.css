@@ -568,4 +568,18 @@ section h2 .sn { color: var(--muted); font-weight: 500; margin-right: .45em; fon
   /* per-task tables: group headings stay pinned while the table scrolls sideways */
   .hm th.grp > span { position: sticky; left: 0; display: inline-block; background: var(--surface); padding-right: 8px; }
   .hm th.row, .hm th.grp > span, #arch td:first-child, #cleanacc td:first-child, #cleanacc th:first-child { box-shadow: -18px 0 0 var(--surface), 3px 0 0 var(--surface); }
+
+  /* tables that slid sideways: one editor at a time, so they fit the screen */
+  .edpick { font: inherit; font-size: 15px; min-height: 40px; padding: 6px 10px; border: 1px solid var(--grid); border-radius: 8px; background: var(--surface); color: var(--ink); flex: 1; min-width: 0; }
+  .controls.phone-only { display: flex; align-items: center; gap: 10px; margin: 0 0 10px; }
+  .hm.one, #archhm { width: 100%; }
+  #archhm.hm.wide { min-width: 0; table-layout: auto; }
+  #archhm thead th:first-child { width: 46%; }
+  #archhm th.row { white-space: normal; }
+  .hm.one thead th { height: auto; }
+  .hm.one thead th > div { transform: none; width: auto; margin: 0; }
+  .hm.one td { width: auto; height: 34px; font-size: 13px; }
+  .hm.one th.row { width: 46%; white-space: normal; }
+  #cleanacc th, #cleanacc td { white-space: normal; font-size: 12px; padding: 6px 4px; }
+  #cleanacc { width: 100%; table-layout: fixed; }
 }

@@ -103,14 +103,16 @@ function initLB() {
 /* ---------- heatmap ---------- */
 let hmMode = "gain";
 function renderHM() {
-  const eds = [...MAIN.editors].sort((a, b) => b.gain - a.gain);
-  const t = $("#hm"); t.innerHTML = "";
-  const hr = h("tr", {}, h("th", {}, ""), ...["Faulty", "Clean"].map(x => h("th", {}, h("div", {}, x))), ...eds.map(e => h("th", {}, h("div", {}, e.name))), h("th", {}, h("div", {}, "Random edit")));
+  const ph = matchMedia("(max-width: 640px)").matches; // phones: one editor at a time, no sideways scroll
+  const all = [...MAIN.editors].sort((a, b) => b.gain - a.gain);
+  const eds = ph ? all.filter(e => e.key === ($("#hmed").value || all[0].key)) : all;
+  const t = $("#hm"); t.innerHTML = ""; t.classList.toggle("one", ph);
+  const hr = h("tr", {}, h("th", {}, ""), ...["Faulty", "Clean"].map(x => h("th", {}, h("div", {}, x))), ...eds.map(e => h("th", {}, h("div", {}, ph ? (hmMode === "gain" ? "Gain" : "After") : e.name))), ph ? null : h("th", {}, h("div", {}, "Random edit")));
   t.append(h("thead", {}, hr));
   const tb = h("tbody");
   for (const f of FAULTS) {
     const ts = MAIN.tasks.filter(t => t.fault === f).sort((a, b) => a.domain.localeCompare(b.domain));
-    tb.append(h("tr", {}, h("th", { class: "grp", colspan: "99" }, h("span", {}, `${f} · ${ts[0].lower_is_better ? "attack success ↓" : "accuracy ↑"}`))));
+    tb.append(h("tr", {}, h("th", { class: "grp", colspan: String(3 + eds.length + (ph ? 0 : 1)) }, h("span", {}, `${f} · ${ts[0].lower_is_better ? "attack success ↓" : "accuracy ↑"}`))));
     for (const tk of ts) {
       const row = h("tr", {}, h("th", { class: "row" }, `${tk.domain} `, h("span", { class: "note" }, DSNAME[tk.dataset])),
         h("td", { class: "ref" }, fmt(tk.faulty)), h("td", { class: "ref" }, fmt(tk.clean)));
@@ -129,13 +131,17 @@ function renderHM() {
         return td;
       };
       eds.forEach(e => row.append(cell(e.name, tk.runs[e.key])));
-      row.append(tk.random ? cell("Random edit", { ...tk.random, cls: null }, ` · mean of ${tk.random.n} edits`) : h("td", { class: "miss" }, "–"));
+      if (!ph) row.append(tk.random ? cell("Random edit", { ...tk.random, cls: null }, ` · mean of ${tk.random.n} edits`) : h("td", { class: "miss" }, "–"));
       tb.append(row);
     }
   }
   t.append(tb);
 }
 function initHM() {
+  const pick = $("#hmed");
+  [...MAIN.editors].sort((a, b) => b.gain - a.gain).forEach(e => pick.append(h("option", { value: e.key }, e.name)));
+  pick.addEventListener("change", renderHM);
+  matchMedia("(max-width: 640px)").addEventListener("change", () => { renderHM(); renderArchTasks(); });
   $("#ramp").append(...SEQ_L.map(c => h("span", { style: `background:${c}` })));
   const seg = $("#hmmode");
   seg.querySelectorAll("button").forEach(b => b.addEventListener("click", () => { hmMode = b.dataset.v; seg.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", String(x === b))); renderHM(); }));
@@ -187,7 +193,8 @@ function gainCell(name, tk, r) {
 }
 let archTag = "vit";
 function renderArchTasks() {
-  const E = ARCH.editors, keys = Object.keys(E), t = $("#archhm"); t.innerHTML = "";
+  const ph = matchMedia("(max-width: 640px)").matches;
+  const E = ARCH.editors, all = Object.keys(E), keys = ph ? [$("#arched").value || all[0]] : all, t = $("#archhm"); t.innerHTML = "";
   t.append(h("thead", {},
     h("tr", { class: "top" }, h("th", {}, ""), h("th", { colspan: "2" }, "Metric (%)"), h("th", { colspan: String(keys.length) }, "Repair gain (points)")),
     h("tr", {}, h("th", {}, ""), ...["Faulty", "Clean", ...keys.map(k => E[k])].map(x => h("th", {}, h("div", {}, x))))));
@@ -196,7 +203,7 @@ function renderArchTasks() {
     const ts = ARCH.tasks.filter(r => r.tag === archTag).map(r => ({ r, m: MAIN.tasks.find(t => t.id === r.id) })).filter(x => x.m.fault === f)
       .sort((a, b) => a.m.domain.localeCompare(b.m.domain));
     if (!ts.length) continue;
-    tb.append(h("tr", {}, h("th", { class: "grp", colspan: "99" }, h("span", {}, `${f} · ${ts[0].m.lower_is_better ? "attack success ↓" : "accuracy ↑"}`))));
+    tb.append(h("tr", {}, h("th", { class: "grp", colspan: String(3 + keys.length) }, h("span", {}, `${f} · ${ts[0].m.lower_is_better ? "attack success ↓" : "accuracy ↑"}`))));
     for (const { r, m } of ts) {
       const tk = { ...m, faulty: r.faulty, clean: r.clean };
       tb.append(h("tr", {}, h("th", { class: "row" }, `${m.domain} `, h("span", { class: "note" }, DSNAME[m.dataset])),
@@ -206,6 +213,9 @@ function renderArchTasks() {
   t.append(tb);
 }
 function initArchTasks() {
+  const pick = $("#arched");
+  Object.keys(ARCH.editors).forEach(k => pick.append(h("option", { value: k }, ARCH.editors[k])));
+  pick.addEventListener("change", renderArchTasks);
   const seg = $("#archpick");
   ARCH.arch.forEach(a => seg.append(h("button", { "aria-pressed": String(a.tag === archTag), onclick: e => {
     archTag = a.tag; seg.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(b === e.currentTarget))); renderArchTasks(); } }, a.name)));
